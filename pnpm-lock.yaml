@@ -27,6 +27,22 @@ importers:
         specifier: ^7.0.2
         version: 7.0.2
 
+  packages/rules:
+    dependencies:
+      unpdf:
+        specifier: ^0.12.1
+        version: 0.12.1
+    devDependencies:
+      '@types/node':
+        specifier: ^26.6.11
+        version: 26.6.11
+      tsx:
+        specifier: ^4.23.15
+        version: 4.23.15
+      typescript:
+        specifier: ^7.0.2
+        version: 7.0.2
+
 packages:
 
   '@esbuild/aix-ppc64@0.28.2':

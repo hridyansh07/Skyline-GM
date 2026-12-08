@@ -1,0 +1,19 @@
+{
+  "name": "@gm-bangkok/rules",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "ocr": "tsx src/ocr.ts",
+    "build": "tsx src/build.ts",
+    "check-citations": "tsx src/check-citations.ts",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "unpdf": "^0.12.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
