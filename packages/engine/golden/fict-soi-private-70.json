@@ -8,7 +8,7 @@
    {
     "name": "Main Road",
     "row": 24,
-    "public": true,
+    "public": "public",
     "frontage": 80,
     "connectsToRow": 30,
     "buildingSetback": 28
@@ -16,7 +16,7 @@
    {
     "name": "Side Soi",
     "row": 8,
-    "public": false,
+    "public": "not-public",
     "frontage": 80,
     "connectsToRow": 24,
     "buildingSetback": 8

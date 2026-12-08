@@ -1,7 +1,21 @@
 // Rule bundle schema and engine inputs/outputs. Pure data types: the engine
 // has no runtime dependencies and runs in a browser.
-
-export type Layer = "zone" | "road" | "transit" | "use-size" | "bonus" | "building-control";
+import type {
+  CheckStatus,
+  ConstraintKind,
+  ExcerptRead,
+  GoverningReason,
+  GreenAreaBasis,
+  Layer,
+  MeasuredFrom,
+  PublicStatus,
+  PublicStatusCase,
+  RuleId,
+  Sense,
+  SourceRole,
+  Use,
+} from "./enums.ts";
+import type { ZoneArea } from "./catalog.ts";
 
 // Where a rule's Thai text was read. Each excerpt is one contiguous run of the
 // source on one page; a rule spanning pages has one excerpt per page.
@@ -11,7 +25,7 @@ export interface Excerpt {
   page: number; // 1-based PDF page
   printedPage?: string; // page number printed on the gazette page
   text: string; // verbatim Thai, source line breaks kept
-  read: "text-layer" | "ocr"; // which reading the check compares against
+  read: ExcerptRead; // which reading the check compares against
   // OCR misreadings settled by viewing the rendered page image. The check
   // accepts a reading that differs from `text` only by these substitutions.
   adjudications?: { ocr: string; text: string; evidence: string }[];
@@ -25,7 +39,7 @@ export interface Citation {
 }
 
 export interface Rule {
-  id: string;
+  id: RuleId;
   layer: Layer;
   title: string;
   applies: Applicability;
@@ -42,37 +56,39 @@ export interface Applicability {
   notDetachedOrTwinHouse?: boolean; // plan cl.20 para 3 scope
 }
 
-export type Use = "condominium" | "other";
-
 export type Constraint =
-  | { kind: "definition"; defines: string[] }
-  | { kind: "use-prohibition"; prohibited: string; evaluated: false }
-  | { kind: "condo-size-tier"; baseMaxArea: number; tiers: { aboveArea: number; upToArea: number | null; minRow: number; stationWithinM: number }[] }
-  | { kind: "road-exception-access"; bands: { minRow: number; minSide: number; otherEndMinRow: number; plotWithinM: number }[] }
-  | { kind: "station-distance-measure"; from: "platform-edge" }
-  | { kind: "far-base"; ratio: number }
-  | { kind: "osr"; minPercentOfFloorArea: number }
-  | { kind: "green-area"; percentOfMinOpenSpace: number }
-  | { kind: "bonus-retention"; landAreaPerM3: number; percentPerStep: number; maxPercent: number }
-  | { kind: "bonus-not-modelled"; maxPercent: number; requires: string }
-  | { kind: "bonus-cap"; maxPercent: number }
-  | { kind: "far-max-building-control"; ratio: number }
-  | { kind: "frontage"; tiers: { floorAreaUpTo: number | null; minSide: number; minRow: number; connectMinRow: number }[]; accessStripMinWidth: number }
-  | { kind: "boundary-setback"; min: number }
-  | { kind: "open-space-of-land"; minPercent: number }
-  | { kind: "height-plane"; slope: number; rooftopStructuresExcluded: boolean }
-  | { kind: "height-plane-wide-road"; slope: number; minRoadWidth: number; withinM: number; minAccessWidth: number }
-  | { kind: "height-plane-flanking-roads"; slope: number; maxRoadSpacing: number; maxWidthAlongWider: number }
-  | { kind: "height-plane-corner"; slope: number; maxLengthAlongNarrower: number }
-  | { kind: "rooftop-structure-exclusion" }
+  | { kind: ConstraintKind.Definition; defines: string[] }
+  | { kind: ConstraintKind.UseProhibition; prohibited: string; evaluated: false }
+  | { kind: ConstraintKind.CondoSizeTier; baseMaxArea: number; tiers: { aboveArea: number; upToArea: number | null; minRow: number; stationWithinM: number }[] }
+  | { kind: ConstraintKind.RoadExceptionAccess; bands: { minRow: number; minSide: number; otherEndMinRow: number; plotWithinM: number }[] }
+  | { kind: ConstraintKind.StationDistanceMeasure; from: "platform-edge" }
+  | { kind: ConstraintKind.FarBase; ratio: number }
+  | { kind: ConstraintKind.Osr; minPercentOfFloorArea: number }
+  | { kind: ConstraintKind.GreenArea; percentOfMinOpenSpace: number }
+  | { kind: ConstraintKind.BonusRetention; landAreaPerM3: number; percentPerStep: number; maxPercent: number }
+  | { kind: ConstraintKind.BonusNotModelled; maxPercent: number; requires: string }
+  | { kind: ConstraintKind.BonusCap; maxPercent: number }
+  | { kind: ConstraintKind.FarMaxBuildingControl; ratio: number }
   | {
-      kind: "road-setback";
+      kind: ConstraintKind.Frontage;
+      tiers: { floorAreaUpTo: number | null; minSide: number; minRow: number; connectMinRow: number }[];
+      accessStripMinWidth: number;
+    }
+  | { kind: ConstraintKind.BoundarySetback; min: number }
+  | { kind: ConstraintKind.OpenSpaceOfLand; minPercent: number }
+  | { kind: ConstraintKind.HeightPlane; slope: number; rooftopStructuresExcluded: boolean }
+  | { kind: ConstraintKind.HeightPlaneWideRoad; slope: number; minRoadWidth: number; withinM: number; minAccessWidth: number }
+  | { kind: ConstraintKind.HeightPlaneFlankingRoads; slope: number; maxRoadSpacing: number; maxWidthAlongWider: number }
+  | { kind: ConstraintKind.HeightPlaneCorner; slope: number; maxLengthAlongNarrower: number }
+  | { kind: ConstraintKind.RooftopStructureExclusion }
+  | {
+      kind: ConstraintKind.RoadSetback;
       narrowRoadBelow: number; // para 1: roads narrower than this…
       narrowFromCentre: number; // …need this distance from the road centre line
       // para 2, first matching band wins; bounds in metres of ROW
       bands: { rowBelow?: number; rowAtMost?: number; fromCentre?: number; fractionOfRow?: number; fromBoundary?: number }[];
     }
-  | { kind: "front-open-space"; minWidth: number; minWidthOver3Floors: number; minLengthPerimeterFraction: number; internalRoadMinWidth: number };
+  | { kind: ConstraintKind.FrontOpenSpace; minWidth: number; minWidthOver3Floors: number; minLengthPerimeterFraction: number; internalRoadMinWidth: number };
 
 export interface AmendmentReview {
   file: string;
@@ -88,7 +104,7 @@ export interface Bundle {
   zone: string;
   title: string;
   inForceFrom: string;
-  sources: { file: string; sha256: string; role: string }[];
+  sources: { file: string; sha256: string; role: SourceRole }[];
   amendmentReview: AmendmentReview[];
   subZoneCheck: string;
   rules: Rule[];
@@ -96,21 +112,17 @@ export interface Bundle {
 
 // ---- Inputs ----
 
-// Whether a road is a public road (ถนนสาธารณะ). Only public roads set the
-// height plane; "unknown" roads are evaluated both ways.
-export type PublicStatus = true | false | "unknown";
-
 export interface Road {
   name: string; // unique within the plot; height points and road pairs refer to it
   row: number; // right-of-way width, m (law text governs; GIS can be wrong)
   public: PublicStatus; // required, no default
   frontage: number; // length of the plot side on this road, m (0 if the plot does not touch it)
-  connectsToRow?: number; // ROW of the other public road this one runs on to without a break
+  connectsToRow: number | null; // ROW of the other public road this one runs on to without a break; null = none known
   buildingSetback?: number; // nearest building line to this road's near boundary, m; ranks roads for the height plane
 }
 
 export interface Plot {
-  zone: string; // e.g. "พ.3-27"
+  zone: ZoneArea; // e.g. "พ.3-27"
   landArea: number; // m²
   roads: Road[];
   stationDistanceM: number | null; // from the station platform edge (plan cl.37); null = no station
@@ -137,7 +149,7 @@ export interface Building {
   height: number; // ground to roof deck, m (MR 33 high-rise test)
   floors: number;
   footprint: number; // building coverage, m²
-  openSpace?: number; // m²; default landArea − footprint
+  openSpace: number; // uncovered open space on the land, m² (landArea − footprint when nothing else covers it)
   greenArea?: number; // permeable planted area, m²
   retentionM3: number; // rainwater retention provided (plan cl.55)
   minBoundarySetback?: number; // outermost part to neighbours' land or public road, m (MR 33 cl.4)
@@ -146,26 +158,19 @@ export interface Building {
   heightPoints?: HeightPoint[];
 }
 
-// Floor area the minimum green area (plan cl.20 para 3 (2)) is computed on:
-// actual floor area, or base floor area (min(actual, land × FAR)). The
-// consultants differ: Knightsbridge uses actual, Life and Niche use base.
-export type GreenAreaBasis = "actual-floor-area" | "base-floor-area";
-
 export interface Options {
-  greenAreaBasis?: GreenAreaBasis; // default "actual-floor-area"
+  greenAreaBasis: GreenAreaBasis; // required: the consultants differ
 }
 
 // ---- Outputs ----
 
-export type Status = "pass" | "fail" | "not-evaluated" | "warning";
-
 export interface Check {
-  ruleId: string;
-  status: Status;
+  ruleId: RuleId;
+  status: CheckStatus;
   requirement: string;
   required?: number;
   actual?: number;
-  sense?: "max" | "min";
+  sense?: Sense;
   detail?: string;
 }
 
@@ -183,19 +188,17 @@ export interface Limits {
   minGreenArea: number; // on the floor area `greenAreaBasis` names
   greenAreaBasis: GreenAreaBasis;
   heightPlane: HeightPlaneCase[]; // one per plane rule and public-status case
-  heightLimitAt: { case: string; road: string; distance: number; limit: number; label?: string }[]; // MR 55 cl.44 plane at each height point
+  heightLimitAt: { case: PublicStatusCase; road: string; distance: number; limit: number; label?: string }[]; // MR 55 cl.44 plane at each height point
   minBoundarySetback: number;
-  roadSetbacks: { road: string; required: number; measuredFrom: "boundary" | "centre" }[];
+  roadSetbacks: { road: string; required: number; measuredFrom: MeasuredFrom }[];
   frontage: { minSide: number; minRow: number; connectMinRow: number; accessStrip: number } | null;
   frontOpenSpace: { minWidth: number; minLength: number } | null;
 }
 
-export type GoverningReason = "cl.44 nearest public road" | "cl.45 flanking roads" | "cl.46 corner" | "BMA cl.49 para 2";
-
 // The road a plane rule measures from, as the engine derives it.
 export interface HeightPlaneCase {
-  rule: string; // mr55.cl44 or bma2544.cl49
-  case: string; // "" without unknown roads; else "unknown roads as public" / "unknown roads as not public"
+  rule: RuleId; // mr55.cl44 or bma2544.cl49
+  case: PublicStatusCase; // "" without unknown roads; else "unknown roads as public" / "unknown roads as not public"
   road: string; // governing road (its opposite boundary is the baseline)
   row: number; // ROW used (cl.49 para 2 substitutes the wide road's)
   reason: GoverningReason;
@@ -205,8 +208,15 @@ export interface HeightPlaneCase {
 
 export interface Result {
   bundle: string;
-  applicable: string[];
+  applicable: RuleId[];
   limits: Limits;
   checks: Check[];
-  binding: { ruleId: string; utilisation: number } | null;
+  binding: Binding | null;
+}
+
+// The evaluated numeric check with the least slack: utilisation is
+// actual / required for a maximum and required / actual for a minimum.
+export interface Binding {
+  ruleId: RuleId;
+  utilisation: number;
 }

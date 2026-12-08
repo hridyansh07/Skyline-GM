@@ -8,7 +8,7 @@
    {
     "name": "Sukhumvit 77 (On Nut)",
     "row": 23,
-    "public": true,
+    "public": "public",
     "frontage": 12,
     "connectsToRow": 18,
     "buildingSetback": 40.8
@@ -16,8 +16,9 @@
    {
     "name": "Soi Mae Thongkham",
     "row": 1.96,
-    "public": true,
+    "public": "public",
     "frontage": 0,
+    "connectsToRow": null,
     "buildingSetback": 6.1
    }
   ]

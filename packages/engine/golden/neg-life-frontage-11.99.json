@@ -9,7 +9,7 @@
    {
     "name": "Rama 4",
     "row": 30,
-    "public": true,
+    "public": "public",
     "frontage": 11.99,
     "connectsToRow": 30,
     "buildingSetback": 60.59
@@ -19,6 +19,7 @@
     "row": 3.5,
     "public": "unknown",
     "frontage": 0,
+    "connectsToRow": null,
     "buildingSetback": 6.33
    }
   ]

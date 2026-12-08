@@ -1,6 +1,6 @@
 # @gm-bangkok/rules
 
-`bundle/bkk-2556-bma2569-p3.json` is the rule bundle for zone พ.3: the Bangkok Comprehensive Plan 2556 as amended by BMA Ordinance 2569, plus MR 33/50, MR 55/68 and BMA Building Control Ordinance 2544. `@gm-bangkok/engine` evaluates it. Rule data is written in `src/spec.ts`, and `src/build.ts` turns it into the bundle by cutting each rule's Thai text out of its manifest source. The bundle is generated, so edit spec.ts and rebuild instead of editing the JSON.
+`bundle/bkk-2556-bma2569-p3.json` is the rule bundle for zone พ.3: the Bangkok Comprehensive Plan 2556 as amended by BMA Ordinance 2569, plus MR 33/50, MR 55/68 and BMA Building Control Ordinance 2544. `@gm-bangkok/sdk` evaluates it. Rule data is written in `src/spec.ts`, and `src/build.ts` turns it into the bundle by cutting each rule's Thai text out of its manifest source. The bundle is generated, so edit spec.ts and rebuild instead of editing the JSON.
 
 ## Rule record
 

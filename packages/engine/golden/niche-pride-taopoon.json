@@ -6,7 +6,7 @@
  "plot": {
   "zone": "พ.3-6",
   "landArea": 5456.4,
-  "roads": [{ "name": "Pracharat Sai 2", "row": 25, "public": true, "frontage": 16.46, "connectsToRow": 18, "buildingSetback": 12.51 }],
+  "roads": [{ "name": "Pracharat Sai 2", "row": 25, "public": "public", "frontage": 16.46, "connectsToRow": 18, "buildingSetback": 12.51 }],
   "stationDistanceM": 500
  },
  "building": {

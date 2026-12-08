@@ -9,7 +9,7 @@
    {
     "name": "road",
     "row": 15,
-    "public": true,
+    "public": "public",
     "frontage": 20,
     "connectsToRow": 20,
     "buildingSetback": 10

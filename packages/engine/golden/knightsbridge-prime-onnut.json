@@ -2,12 +2,13 @@
  "id": "knightsbridge-prime-onnut",
  "kind": "positive",
  "description": "Knightsbridge Prime Onnut (Origin), ONEP EIA 8058, approved 2018-03-30. Zone พ.3-31. Qualifies for the >10,000 m² tier through BTS On Nut; Sukhumvit 77 is 21.47–21.60 m (GIS says 23–30 m). Corner of unequal roads (MR 55 cl.46).",
+ "options": { "greenAreaBasis": "actual-floor-area" },
  "plot": {
   "zone": "พ.3-31",
   "landArea": 3888,
   "roads": [
-   { "name": "Sukhumvit 77 (On Nut)", "row": 21.47, "public": true, "frontage": 12, "connectsToRow": 18, "buildingSetback": 40.8 },
-   { "name": "Soi Mae Thongkham", "row": 1.96, "public": true, "frontage": 0, "buildingSetback": 6.1 }
+   { "name": "Sukhumvit 77 (On Nut)", "row": 21.47, "public": "public", "frontage": 12, "connectsToRow": 18, "buildingSetback": 40.8 },
+   { "name": "Soi Mae Thongkham", "row": 1.96, "public": "public", "frontage": 0, "connectsToRow": null, "buildingSetback": 6.1 }
   ],
   "stationDistanceM": 500,
   "cornerRoads": { "narrower": "Soi Mae Thongkham", "wider": "Sukhumvit 77 (On Nut)", "buildingLengthAlongNarrower": 59.9 }

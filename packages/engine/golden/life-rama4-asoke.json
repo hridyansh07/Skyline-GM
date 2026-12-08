@@ -7,8 +7,8 @@
   "zone": "พ.3-27",
   "landArea": 8830,
   "roads": [
-   { "name": "Rama 4", "row": 30, "public": true, "frontage": 12.19, "connectsToRow": 30, "buildingSetback": 60.59 },
-   { "name": "Soi Charoen Suk", "row": 3.5, "public": "unknown", "frontage": 0, "buildingSetback": 6.33 }
+   { "name": "Rama 4", "row": 30, "public": "public", "frontage": 12.19, "connectsToRow": 30, "buildingSetback": 60.59 },
+   { "name": "Soi Charoen Suk", "row": 3.5, "public": "unknown", "frontage": 0, "connectsToRow": null, "buildingSetback": 6.33 }
   ],
   "cornerRoads": { "narrower": "Soi Charoen Suk", "wider": "Rama 4", "buildingLengthAlongNarrower": 55.32 },
   "stationDistanceM": 500

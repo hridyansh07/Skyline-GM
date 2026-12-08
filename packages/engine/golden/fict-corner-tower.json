@@ -2,6 +2,7 @@
  "id": "fict-corner-tower",
  "kind": "positive",
  "description": "Fictional building, hand-calculated before the engine run (research/fictional-building-handcalc.md). 6,400 m² corner plot on a 24 m main road and an 8 m public soi, station 420 m; 50,000 m² condo, 100 m, 300 m³ retention. Expected: PASS everywhere, R1 governs the plane via MR 55 cl.46.",
+ "options": { "greenAreaBasis": "actual-floor-area" },
  "plot": {
   "zone": "พ.3-27",
   "landArea": 6400,
@@ -9,7 +10,7 @@
    {
     "name": "Main Road",
     "row": 24,
-    "public": true,
+    "public": "public",
     "frontage": 80,
     "connectsToRow": 30,
     "buildingSetback": 28
@@ -17,7 +18,7 @@
    {
     "name": "Side Soi",
     "row": 8,
-    "public": true,
+    "public": "public",
     "frontage": 80,
     "connectsToRow": 24,
     "buildingSetback": 8

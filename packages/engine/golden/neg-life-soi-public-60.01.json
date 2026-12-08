@@ -9,7 +9,7 @@
    {
     "name": "Rama 4",
     "row": 30,
-    "public": true,
+    "public": "public",
     "frontage": 12.19,
     "connectsToRow": 30,
     "buildingSetback": 60.59
@@ -17,8 +17,9 @@
    {
     "name": "Soi Charoen Suk",
     "row": 3.5,
-    "public": true,
+    "public": "public",
     "frontage": 0,
+    "connectsToRow": null,
     "buildingSetback": 6.33
    }
   ],

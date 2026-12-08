@@ -1,5 +1,6 @@
 // Golden fixtures: the three approved reference buildings and negative cases
-// derived from them, run through the engine against the committed bundle.
+// derived from them, run through the SDK (@gm-bangkok/sdk RuleEngine, which
+// validates every input) against the committed bundle.
 //
 //   tsx src/golden.ts [--no-sources]
 //
@@ -15,8 +16,8 @@ import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { REPO_ROOT } from "../../rules/src/text.ts";
 import { type Cite, findQuote } from "./sources.ts";
-import { evaluate } from "../../sdk/src/evaluate.ts";
-import type { Building, Bundle, Limits, Options, Plot, Result } from "../../sdk/src/types.ts";
+import { GoldenFixture, RuleEngine } from "../../sdk/src/index.ts";
+import type { Building, Limits, Options, Plot, Result } from "../../sdk/src/index.ts";
 
 interface Expect {
   quantity: string; // a Limits key, "heightLimitAt:<distance>", "check:<ruleId>:<field>", or "governing:<ruleId>" (text)
@@ -34,7 +35,7 @@ interface Fixture {
   extends?: string;
   plot: Plot;
   building: Building;
-  options?: Options; // evaluate() options, e.g. the green-area basis the consultant used
+  options: Options; // evaluate() options, e.g. the green-area basis the consultant used
   inputs?: { field: string; cite: Cite[]; note?: string }[];
   expect?: Expect[];
   failsOn?: string; // negative: the rule that must fail
@@ -43,7 +44,7 @@ interface Fixture {
 }
 
 const GOLDEN_DIR = path.join(REPO_ROOT, "packages/engine/golden");
-const bundle = JSON.parse(readFileSync(path.join(REPO_ROOT, "packages/rules/bundle/bkk-2556-bma2569-p3.json"), "utf8")) as Bundle;
+const engine = new RuleEngine({ bundleJson: readFileSync(path.join(REPO_ROOT, "packages/rules/bundle/bkk-2556-bma2569-p3.json"), "utf8") });
 const checkSources = !process.argv.includes("--no-sources");
 
 // ---- fixtures, with `extends` deep-merged (arrays replace) ----
@@ -63,7 +64,14 @@ function resolve(id: string): Fixture {
   const f = raw.get(id)!;
   if (!f.extends) return f;
   const base = resolve(f.extends);
-  return { ...f, plot: merge(base.plot, f.plot) as Plot, building: merge(base.building, f.building) as Building, options: merge(base.options, f.options) as Options | undefined, inputs: [...(base.inputs ?? []), ...(f.inputs ?? [])] };
+  return { ...f, plot: merge(base.plot, f.plot) as Plot, building: merge(base.building, f.building) as Building, options: merge(base.options, f.options) as Options, inputs: [...(base.inputs ?? []), ...(f.inputs ?? [])] };
+}
+// The SDK's GoldenFixture enum must list exactly the fixture files.
+const listed = Object.values(GoldenFixture).sort();
+const onDisk = [...raw.keys()].sort();
+if (listed.join("\n") !== onDisk.join("\n")) {
+  process.stdout.write(`GoldenFixture enum out of date: only in enum ${listed.filter((x) => !raw.has(x)).join(", ") || "none"}; only on disk ${onDisk.filter((x) => !listed.includes(x as GoldenFixture)).join(", ") || "none"}\n`);
+  process.exit(1);
 }
 const fixtures = [...raw.keys()].map(resolve).sort((a, b) => (a.kind === b.kind ? 0 : a.kind === "positive" ? -1 : 1));
 
@@ -117,7 +125,7 @@ let fail = 0;
 let gaps = 0;
 const fmt = (x: number | string | undefined) => (x === undefined ? "—" : typeof x === "string" ? x : Number.isInteger(x) ? String(x) : String(Math.round(x * 10000) / 10000));
 for (const fx of fixtures) {
-  const res = evaluate(fx.plot, fx.building, bundle, fx.options);
+  const res = engine.evaluate({ plot: fx.plot, building: fx.building, options: fx.options }).result;
   const fails = res.checks.filter((c) => c.status === "fail");
   if (fx.kind === "positive") {
     const warns = res.checks.filter((c) => c.status === "warning");

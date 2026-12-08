@@ -1,7 +1,8 @@
 // Evaluates one plot and one building against a rule bundle. Pure and
 // deterministic: no I/O, no dependencies, no LLM. Every layer applies and the
 // strictest binds; each check names the rule it comes from.
-import type { Building, Bundle, Check, Constraint, GoverningReason, HeightPlaneCase, Limits, Options, Plot, Result, Road, Rule, Status } from "./types.ts";
+import { CheckStatus, ConstraintKind, GoverningReason, GreenAreaBasis, MeasuredFrom, PublicStatus, PublicStatusCase, RuleId, Sense } from "./enums.ts";
+import type { Binding, Building, Bundle, Check, Constraint, HeightPlaneCase, Limits, Options, Plot, Result, Road, Rule } from "./types.ts";
 
 type Kind = Constraint["kind"];
 type Of<K extends Kind> = Extract<Constraint, { kind: K }>;
@@ -19,7 +20,7 @@ export function isHighRiseOrExtraLarge(b: Building): boolean {
 
 function applies(rule: Rule, b: Building): boolean {
   const a = rule.applies;
-  if (a.uses && !a.uses.includes(b.use)) return false;
+  if (a.uses && a.uses.indexOf(b.use) < 0) return false;
   if (a.highRiseOrExtraLarge && !isHighRiseOrExtraLarge(b)) return false;
   return true;
 }
@@ -39,43 +40,43 @@ export function heightLimit(row: number, distance: number, slope = 2): number {
 // Retention bonus (plan cl.55): 1 m³ per `landAreaPerM3` m² of land earns
 // `percentPerStep` %, proportionally above that, capped at `maxPercent`.
 // Below one full step the clause grants nothing.
-function retentionBonusPercent(c: Of<"bonus-retention">, landArea: number, retentionM3: number): number {
+function retentionBonusPercent(c: Of<ConstraintKind.BonusRetention>, landArea: number, retentionM3: number): number {
   const steps = retentionM3 / (landArea / c.landAreaPerM3);
   if (steps + EPS < 1) return 0;
   return Math.min(c.maxPercent, steps * c.percentPerStep);
 }
 
-function retentionFor(c: Of<"bonus-retention">, landArea: number, percent: number): number {
+function retentionFor(c: Of<ConstraintKind.BonusRetention>, landArea: number, percent: number): number {
   if (percent <= EPS) return 0;
   return r6((Math.max(percent, c.percentPerStep) / c.percentPerStep) * (landArea / c.landAreaPerM3));
 }
 
-function roadSetbackRequired(c: Of<"road-setback">, row: number): { required: number; from: "boundary" | "centre" } {
+function roadSetbackRequired(c: Of<ConstraintKind.RoadSetback>, row: number): { required: number; from: MeasuredFrom } {
   // Para 1 (roads under 6 m: 3 m from the centre line) and para 2 bands both
   // apply; the larger centre-line distance governs.
   const band = c.bands.find((x) => (x.rowBelow === undefined || row < x.rowBelow) && (x.rowAtMost === undefined || row <= x.rowAtMost));
-  if (!band) return { required: 0, from: "boundary" };
+  if (!band) return { required: 0, from: MeasuredFrom.Boundary };
   if (band.fromCentre !== undefined) {
     const fromCentre = row < c.narrowRoadBelow ? Math.max(band.fromCentre, c.narrowFromCentre) : band.fromCentre;
-    return { required: fromCentre, from: "centre" };
+    return { required: fromCentre, from: MeasuredFrom.Centre };
   }
-  if (band.fractionOfRow !== undefined) return { required: r6(band.fractionOfRow * row), from: "boundary" };
-  return { required: band.fromBoundary ?? 0, from: "boundary" };
+  if (band.fractionOfRow !== undefined) return { required: r6(band.fractionOfRow * row), from: MeasuredFrom.Boundary };
+  return { required: band.fromBoundary ?? 0, from: MeasuredFrom.Boundary };
 }
 
-export function evaluate(plot: Plot, b: Building, bundle: Bundle, options: Options = {}): Result {
+export function evaluate(plot: Plot, b: Building, bundle: Bundle, options: Options): Result {
   const rules = bundle.rules.filter((r) => applies(r, b));
   const checks: Check[] = [];
   const add = (c: Check) => checks.push(c);
   const land = plot.landArea;
-  const openSpace = b.openSpace ?? land - b.footprint;
+  const openSpace = b.openSpace;
   const frontRoads = plot.roads.filter((r) => r.frontage > 0);
 
   // ---- Zone: FAR, bonuses, OSR, green area ----
-  const far = one(rules, "far-base");
+  const far = one(rules, ConstraintKind.FarBase);
   const base = far ? r6(land * far.c.ratio) : Infinity;
-  const ret = one(rules, "bonus-retention");
-  const cap = one(rules, "bonus-cap");
+  const ret = one(rules, ConstraintKind.BonusRetention);
+  const cap = one(rules, ConstraintKind.BonusCap);
   const capPct = cap?.c.maxPercent ?? 0;
   // Bonuses other than cl.55 need facts the inputs do not carry (affordable
   // units, public open space, park-and-ride bays, energy rating); they earn 0.
@@ -89,90 +90,101 @@ export function evaluate(plot: Plot, b: Building, bundle: Bundle, options: Optio
   if (far) {
     add({
       ruleId: far.rule.id,
-      status: le(b.floorArea, maxProvided) ? "pass" : "fail",
+      status: le(b.floorArea, maxProvided) ? CheckStatus.Pass : CheckStatus.Fail,
       requirement: `floor area ≤ land × ${far.c.ratio} × (1 + bonus earned ${r6(providedPct)}%)`,
       required: maxProvided,
       actual: b.floorArea,
-      sense: "max",
+      sense: Sense.Max,
       detail: `base ${base} m²; FAR ${r6(b.floorArea / land)}`,
     });
   }
   if (ret && far && neededPct > EPS) {
     add({
       ruleId: ret.rule.id,
-      status: le(designRetention, b.retentionM3) ? "pass" : "fail",
+      status: le(designRetention, b.retentionM3) ? CheckStatus.Pass : CheckStatus.Fail,
       requirement: `retention ≥ 1 m³ per ${ret.c.landAreaPerM3} m² of land per ${ret.c.percentPerStep}% of bonus used (bonus used ${r6(neededPct)}%, at most ${ret.c.maxPercent}%)`,
       required: designRetention,
       actual: b.retentionM3,
-      sense: "min",
+      sense: Sense.Min,
       detail: `earns ${r6(providedPct)}%; full ${ret.c.maxPercent}% needs ${fullRetention} m³`,
     });
   }
-  for (const nm of find(rules, "bonus-not-modelled")) {
-    add({ ruleId: nm.rule.id, status: "not-evaluated", requirement: `bonus up to ${nm.c.maxPercent}% for ${nm.c.requires}`, detail: "not claimed; earns 0%" });
+  for (const nm of find(rules, ConstraintKind.BonusNotModelled)) {
+    add({
+      ruleId: nm.rule.id,
+      status: CheckStatus.NotEvaluated,
+      requirement: `bonus up to ${nm.c.maxPercent}% for ${nm.c.requires}`,
+      detail: "not claimed; earns 0%",
+    });
   }
   if (cap && far) {
     add({
       ruleId: cap.rule.id,
-      status: le(neededPct, cap.c.maxPercent) ? "pass" : "fail",
+      status: le(neededPct, cap.c.maxPercent) ? CheckStatus.Pass : CheckStatus.Fail,
       requirement: `combined bonus (cl.51–56) ≤ ${cap.c.maxPercent}%`,
       required: cap.c.maxPercent,
       actual: r6(neededPct),
-      sense: "max",
+      sense: Sense.Max,
     });
   }
 
-  const osr = one(rules, "osr");
+  const osr = one(rules, ConstraintKind.Osr);
   const minOsr = osr ? r6((osr.c.minPercentOfFloorArea / 100) * b.floorArea) : 0;
   if (osr) {
     add({
       ruleId: osr.rule.id,
-      status: le(minOsr, openSpace) ? "pass" : "fail",
+      status: le(minOsr, openSpace) ? CheckStatus.Pass : CheckStatus.Fail,
       requirement: `open space ≥ ${osr.c.minPercentOfFloorArea}% of actual floor area`,
       required: minOsr,
       actual: openSpace,
-      sense: "min",
+      sense: Sense.Min,
       detail: `OSR ${r6((openSpace / b.floorArea) * 100)}%`,
     });
   }
-  const green = one(rules, "green-area");
-  const greenAreaBasis = options.greenAreaBasis ?? "actual-floor-area";
-  const greenBasis = greenAreaBasis === "base-floor-area" ? Math.min(b.floorArea, base) : b.floorArea;
+  const green = one(rules, ConstraintKind.GreenArea);
+  const greenAreaBasis = options.greenAreaBasis;
+  const greenBasis = greenAreaBasis === GreenAreaBasis.BaseFloorArea ? Math.min(b.floorArea, base) : b.floorArea;
   const minGreen = green && osr ? r6((green.c.percentOfMinOpenSpace / 100) * (osr.c.minPercentOfFloorArea / 100) * greenBasis) : 0;
   if (green && osr) {
     add(
       b.greenArea === undefined
-        ? { ruleId: green.rule.id, status: "not-evaluated", requirement: "green area input missing", required: minGreen }
+        ? { ruleId: green.rule.id, status: CheckStatus.NotEvaluated, requirement: "green area input missing", required: minGreen }
         : {
             ruleId: green.rule.id,
-            status: le(minGreen, b.greenArea) ? "pass" : "fail",
-            requirement: `permeable planted area ≥ ${green.c.percentOfMinOpenSpace}% of the minimum open space on ${greenAreaBasis === "base-floor-area" ? "base" : "actual"} floor area (${greenBasis} m²)`,
+            status: le(minGreen, b.greenArea) ? CheckStatus.Pass : CheckStatus.Fail,
+            requirement: `permeable planted area ≥ ${green.c.percentOfMinOpenSpace}% of the minimum open space on ${greenAreaBasis === GreenAreaBasis.BaseFloorArea ? "base" : "actual"} floor area (${greenBasis} m²)`,
             required: minGreen,
             actual: b.greenArea,
-            sense: "min",
+            sense: Sense.Min,
           },
     );
   }
 
   // ---- Use and size tier (plan cl.20 para 2 item 9) with road access (cl.36) ----
-  const tierRule = one(rules, "condo-size-tier");
-  const access = one(rules, "road-exception-access");
+  const tierRule = one(rules, ConstraintKind.CondoSizeTier);
+  const access = one(rules, ConstraintKind.RoadExceptionAccess);
   if (tierRule) {
     const t = tierRule.c;
     const tier = t.tiers.find((x) => b.floorArea > x.aboveArea + EPS && (x.upToArea === null || le(b.floorArea, x.upToArea)));
     if (b.floorArea <= t.baseMaxArea + EPS || !tier) {
-      add({ ruleId: tierRule.rule.id, status: "pass", requirement: `condominium ≤ ${t.baseMaxArea} m² is not prohibited`, required: t.baseMaxArea, actual: b.floorArea, sense: "max" });
+      add({
+        ruleId: tierRule.rule.id,
+        status: CheckStatus.Pass,
+        requirement: `condominium ≤ ${t.baseMaxArea} m² is not prohibited`,
+        required: t.baseMaxArea,
+        actual: b.floorArea,
+        sense: Sense.Max,
+      });
     } else {
       const byStation = plot.stationDistanceM !== null && le(plot.stationDistanceM, tier.stationWithinM);
       const band = access?.c.bands.filter((x) => x.minRow <= tier.minRow + EPS).sort((a, z) => z.minRow - a.minRow)[0];
-      const roadOk = (r: Road) =>
-        le(tier.minRow, r.row) && (!band || (le(band.minSide, r.frontage) && le(band.otherEndMinRow, r.connectsToRow ?? 0)));
+      const roadOk = (r: Road) => le(tier.minRow, r.row) && (!band || (le(band.minSide, r.frontage) && le(band.otherEndMinRow, r.connectsToRow ?? 0)));
       const wideEnough = frontRoads.filter((r) => le(tier.minRow, r.row));
       const byRoad = frontRoads.some(roadOk);
       const tierName = `${tier.aboveArea}–${tier.upToArea ?? "∞"} m²`;
       add({
         ruleId: tierRule.rule.id,
-        status: byStation || byRoad ? "pass" : "fail",
+        status: byStation || byRoad ? CheckStatus.Pass : CheckStatus.Fail,
         requirement: `condominium ${tierName}: on a public road with ROW ≥ ${tier.minRow} m, or within ${tier.stationWithinM} m of a station`,
         detail: `station ${plot.stationDistanceM ?? "none"} m; widest frontage road ROW ${Math.max(0, ...frontRoads.map((r) => r.row))} m${byRoad ? "" : wideEnough.length ? " (wide enough, but cl.36 access fails)" : ""}`,
       });
@@ -183,74 +195,82 @@ export function evaluate(plot: Plot, b: Building, bundle: Bundle, options: Optio
           : `no frontage road with ROW ≥ ${tier.minRow} m`;
         add({
           ruleId: access.rule.id,
-          status: byStation ? "not-evaluated" : byRoad ? "pass" : "fail",
+          status: byStation ? CheckStatus.NotEvaluated : byRoad ? CheckStatus.Pass : CheckStatus.Fail,
           requirement: `road route for ROW ≥ ${band.minRow} m: plot side ≥ ${band.minSide} m on it, running on to a road ≥ ${band.otherEndMinRow} m`,
           required: band.minSide,
           actual: best?.frontage,
-          sense: "min",
+          sense: Sense.Min,
           detail: byStation ? `exception met through the station; road route: ${byRoad ? "also met" : why}` : why,
         });
       }
     }
   }
-  for (const p of find(rules, "use-prohibition")) {
-    if (p.rule.id !== tierRule?.rule.id) add({ ruleId: p.rule.id, status: "not-evaluated", requirement: `prohibited: ${p.c.prohibited}`, detail: "not a condominium use" });
+  for (const p of find(rules, ConstraintKind.UseProhibition)) {
+    if (p.rule.id !== tierRule?.rule.id)
+      add({ ruleId: p.rule.id, status: CheckStatus.NotEvaluated, requirement: `prohibited: ${p.c.prohibited}`, detail: "not a condominium use" });
   }
 
   // ---- Building control: FAR 10, open space on land, setbacks, frontage ----
-  const far10 = one(rules, "far-max-building-control");
+  const far10 = one(rules, ConstraintKind.FarMaxBuildingControl);
   if (far10) {
     const max = r6(land * far10.c.ratio);
-    add({ ruleId: far10.rule.id, status: le(b.floorArea, max) ? "pass" : "fail", requirement: `floor area ≤ land × ${far10.c.ratio}`, required: max, actual: b.floorArea, sense: "max" });
+    add({
+      ruleId: far10.rule.id,
+      status: le(b.floorArea, max) ? CheckStatus.Pass : CheckStatus.Fail,
+      requirement: `floor area ≤ land × ${far10.c.ratio}`,
+      required: max,
+      actual: b.floorArea,
+      sense: Sense.Max,
+    });
   }
   let minLand = 0;
-  for (const o of find(rules, "open-space-of-land")) {
+  for (const o of find(rules, ConstraintKind.OpenSpaceOfLand)) {
     const req = r6((o.c.minPercent / 100) * land);
     minLand = Math.max(minLand, req);
     add({
       ruleId: o.rule.id,
-      status: le(req, openSpace) ? "pass" : "fail",
+      status: le(req, openSpace) ? CheckStatus.Pass : CheckStatus.Fail,
       requirement: `open space ≥ ${o.c.minPercent}% of land`,
       required: req,
       actual: openSpace,
-      sense: "min",
+      sense: Sense.Min,
       detail: `${r6((openSpace / land) * 100)}% of land`,
     });
   }
-  const setback = one(rules, "boundary-setback");
+  const setback = one(rules, ConstraintKind.BoundarySetback);
   if (setback) {
     add(
       b.minBoundarySetback === undefined
-        ? { ruleId: setback.rule.id, status: "not-evaluated", requirement: "setback input missing", required: setback.c.min }
+        ? { ruleId: setback.rule.id, status: CheckStatus.NotEvaluated, requirement: "setback input missing", required: setback.c.min }
         : {
             ruleId: setback.rule.id,
-            status: le(setback.c.min, b.minBoundarySetback) ? "pass" : "fail",
+            status: le(setback.c.min, b.minBoundarySetback) ? CheckStatus.Pass : CheckStatus.Fail,
             requirement: `outermost part ≥ ${setback.c.min} m from neighbours' land and public roads`,
             required: setback.c.min,
             actual: b.minBoundarySetback,
-            sense: "min",
+            sense: Sense.Min,
           },
     );
   }
-  const roadSb = one(rules, "road-setback");
+  const roadSb = one(rules, ConstraintKind.RoadSetback);
   const roadSetbacks: Limits["roadSetbacks"] = [];
   if (roadSb && (b.floors > 2 || b.height > 8)) {
     for (const r of plot.roads) {
       const req = roadSetbackRequired(roadSb.c, r.row);
       roadSetbacks.push({ road: r.name, required: req.required, measuredFrom: req.from });
       if (r.buildingSetback === undefined) continue;
-      const actual = req.from === "centre" ? r6(r.buildingSetback + r.row / 2) : r.buildingSetback;
+      const actual = req.from === MeasuredFrom.Centre ? r6(r.buildingSetback + r.row / 2) : r.buildingSetback;
       add({
         ruleId: roadSb.rule.id,
-        status: le(req.required, actual) ? "pass" : "fail",
-        requirement: `building line ≥ ${req.required} m from the ${req.from === "centre" ? "centre line" : "boundary"} of ${r.name} (ROW ${r.row} m)`,
+        status: le(req.required, actual) ? CheckStatus.Pass : CheckStatus.Fail,
+        requirement: `building line ≥ ${req.required} m from the ${req.from === MeasuredFrom.Centre ? "centre line" : "boundary"} of ${r.name} (ROW ${r.row} m)`,
         required: req.required,
         actual,
-        sense: "min",
+        sense: Sense.Min,
       });
     }
   }
-  const front = one(rules, "frontage");
+  const front = one(rules, ConstraintKind.Frontage);
   let frontageLimit: Limits["frontage"] = null;
   if (front) {
     const tier = front.c.tiers.find((x) => x.floorAreaUpTo === null || le(b.floorArea, x.floorAreaUpTo))!;
@@ -258,44 +278,51 @@ export function evaluate(plot: Plot, b: Building, bundle: Bundle, options: Optio
     const ok = (r: Road) => le(tier.minRow, r.row) && le(tier.connectMinRow, r.connectsToRow ?? 0);
     const candidates = frontRoads.filter(ok);
     const best = (candidates.length ? candidates : frontRoads).reduce<Road | undefined>((m, r) => (!m || r.frontage > m.frontage ? r : m), undefined);
-    const sideOk = !!best && candidates.includes(best) && le(tier.minSide, best.frontage);
+    const sideOk = !!best && candidates.indexOf(best) >= 0 && le(tier.minSide, best.frontage);
     add({
       ruleId: front.rule.id,
-      status: sideOk ? "pass" : "fail",
+      status: sideOk ? CheckStatus.Pass : CheckStatus.Fail,
       requirement: `a plot side ≥ ${tier.minSide} m on a public road with ROW ≥ ${tier.minRow} m running on to a road ≥ ${tier.connectMinRow} m`,
       required: tier.minSide,
       actual: best?.frontage,
-      sense: "min",
+      sense: Sense.Min,
       detail: best ? `${best.name}: ROW ${best.row} m, onward ${best.connectsToRow ?? "?"} m` : "no frontage road",
     });
     if (b.fireAccessWidth !== undefined) {
       add({
         ruleId: front.rule.id,
-        status: le(front.c.accessStripMinWidth, b.fireAccessWidth) ? "pass" : "fail",
+        status: le(front.c.accessStripMinWidth, b.fireAccessWidth) ? CheckStatus.Pass : CheckStatus.Fail,
         requirement: `clear strip ≥ ${front.c.accessStripMinWidth} m from the road to the building (fire access)`,
         required: front.c.accessStripMinWidth,
         actual: b.fireAccessWidth,
-        sense: "min",
+        sense: Sense.Min,
       });
     }
   }
-  const fos = one(rules, "front-open-space");
+  const fos = one(rules, ConstraintKind.FrontOpenSpace);
   let frontOpen: Limits["frontOpenSpace"] = null;
   if (fos && (b.floors > 2 || b.height > 8)) {
     const minWidth = b.floors > 3 ? fos.c.minWidthOver3Floors : fos.c.minWidth;
     const fo = b.frontOpenSpace;
     const minLength = fo ? r6(fo.perimeter * fos.c.minLengthPerimeterFraction) : NaN;
     frontOpen = { minWidth, minLength };
-    if (!fo) add({ ruleId: fos.rule.id, status: "not-evaluated", requirement: "front open space input missing", required: minWidth });
+    if (!fo) add({ ruleId: fos.rule.id, status: CheckStatus.NotEvaluated, requirement: "front open space input missing", required: minWidth });
     else {
-      add({ ruleId: fos.rule.id, status: le(minWidth, fo.width) ? "pass" : "fail", requirement: `front open space width ≥ ${minWidth} m`, required: minWidth, actual: fo.width, sense: "min" });
       add({
         ruleId: fos.rule.id,
-        status: le(minLength, fo.length) ? "pass" : "fail",
+        status: le(minWidth, fo.width) ? CheckStatus.Pass : CheckStatus.Fail,
+        requirement: `front open space width ≥ ${minWidth} m`,
+        required: minWidth,
+        actual: fo.width,
+        sense: Sense.Min,
+      });
+      add({
+        ruleId: fos.rule.id,
+        status: le(minLength, fo.length) ? CheckStatus.Pass : CheckStatus.Fail,
         requirement: `front open space continuous length ≥ 1/6 of the building perimeter (${fo.perimeter} m)`,
         required: minLength,
         actual: fo.length,
-        sense: "min",
+        sense: Sense.Min,
       });
     }
   }
@@ -306,7 +333,7 @@ export function evaluate(plot: Plot, b: Building, bundle: Bundle, options: Optio
   // (corner) or cl.45 (flanking roads) when their conditions hold. Roads of
   // unknown public status are evaluated both ways; agreeing cases give pass or
   // fail, disagreeing ones a warning.
-  const planes = find(rules, "height-plane");
+  const planes = find(rules, ConstraintKind.HeightPlane);
   const heightPlane: HeightPlaneCase[] = [];
   const heightLimitAt: Limits["heightLimitAt"] = [];
   const points = b.heightPoints ?? [];
@@ -318,12 +345,17 @@ export function evaluate(plot: Plot, b: Building, bundle: Bundle, options: Optio
     return r;
   };
   for (const pt of points) for (const n of Object.keys(pt.distances)) road(n);
-  const flank = one(rules, "height-plane-flanking-roads");
-  const corner = one(rules, "height-plane-corner");
-  const wide = one(rules, "height-plane-wide-road");
-  const unknown = plot.roads.filter((r) => r.public === "unknown");
-  const cases = unknown.length ? [{ label: "unknown roads as public", assume: true }, { label: "unknown roads as not public", assume: false }] : [{ label: "", assume: false }];
-  const isPublic = (r: Road, assume: boolean) => r.public === true || (r.public === "unknown" && assume);
+  const flank = one(rules, ConstraintKind.HeightPlaneFlankingRoads);
+  const corner = one(rules, ConstraintKind.HeightPlaneCorner);
+  const wide = one(rules, ConstraintKind.HeightPlaneWideRoad);
+  const unknown = plot.roads.filter((r) => r.public === PublicStatus.Unknown);
+  const cases = unknown.length
+    ? [
+        { label: PublicStatusCase.UnknownAsPublic, assume: true },
+        { label: PublicStatusCase.UnknownAsNotPublic, assume: false },
+      ]
+    : [{ label: PublicStatusCase.AsGiven, assume: false }];
+  const isPublic = (r: Road, assume: boolean) => r.public === PublicStatus.Public || (r.public === PublicStatus.Unknown && assume);
   type Gov = { road: Road; reason: GoverningReason; nearest: Road; ignored: string[]; notes: string[] } | { error: string };
   const govern = (assume: boolean): Gov => {
     const pub = plot.roads.filter((r) => isPublic(r, assume));
@@ -332,27 +364,44 @@ export function evaluate(plot: Plot, b: Building, bundle: Bundle, options: Optio
     const unranked = pub.filter((r) => r.buildingSetback === undefined);
     if (unranked.length) return { error: `no building setback for ${unranked.map((r) => r.name).join(", ")}; the nearest public road cannot be found` };
     // Nearest by building setback; on a tie the narrower road (stricter plane).
-    const nearest = [...pub].sort((x, y) => x.buildingSetback! - y.buildingSetback! || x.row - y.row)[0];
+    const nearest = [...pub].sort((x, y) => x.buildingSetback! - y.buildingSetback! || x.row - y.row)[0]!;
     const notes: string[] = [];
     const cn = plot.cornerRoads;
     if (corner && cn && cn.narrower === nearest.name) {
       const w = road(cn.wider);
-      const why = !isPublic(w, assume) ? `${w.name} is not public` : !(w.row > nearest.row) ? `${w.name} is not wider` : !le(cn.buildingLengthAlongNarrower, corner.c.maxLengthAlongNarrower) ? `length along ${nearest.name} ${cn.buildingLengthAlongNarrower} m > ${corner.c.maxLengthAlongNarrower} m` : "";
-      if (!why) return { road: w, reason: "cl.46 corner", nearest, ignored, notes };
+      const why = !isPublic(w, assume)
+        ? `${w.name} is not public`
+        : !(w.row > nearest.row)
+          ? `${w.name} is not wider`
+          : !le(cn.buildingLengthAlongNarrower, corner.c.maxLengthAlongNarrower)
+            ? `length along ${nearest.name} ${cn.buildingLengthAlongNarrower} m > ${corner.c.maxLengthAlongNarrower} m`
+            : "";
+      if (!why) return { road: w, reason: GoverningReason.Corner, nearest, ignored, notes };
       notes.push(`cl.46 not applied: ${why}`);
     }
     const fl = plot.flankingRoads;
     if (flank && fl && fl.narrower === nearest.name) {
       const w = road(fl.wider);
-      const why = !isPublic(w, assume) ? `${w.name} is not public` : !(w.row > nearest.row) ? `${w.name} is not wider` : !le(fl.spacing, flank.c.maxRoadSpacing) ? `roads ${fl.spacing} m apart > ${flank.c.maxRoadSpacing} m` : !le(fl.buildingWidthAlongWider, flank.c.maxWidthAlongWider) ? `width along ${w.name} ${fl.buildingWidthAlongWider} m > ${flank.c.maxWidthAlongWider} m` : "";
-      if (!why) return { road: w, reason: "cl.45 flanking roads", nearest, ignored, notes };
+      const why = !isPublic(w, assume)
+        ? `${w.name} is not public`
+        : !(w.row > nearest.row)
+          ? `${w.name} is not wider`
+          : !le(fl.spacing, flank.c.maxRoadSpacing)
+            ? `roads ${fl.spacing} m apart > ${flank.c.maxRoadSpacing} m`
+            : !le(fl.buildingWidthAlongWider, flank.c.maxWidthAlongWider)
+              ? `width along ${w.name} ${fl.buildingWidthAlongWider} m > ${flank.c.maxWidthAlongWider} m`
+              : "";
+      if (!why) return { road: w, reason: GoverningReason.FlankingRoads, nearest, ignored, notes };
       notes.push(`cl.45 not applied: ${why}`);
     }
-    return { road: nearest, reason: "cl.44 nearest public road", nearest, ignored, notes };
+    return { road: nearest, reason: GoverningReason.NearestPublicRoad, nearest, ignored, notes };
   };
   const govs = cases.map((c) => ({ ...c, gov: govern(c.assume) }));
   // Checklist entries for the declared road pairs: did they hand the plane over?
-  for (const [rule, pair, reason] of [[corner, plot.cornerRoads, "cl.46 corner"], [flank, plot.flankingRoads, "cl.45 flanking roads"]] as const) {
+  for (const [rule, pair, reason] of [
+    [corner, plot.cornerRoads, GoverningReason.Corner],
+    [flank, plot.flankingRoads, GoverningReason.FlankingRoads],
+  ] as const) {
     if (!rule || !pair || !planes.length) continue;
     const lines = govs.map(({ label, gov }) => {
       const pre = label ? `${label}: ` : "";
@@ -363,70 +412,86 @@ export function evaluate(plot: Plot, b: Building, bundle: Bundle, options: Optio
     });
     add({
       ruleId: rule.rule.id,
-      status: lines.some((l) => l.applied) ? "pass" : "not-evaluated",
+      status: lines.some((l) => l.applied) ? CheckStatus.Pass : CheckStatus.NotEvaluated,
       requirement: `${pair.narrower} → ${pair.wider}: measure from the wider road when the conditions hold`,
       detail: lines.map((l) => l.text).join(" | "),
     });
   }
   for (const p of planes) {
     // Per case: the governing road, the ROW used and the check for each point.
-    type PointCheck = { status: Status; limit?: number; text: string };
+    type PointCheck = { status: CheckStatus; limit?: number; text: string };
     const perCase = govs.map(({ label, gov }) => {
       if ("error" in gov) return { label, error: gov.error, checks: [] as PointCheck[] };
       let row = gov.road.row;
       let reason = gov.reason;
       // BMA 2544 cl.49 para 2: within 100 m of a road ≥ 80 m wide with a
       // ≥ 12 m access to it, the height is computed from that road's width.
-      if (p.rule.id === "bma2544.cl49" && wide && plot.wideRoad && le(wide.c.minRoadWidth, plot.wideRoad.row) && le(plot.wideRoad.distanceM, wide.c.withinM) && le(wide.c.minAccessWidth, plot.wideRoad.accessWidth)) {
+      if (
+        p.rule.id === RuleId.Bma2544Cl49 &&
+        wide &&
+        plot.wideRoad &&
+        le(wide.c.minRoadWidth, plot.wideRoad.row) &&
+        le(plot.wideRoad.distanceM, wide.c.withinM) &&
+        le(wide.c.minAccessWidth, plot.wideRoad.accessWidth)
+      ) {
         row = plot.wideRoad.row;
-        reason = "BMA cl.49 para 2";
+        reason = GoverningReason.WideRoad;
       }
       heightPlane.push({ rule: p.rule.id, case: label, road: gov.road.name, row, reason, nearest: gov.nearest.name, ignoredNonPublic: gov.ignored });
       const basis = `${gov.road.name} (ROW ${row} m; ${reason}${gov.notes.length ? `; ${gov.notes.join("; ")}` : ""})`;
       const checks = points.map((pt): PointCheck => {
         const d = pt.distances[gov.road.name];
-        if (d === undefined) return { status: "not-evaluated", text: `no distance from this point to ${gov.road.name}` };
+        if (d === undefined) return { status: CheckStatus.NotEvaluated, text: `no distance from this point to ${gov.road.name}` };
         const limit = heightLimit(row, d, p.c.slope);
-        if (p.rule.id === planes[0].rule.id) heightLimitAt.push({ case: label, road: gov.road.name, distance: d, limit, label: pt.label });
-        if (pt.height === undefined) return { status: "not-evaluated", limit, text: "limit only" };
-        if (pt.rooftopStructure && p.c.rooftopStructuresExcluded) return { status: "not-evaluated", limit, text: "rooftop structure excluded from building height (MR 68 cl.3)" };
-        return { status: le(pt.height, limit) ? "pass" : "fail", limit, text: `${p.c.slope} × (${row} + ${d}) from the opposite boundary of ${basis}` };
+        if (p.rule.id === planes[0]!.rule.id) heightLimitAt.push({ case: label, road: gov.road.name, distance: d, limit, label: pt.label });
+        if (pt.height === undefined) return { status: CheckStatus.NotEvaluated, limit, text: "limit only" };
+        if (pt.rooftopStructure && p.c.rooftopStructuresExcluded)
+          return { status: CheckStatus.NotEvaluated, limit, text: "rooftop structure excluded from building height (MR 68 cl.3)" };
+        return {
+          status: le(pt.height, limit) ? CheckStatus.Pass : CheckStatus.Fail,
+          limit,
+          text: `${p.c.slope} × (${row} + ${d}) from the opposite boundary of ${basis}`,
+        };
       });
       return { label, error: undefined, checks };
     });
     if (!points.some((x) => x.height !== undefined)) {
-      add({ ruleId: p.rule.id, status: "not-evaluated", requirement: "no building height at a known distance", detail: points.length ? "limits only" : undefined });
+      add({
+        ruleId: p.rule.id,
+        status: CheckStatus.NotEvaluated,
+        requirement: "no building height at a known distance",
+        detail: points.length ? "limits only" : undefined,
+      });
       continue;
     }
     const errors = perCase.filter((c) => c.error);
     if (errors.length) {
-      add({ ruleId: p.rule.id, status: "not-evaluated", requirement: "governing road", detail: errors.map((c) => `${c.label ? `${c.label}: ` : ""}${c.error}`).join("; ") });
+      add({
+        ruleId: p.rule.id,
+        status: CheckStatus.NotEvaluated,
+        requirement: "governing road",
+        detail: errors.map((c) => `${c.label ? `${c.label}: ` : ""}${c.error}`).join("; "),
+      });
       continue;
     }
     points.forEach((pt, i) => {
       if (pt.height === undefined) return;
-      const cs = perCase.map((c) => ({ label: c.label, ...c.checks[i] }));
+      const cs = perCase.map((c) => ({ label: c.label, ...c.checks[i]! }));
       const statuses = new Set(cs.map((c) => c.status));
-      const status: Status = statuses.size === 1 ? cs[0].status : statuses.has("not-evaluated") ? "not-evaluated" : "warning";
+      const status: CheckStatus = statuses.size === 1 ? cs[0]!.status : statuses.has(CheckStatus.NotEvaluated) ? CheckStatus.NotEvaluated : CheckStatus.Warning;
       const limits = cs.map((c) => c.limit).filter((x): x is number => x !== undefined);
       add({
         ruleId: p.rule.id,
         status,
-        requirement: cs.map((c) => `${c.label ? `${c.label}: ` : ""}height ≤ ${c.limit ?? "?"} = ${c.text}${cs.length > 1 ? ` [${c.status}]` : ""}`).join(" | "),
+        requirement: cs
+          .map((c) => `${c.label ? `${c.label}: ` : ""}height ≤ ${c.limit ?? "?"} = ${c.text}${cs.length > 1 ? ` [${c.status}]` : ""}`)
+          .join(" | "),
         required: limits.length ? Math.min(...limits) : undefined,
         actual: pt.height,
-        sense: "max",
+        sense: Sense.Max,
         detail: pt.label,
       });
     });
-  }
-
-  // ---- Binding constraint: the evaluated numeric check with the least slack ----
-  let binding: Result["binding"] = null;
-  for (const c of checks) {
-    if ((c.status !== "pass" && c.status !== "fail") || c.required === undefined || c.actual === undefined || !c.sense) continue;
-    const u = c.sense === "max" ? c.actual / c.required : c.required / c.actual;
-    if (!binding || u > binding.utilisation) binding = { ruleId: c.ruleId, utilisation: r6(u) };
   }
 
   return {
@@ -453,6 +518,17 @@ export function evaluate(plot: Plot, b: Building, bundle: Bundle, options: Optio
       frontOpenSpace: frontOpen,
     },
     checks,
-    binding,
+    binding: bindingOf(checks),
   };
+}
+
+// Binding constraint: the evaluated numeric check with the least slack.
+export function bindingOf(checks: Check[]): Binding | null {
+  let binding: Binding | null = null;
+  for (const c of checks) {
+    if ((c.status !== CheckStatus.Pass && c.status !== CheckStatus.Fail) || c.required === undefined || c.actual === undefined || !c.sense) continue;
+    const u = c.sense === Sense.Max ? c.actual / c.required : c.required / c.actual;
+    if (!binding || u > binding.utilisation) binding = { ruleId: c.ruleId, utilisation: r6(u) };
+  }
+  return binding;
 }
