@@ -17,9 +17,10 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "sdk:example": "pnpm --filter @gm-bangkok/sdk run example",
-    "map:dev": "pnpm --filter @gm-bangkok/map run dev",
+    "map:dev": "pnpm --filter @gm-bangkok/sdk build && pnpm --filter @gm-bangkok/map run dev",
     "map:chunks": "pnpm --filter @gm-bangkok/map run chunks",
-    "map:build": "pnpm --filter @gm-bangkok/map run build"
+    "map:build": "pnpm --filter @gm-bangkok/map... run build",
+    "map:reference": "pnpm --filter @gm-bangkok/sdk build && pnpm --filter @gm-bangkok/map run reference"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

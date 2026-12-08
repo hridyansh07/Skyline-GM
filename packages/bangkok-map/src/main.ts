@@ -1,5 +1,6 @@
 import "ol/ol.css";
 import "./style.css";
+import { sha256Hex } from "@gm-bangkok/sdk";
 import Feature from "ol/Feature.js";
 import Map from "ol/Map.js";
 import View from "ol/View.js";
@@ -19,7 +20,10 @@ import { point, projection, readContext, type EN } from "./context";
 import { BuildingType, CanalUse, FarBonus, FeatureKind, HeightSource, MapMode, Overlay, RowSource, enumValues } from "./enums";
 import { mapOverlays } from "./layers";
 import { inZone, isValid, roadReference, waterDistance, type PlotInput } from "./plot";
+import { PlotSdkAdapter } from "./plot-sdk";
+import { loadRules } from "./rules";
 import { parseChoice, parseContext, parseManifest } from "./validate";
+import bundle from "virtual:rule-bundle";
 
 const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const mapElement = el("map");
@@ -73,10 +77,19 @@ const palette = {
 };
 
 async function start() {
-  const response = await fetch(new URL("2d/zone-context.geojson", assetURL));
-  if (!response.ok) throw new Error("Run the offline context build to generate the map assets.");
-  const context = parseContext({ json: await response.json() });
+  const contextURL = new URL("2d/zone-context.geojson", assetURL);
+  contextURL.searchParams.set("sha256", bundle.contextSha256);
+  const response = await fetch(contextURL);
+  if (!response.ok) throw new Error("The committed map snapshot is missing.");
+  const bytes = await response.arrayBuffer();
+  const text = new TextDecoder().decode(bytes);
+  const sha256 = globalThis.crypto?.subtle
+    ? Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)), (b) => ("0" + b.toString(16)).slice(-2)).join("")
+    : sha256Hex(text);
+  if (sha256 !== bundle.contextSha256) throw new Error("Map context SHA-256 does not match the committed snapshot.");
+  const context = parseContext({ json: JSON.parse(text) });
   const features = readContext(context);
+  const adapter = new PlotSdkAdapter({ context, features, snapshotSha256: sha256 });
   const layerSource = (kind: FeatureKind) => new VectorSource({ features: features.filter((f) => f.get("kind") === kind), wrapX: false });
   const zone = layerSource(FeatureKind.Zone);
   const roads = layerSource(FeatureKind.Road);
@@ -231,22 +244,41 @@ async function start() {
     modes[MapMode.Road].disabled = mapHidden || !valid;
     clear.disabled = mapHidden || !plot;
 
+    const buildingType = parseChoice({ path: "#building", value: el<HTMLSelectElement>("building").value, values: enumValues(BuildingType) });
+    const roadId = selectedRoad ? String(selectedRoad.getId()) : null;
+    let sdk: PlotInput["sdk"] = null;
+    if (scoped) {
+      // Capture this draw/edit so a later design request cannot evaluate a different plot.
+      const polygon = plot.clone();
+      const roadOverrides = roadId ? { [roadId]: hasOverride ? { row: manual } : { include: true } } : {};
+      sdk = {
+        preview: adapter.derive({ polygon, buildingType, overrides: { roads: roadOverrides } }),
+        async evaluate({ design, overrides }) {
+          const roads = { ...roadOverrides, ...overrides?.roads };
+          if (roadId) roads[roadId] = { ...roadOverrides[roadId], ...overrides?.roads?.[roadId] };
+          const built = adapter.build({ polygon, buildingType, design, overrides: { ...overrides, roads } });
+          const evaluation = (await loadRules()).evaluate(built.input);
+          return { ...built, evaluation };
+        },
+      };
+    }
     payload = valid
       ? {
           plan_revision: context.planRevision,
           zone_code: scoped ? context.zoneCode : null,
-          building_type: parseChoice({ path: "#building", value: el<HTMLSelectElement>("building").value, values: enumValues(BuildingType) }),
+          building_type: buildingType,
           bonus_flags: [...bonusInputs]
             .filter((i) => i.checked)
             .map((i) => parseChoice({ path: "#far-bonuses", value: i.value, values: enumValues(FarBonus) })),
           plot_utm: plot.getCoordinates()[0] as EN[],
           plot_area_m2: plot.getArea(),
-          facing_road_id: selectedRoad ? String(selectedRoad.getId()) : null,
+          facing_road_id: roadId,
           road_row_m: row,
           road_row_source: row === null ? null : hasOverride ? RowSource.Manual : RowSource.SurveyGeometry,
           road_reference: selectedRoad && row !== null ? roadReference({ road: selectedRoad, plot, width: row }) : null,
           transit_dist_m: transit,
           canal_dist_m: canal,
+          sdk,
         }
       : null;
     mapElement.dispatchEvent(new CustomEvent<PlotInput | null>("plot-input", { detail: payload }));

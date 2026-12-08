@@ -26,6 +26,9 @@ importers:
 
   packages/bangkok-map:
     dependencies:
+      '@gm-bangkok/sdk':
+        specifier: workspace:*
+        version: link:../sdk
       earcut:
         specifier: ^3.0.2
         version: 3.2.4

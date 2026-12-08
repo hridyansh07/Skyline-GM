@@ -6,6 +6,7 @@ pnpm-lock.yaml
 # Written by scripts, so Prettier would fight the next run. Reformatting the
 # rule bundle would also change its sha256.
 packages/rules/bundle/
+packages/bangkok-map/public/assets/
 packages/legal-etl/manifest.json
 packages/legal-etl/REPORT.md
 packages/engine/diagnostics/height-roads.md

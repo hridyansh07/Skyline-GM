@@ -1,0 +1,21 @@
+{
+  "basis": "Drawn UTM 47N proxy around the mapped Life footprint and approach along Soi Charoen Suk to Rama IV. The BMA/OSM snapshot contains no authorized parcel or EIA roof outline. This is not a deed or a reconstruction from the approved area and frontage numbers.",
+  "footprintId": "osm-way/1249861556-1178",
+  "rama4Id": "road-96560-0",
+  "soiId": "road-95842-0",
+  "plot": [
+    [668906, 1517208],
+    [668917.4, 1517203.7],
+    [668929.1, 1517232.8],
+    [668931.4, 1517304.7],
+    [668925, 1517323],
+    [668922.3, 1517352.5],
+    [668883, 1517354],
+    [668810.5, 1517356],
+    [668810, 1517325],
+    [668863, 1517322],
+    [668866, 1517281],
+    [668889, 1517273],
+    [668906, 1517208]
+  ]
+}

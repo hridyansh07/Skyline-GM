@@ -11,11 +11,11 @@ import { CRS, local, readContext, vertex, type EN, type Manifest, type XYZ } fro
 import { ChunkMaterial, FeatureKind } from "../src/enums";
 import { parseContext, parseManifest } from "../src/validate";
 
-const assets = fileURLToPath(new URL("../../../.data/map-public/assets", import.meta.url));
+const verifyOnly = process.argv.includes("--verify");
+const assets = fileURLToPath(new URL(verifyOnly ? "../public/assets" : "../../../.data/map-public/assets", import.meta.url));
 const size = 250;
 const budget = 500_000;
 const tolerance = 0.01;
-const verifyOnly = process.argv.includes("--verify");
 const context = parseContext({ json: JSON.parse(await readFile(join(assets, "2d/zone-context.geojson"), "utf8")) });
 const format = readContext(context);
 

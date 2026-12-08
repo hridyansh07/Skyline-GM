@@ -4,19 +4,20 @@ This package builds a local, browser-only site study from the enacted 2013 BMA m
 
 ## Build from the repository root
 
-Use Node 22.12+, pnpm 10 and Python 3.12+. The first context build needs network access to BMA ArcGIS, HDX, the DuckDB extension repository, and Google Cloud Storage. No credentials are needed for these sources.
+Use Node 22.12+ and pnpm 10. The build reads the committed snapshot and rule bundle; it does not fetch map data.
 
 ```sh
 pnpm install --frozen-lockfile
-python3 -m venv .data/map-venv
-.data/map-venv/bin/pip install -r packages/bangkok-map/scripts/requirements.txt
-.data/map-venv/bin/python packages/bangkok-map/scripts/context.py
-pnpm map:chunks
 pnpm map:build
 pnpm --filter @gm-bangkok/map run preview
+pnpm map:reference
 ```
 
-The Python build caches the ArcGIS responses, HDX bbox subset and Google raster window in `.data/map-sources`. Remove that cache to fetch fresh source snapshots. `--without-google-heights` is an explicit degraded mode; the default build fails if the raster is unavailable. Generated files live in `.data/map-public/assets`; Vite copies them into `packages/bangkok-map/dist`. They are regenerated locally rather than committed. Review upstream redistribution terms, especially for the BMA layers, before publishing that directory.
+The [asset manifest](public/assets/snapshot.json) records byte hashes, data sources and the UTC dates of their original cached responses. Vite verifies all committed snapshot files and the pinned rule bundle before packaging them. The browser checks the context hash before drawing and the SDK checks the content-hashed rule bundle before evaluating.
+
+To intentionally refresh the snapshot, install `scripts/requirements.txt` into a Python 3.12+ environment, run `scripts/context.py`, then run `pnpm map:chunks`. These offline-build tools stage output under `.data/map-public/assets`; missing caches require network access and will fetch from the sources. Copy reviewed output to `public/assets`, refresh the per-file manifest from the cached source dates, and commit both together. Neither the normal build nor the app runs the ETL.
+
+Data credits: Bangkok Metropolitan Administration (CPUD zoning and base layers; redistribution terms to confirm); © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL, distributed by HOT through [HDX](https://data.humdata.org/dataset/hotosm_tha_buildings); Google Open Buildings 2.5D Temporal heights (CC BY 4.0). Confirm applicable terms and add visible map attribution before public deployment.
 
 ## Checks and data choices
 
@@ -27,6 +28,12 @@ The Python build caches the ArcGIS responses, HDX bbox subset and Google raster 
 
 ## Rule-engine handoff
 
-The editor dispatches `plot-input` events on the map element. [`PlotInput`](src/plot.ts) is the proposed map-side contract. The zone is `null` if a plot crosses or falls outside the target polygon; an invalid plot emits `null` for the entire payload. Transit is the shortest distance from the plot to a station point in the data, and canal distance is to a surveyed canal polygon. Missing values stay `null`. `road_reference` describes a sampled cross-section and tangent, not a complete statutory frontage model. Confirm the distance origins, permitted uses, bonus eligibility and frontage geometry with the rules owner before consuming this contract for a legal calculation.
+The map element's existing `plot-input` event includes `detail.sdk` for valid plots wholly inside enacted พ.3-27. `sdk.preview` has the derived plot data and candidate roads. Call `await sdk.evaluate({ design, overrides })` to get `{ input, provenance, evaluation }` from the in-browser SDK. Supply the building dimensions and optionally a closed UTM 47N footprint and roof coordinates. The footprint supplies plan area, setbacks and pair dimensions; roof coordinates supply distances to the candidate roads. Surveyed values can replace those measurements. Building floor area, height, storeys, open space and retention are design inputs; the editor does not invent them. The existing bonus flags do not imply design retention or earn unmapped bonuses.
 
-The legal document ETL supplies provenance, and this branch has no executable cited rule schema to reconcile with. The geometry solver, binding-face buffers, concepts, checklists, Smart EIA differential and bulk-height fuzzing gates remain downstream of that reconciliation. Draft plan values are not mixed into the enacted data. No public deployment is configured.
+- The adapter uses the same UTM 47N snapshot features as the renderer. It approximates road edges with piecewise centreline offsets from the sampled road-surface cross-section. For frontage it looks for outward-facing site edges within 2 m of the approximate road edge and within 30° of its direction. It uses the longest continuous frontage on each road. Segment aliases can be adjusted by feature ID. Check mapped candidates against a survey, especially where the road is curved, its near line is asymmetrical, or a centreline runs alongside an alley or driveway the map cannot classify.
+- ROW defaults to the narrowest measured `width_m` on the adjacent segments of the grouped road. `bma_width_m` remains separate, including when absent or disputed. An unmeasured road requires a manual ROW. A manual ROW does not move an already sampled near edge; when no sample exists, the adapter uses half the confirmed ROW as an approximate centreline offset. Use the per-road overrides for legal distances, status, frontage and inclusion. A BMA attribute can help identify an unmeasured candidate but never fills the SDK's ROW field.
+- Road status starts `unknown`. A nearby mapped junction proposes an onward ROW, but `connectsToRow` stays `null` until the caller confirms continuous public access. Station distance is to a station **point**, not the platform edge specified in cl.37; use a confirmed platform distance for tier conclusions. The snapshot does not establish any ≥80 m road exception; provide confirmed road/access dimensions if relevant.
+- For cl.46 the adapter looks for road contacts meeting at a plot corner. For cl.45 it looks for contacts on opposite-facing plot edges with overlapping spans. If more than one pair could apply, the SDK's single-pair fields require a confirmed pair or explicit `null`. The adapter emits a validation issue rather than picking a favorable road. Unknown public status remains the SDK's two-case calculation.
+- Green area defaults to actual floor area. Condo maps to `Use.Condominium`; hotel and office map to `Use.Other`, and the separate hotel and office use prohibitions remain `not-evaluated`. No rule, engine input, or golden expectation changes here.
+
+`pnpm map:reference` compares a visibly plausible drawn Life site proxy, its mapped OSM footprint and the unchanged Life EIA fixture. The snapshot has neither deed nor roof geometry. The script flags the GIS/EIA discrepancies and separately replays the EIA measurements, changing only Rama IV's ROW between the control and the 181.18 m case. Knightsbridge (พ.3-31) and Niche Pride (พ.3-6) are outside the map's พ.3-27 coverage. The geometry solver, results UI and design generators remain downstream.

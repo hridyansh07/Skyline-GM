@@ -5,6 +5,7 @@ A browser tool for a Bangkok developer. Input: a plot drawn on a map, its zone, 
 ## Standing rules
 
 - Never keep work in /tmp or scratch folders. Raw downloads, PDFs and caches go in `.data/` (gitignored). Code and small derived outputs are committed.
+- Exception: `packages/bangkok-map/public/assets/` is committed fixed map output with a source and checksum manifest. Refresh it only by explicitly running the offline ETL and committing the new snapshot.
 - No LLM in the runtime path. Rules are data, each carrying its clause citation and original Thai text.
 - Law text is the authority. GIS attributes are known to be wrong in places (road widths, OSR values; the setback and height fields are all 0).
 - No unit tests for now. The only tests are golden fixtures: the reference buildings (and negative cases derived from them) differentially tested against the rule engine. Unit tests add noise at this stage; this rule stays until there is a working UI, and the user will lift it explicitly.

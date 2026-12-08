@@ -6,9 +6,11 @@
     "dev": "vite",
     "build": "tsx scripts/chunks.ts --verify && tsc -p tsconfig.json && tsc -p tsconfig.node.json && vite build",
     "preview": "vite preview",
-    "chunks": "tsx scripts/chunks.ts"
+    "chunks": "tsx scripts/chunks.ts",
+    "reference": "tsx scripts/reference-plots.ts"
   },
   "dependencies": {
+    "@gm-bangkok/sdk": "workspace:*",
     "earcut": "^3.0.2",
     "meshoptimizer": "^1.0.1",
     "ol": "^10.8.0",

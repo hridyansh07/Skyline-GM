@@ -1,9 +1,11 @@
 import type Polygon from "ol/geom/Polygon.js";
 import type MultiPolygon from "ol/geom/MultiPolygon.js";
 import type Feature from "ol/Feature.js";
+import type { Evaluation } from "@gm-bangkok/sdk";
 import clip, { type Polygon as Rings } from "polygon-clipping";
 import { point, vertex, type EN } from "./context";
 import type { BuildingType, FarBonus, PlanRevision, RowSource, ZoneCode } from "./enums";
+import type { Design, PlotOverrides, PlotSdkAdapter } from "./plot-sdk";
 
 export interface RoadReference {
   near: EN;
@@ -11,7 +13,6 @@ export interface RoadReference {
   direction: EN;
 }
 
-// Map-side proposal only. The legal workstream must confirm the semantics before a solver consumes it.
 export interface PlotInput {
   plan_revision: PlanRevision;
   zone_code: ZoneCode | null;
@@ -25,6 +26,10 @@ export interface PlotInput {
   road_reference: RoadReference | null;
   transit_dist_m: number | null;
   canal_dist_m: number | null;
+  sdk: {
+    preview: ReturnType<PlotSdkAdapter["derive"]>;
+    evaluate(options: { design: Design; overrides?: PlotOverrides }): Promise<ReturnType<PlotSdkAdapter["build"]> & { evaluation: Evaluation }>;
+  } | null;
 }
 
 function crosses(a: EN, b: EN, c: EN, d: EN) {

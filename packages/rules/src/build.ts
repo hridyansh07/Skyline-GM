@@ -2,7 +2,8 @@
 // text out of its source page (text layer, or the 3x OCR reading), applies
 // the recorded fixes, and stamps the manifest sha256.
 //
-//   tsx src/build.ts   → packages/rules/bundle/<id>.json
+//   tsx src/build.ts   → packages/rules/bundle/<id>.json and its SHA-256 pin
+import { createHash } from "node:crypto";
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import type { Bundle, Excerpt, Rule } from "../../engine/src/types.ts";
@@ -88,7 +89,9 @@ if (process.argv[1]?.endsWith("build.ts")) {
   const b = await build();
   mkdirSync(BUNDLE_DIR, { recursive: true });
   const out = path.join(BUNDLE_DIR, `${b.id}.json`);
-  writeFileSync(out, JSON.stringify(b, null, 1) + "\n");
+  const json = JSON.stringify(b, null, 1) + "\n";
+  writeFileSync(out, json);
+  writeFileSync(`${out}.sha256`, createHash("sha256").update(json).digest("hex") + "\n");
   process.stdout.write(
     `${b.rules.length} rules, ${b.rules.reduce((n, r) => n + r.thai.length, 0)} excerpts from ${b.sources.filter((s) => s.role === "cited").length} files → ${path.relative(REPO_ROOT, out)}\n`,
   );

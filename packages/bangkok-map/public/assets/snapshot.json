@@ -1,0 +1,1472 @@
+{
+  "fetchDateBasis": "UTC dates from the original ETL cache file timestamps",
+  "sources": {
+    "bma-zone": {
+      "url": "https://cpudgiportal.bangkok.go.th/arcgis/rest/services/%E0%B8%82%E0%B9%89%E0%B8%AD%E0%B8%A1%E0%B8%B9%E0%B8%A5%E0%B8%9C%E0%B8%B1%E0%B8%87%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%87_2556/MapServer/0",
+      "fetchDate": "2026-12-08"
+    },
+    "bma-centrelines": {
+      "url": "https://cpudgiportal.bangkok.go.th/arcgis/rest/services/%E0%B9%81%E0%B8%9C%E0%B8%99%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%90%E0%B8%B2%E0%B8%99%E0%B8%9B%E0%B8%B5_2562/MapServer/6",
+      "fetchDate": "2026-12-08"
+    },
+    "bma-road-surfaces": {
+      "url": "https://cpudgiportal.bangkok.go.th/arcgis/rest/services/%E0%B9%81%E0%B8%9C%E0%B8%99%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%90%E0%B8%B2%E0%B8%99%E0%B8%9B%E0%B8%B5_2562/MapServer/15",
+      "fetchDate": "2026-12-08"
+    },
+    "bma-water": {
+      "url": "https://cpudgiportal.bangkok.go.th/arcgis/rest/services/%E0%B9%81%E0%B8%9C%E0%B8%99%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%90%E0%B8%B2%E0%B8%99%E0%B8%9B%E0%B8%B5_2562/MapServer/16",
+      "fetchDate": "2026-12-08"
+    },
+    "bma-stations": {
+      "url": "https://cpudgiportal.bangkok.go.th/arcgis/rest/services/%E0%B9%81%E0%B8%9C%E0%B8%99%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%90%E0%B8%B2%E0%B8%99%E0%B8%9B%E0%B8%B5_2562/MapServer/2",
+      "fetchDate": "2026-12-08"
+    },
+    "bma-buildings": {
+      "url": "https://cpudgiportal.bangkok.go.th/arcgis/rest/services/%E0%B9%81%E0%B8%9C%E0%B8%99%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%90%E0%B8%B2%E0%B8%99%E0%B8%9B%E0%B8%B5_2562/MapServer/3",
+      "fetchDate": "2026-12-08"
+    },
+    "osm-via-hdx": {
+      "url": "https://production-raw-data-api.s3.amazonaws.com/ISO3/THA/_layers/osm/buildings.parquet",
+      "fetchDate": "2026-12-08"
+    },
+    "google-heights": {
+      "url": "https://storage.googleapis.com/open-buildings-temporal-data/v1/manifests/31_EPSG_32647_2023_06_30.json",
+      "fetchDate": "2026-12-08"
+    }
+  },
+  "files": {
+    "2d/zone-context.geojson": {
+      "sha256": "8ed64d6f4f06d7717e53432f241b5ddc4b2f82a35db14891a19da72a6450f724",
+      "sources": [
+        "bma-zone",
+        "bma-centrelines",
+        "bma-road-surfaces",
+        "bma-water",
+        "bma-stations",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-1_-1.glb": {
+      "sha256": "b217ce64396ff5967235858b975698358faf34f8560cd8df6a7671e5f6e000e7",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-1_-2.glb": {
+      "sha256": "a51f3b2496531100af5585398db2b5ed98db46fba5a84bce269b649de275c540",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-1_-3.glb": {
+      "sha256": "81399f01c39091503723437155b336989acc1722334da9a8d6f884afcdbed598",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-1_-4.glb": {
+      "sha256": "bc055bc78c5fd0e2515fda3223d045fe14eb6a9bdcc637d545d533172bae78c6",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-1_-5.glb": {
+      "sha256": "4d50e7e14579612a55345fbb67117230d4d878fed417dab2c6d36f0349d27cec",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-1_0.glb": {
+      "sha256": "729165fb6691c59556e94c418c8fce9df006525f5c72f420282570a69ca15d37",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-1_1.glb": {
+      "sha256": "da98737f16d2ea1f0fc1e79d6e75ab5db808af9b3b086b47d4e7280b77950e90",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-1_2.glb": {
+      "sha256": "afad3549aa61d01d18b9c8ed02d6a13cfca0ad26424b5f2c78c17c5fd0e728b4",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-1_3.glb": {
+      "sha256": "c82b022b70c8c358469cc0431a618fd5389dcb3e50a45908a7eeb77a32c1f719",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-1_4.glb": {
+      "sha256": "4fba14a49427674b35a6e53c448542696a46561d690dce4ab398248ca7bb6c6f",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-1_5.glb": {
+      "sha256": "dd5df952c0e3422ec333d2b0179803cc1aa89b4bb95b814fa4605218bdf674bc",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-2_-1.glb": {
+      "sha256": "2ccc107c51a92835e2f69f9bcb3811d6d9dd5d02da1ec5de6073951cf0976b56",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-2_-2.glb": {
+      "sha256": "946f2344909010ded4baf7046348b70078823d9e4b01afc2c04e2ec29a892a79",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-2_-3.glb": {
+      "sha256": "1b894f825ce21a038c5d0a3d09906029ce6f8e5896677323828723eb8a0f79a4",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-2_-4.glb": {
+      "sha256": "01a22989cecd2f1979d8514e1fd7233d0c6bdd10c93c3c4909a7fffaa65b4f95",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-2_-5.glb": {
+      "sha256": "6e6c80971d21d512314c7a3d7c9554108db6c54084e8c1b11404354f4f41c849",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-2_0.glb": {
+      "sha256": "7dc9462ceba854916942c1cd67cd73eaeced59299ee65c0a3c8e2e45603fc27b",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-2_1.glb": {
+      "sha256": "d2994d2d40cc489ec0bb528b6aa3bcc5b054c537bcf2f389e9ef46ef2d507c57",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-2_2.glb": {
+      "sha256": "ea03c6b39bbf35791771c585d7f89304aa73f63adb506301a53569ee85089cfb",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-2_3.glb": {
+      "sha256": "187161b74f07ce1dd1d5bb118481f03b1ff82d7bb48cf68b430055f0f97484a1",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-2_4.glb": {
+      "sha256": "dce3058a941082492e29d422d7815104104cee62ed7325eab729761afa6bcc06",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-2_5.glb": {
+      "sha256": "584c76f49ca4ba5e8ff90d6445b9380fcc1c8349c2945b2f467199247b269841",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-3_-1.glb": {
+      "sha256": "b3a27e39e7bb5ca7bc89b604d4fd9e85f8411630df3e90f3412ae403dfc584e6",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-3_-2.glb": {
+      "sha256": "f3e5c3e991b15ca08676f831f70001748415df61c0ae40bb4a372cbd5372d39d",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-3_-3.glb": {
+      "sha256": "72c04dc8468f957c78e2298cbce0233ab5e7ac5e976d45c670f2a2d63ac32cd5",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-3_-4.glb": {
+      "sha256": "ad4d1beebfd6abd30c51103fb8032c78a0c0da49e74a4579ebc09b3a0e46e822",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-3_-5.glb": {
+      "sha256": "3547973aeb9539e0bf79a774729a997ed5555e55e2fabb1e01305e289f4af50d",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-3_-6.glb": {
+      "sha256": "14a3d025b47e087feea2718f3d565e1268cd90bc4da3ad44acd5f2a984b3d0b6",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-3_0.glb": {
+      "sha256": "a3f91f65daff9e7f690224ccb7f789fb4071d29e91df5be5b7ca1df1b3b05985",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-3_1.glb": {
+      "sha256": "3e872fd060f474392c1fac634bbca49fc9c30545350f96ec66645d5a3596df09",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-3_2.glb": {
+      "sha256": "d16508cec2068829182c71a030247daba4767580cad6accd8dec9e16fc266a55",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-3_3.glb": {
+      "sha256": "2b71bce49c68035dc841f677604ab172d6323e02276e7ab98062bba00786e61f",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-3_4.glb": {
+      "sha256": "10a197d1e759c454140cbd9469fee9c8f2319591931152d0d38f5231c4256718",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-3_5.glb": {
+      "sha256": "d16af0cd96771511f4b31823e8bf1b805ce64e7fb047b7f06f6b83eb0e878f90",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-4_-1.glb": {
+      "sha256": "dd28000c5ed1e925142491fac2ad23da3b61d1aef35141eda143cefa57daf63c",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-4_-2.glb": {
+      "sha256": "61f2d5674c90aee8298fd781da8ae6f64ee96f2eaa01aaa20780a225a2f79d90",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-4_-3.glb": {
+      "sha256": "587a7352a605d7fd6a0a536b2bafe5d783be549cd77ec8f5acab28b254e037e1",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-4_-4.glb": {
+      "sha256": "9336ee2909e336fff0f391af763d40e0cbf298712fa47cdb97573b870120c9d4",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-4_-5.glb": {
+      "sha256": "315bf138120e4535ba8e9aea2d6df19c7455cda5000ed9241004d4c89060a13e",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-4_-6.glb": {
+      "sha256": "8067b6213f75f60696665ac9b0d4caac65583a4d2095b548287d3843d951e2af",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-4_0.glb": {
+      "sha256": "f7dda5b5a3e9b08038fd269cd6b4ec82b32ae4e0ff3c1c73e7d5f0efa1bc9a40",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-4_1.glb": {
+      "sha256": "e609d5885528b743fa48e235707eedfe88f8968c5dcda53c47f839c55dc3f0fa",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-4_2.glb": {
+      "sha256": "ed7cf5128ad170f84375eb2be945f7f7ba66774806aa49a26f140c6de99e7397",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-4_3.glb": {
+      "sha256": "7e8516103a826bfb6f2f1473130ea677a6110628e85c1a595accdd8e3b5aaf6a",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-4_4.glb": {
+      "sha256": "a84775bc5f55196efc268157780ed95854f61927b62f8bf79cb23be4b8e86de9",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-4_5.glb": {
+      "sha256": "ea73df1ef94e8ddb9cd3233a254f72d36e7ea284e84671c06ba3a19bc8309e4b",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-5_-1.glb": {
+      "sha256": "5e487a00596621857ac2244bd070a67acaf62471ce44832e9b65cbba8bd93177",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-5_-2.glb": {
+      "sha256": "00cf7eb2dc0de1bd9f93c4067effdcabe4f2c52bc88f4fd0efcc62057f3114ff",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-5_-3.glb": {
+      "sha256": "153ec43e1888e77597ca11ee0fed5e13e76dc9d21d7af645c81748cb10b6e7fc",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-5_-4.glb": {
+      "sha256": "68015ef42b437f39a9590af47d64cca29d685712604fc122a547efe58f331215",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-5_-5.glb": {
+      "sha256": "793ee36310bbdd5ae48912b36a290b74802bf77b0c52a9970199bf808a435547",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-5_-6.glb": {
+      "sha256": "ced33fc37e68f79af5c802907db3e06f8b2ba4d58b4839afdb0571b42e1dd747",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-5_0.glb": {
+      "sha256": "12b940a9562dc6f3d2c356bf6053229802e7dfd7663976277821d7b606cb8a78",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-5_1.glb": {
+      "sha256": "dedd78fe3b3e15a371bebd4457048fae3d631722ade8ef301e0644332a7cf7f4",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-5_2.glb": {
+      "sha256": "79e20d0321f816b50f7d52077414ce211f35bc8f932fb36f76c208aa04d27817",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-5_3.glb": {
+      "sha256": "1615f89a6ff699f09670f3d00a09ef8a28cff9478a8c94315b845c5fe3ed56f6",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-5_4.glb": {
+      "sha256": "80c7ee530c211e019446b25e0e3147b5f14f37ff6c7481d3cbfbe87326df866e",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-5_5.glb": {
+      "sha256": "bac82811b6d710959fc291ead6cf8d91e5032f8c248c9d64fc9793c9d8cef429",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-6_-1.glb": {
+      "sha256": "f4bee8f45427f4a1485d6879a3a0dc9a1e98abe5b3d3422f6bca6164c171b5c3",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-6_-2.glb": {
+      "sha256": "c5dc72cd1e90e8c0db896155d115256231f3d405c4f21562844e455a9e9d8dda",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-6_-3.glb": {
+      "sha256": "f9992c8d8080c029e332566a3e8dde69ddb9111ed451f793e70bab7a995bde8a",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-6_-4.glb": {
+      "sha256": "52d6606bc6df7bd230e8e61c3a9de8c0bb2c6a6c549c2d47ecaf9174cf2b9a3b",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-6_-5.glb": {
+      "sha256": "d47b773ef6812453e0f705d8828adacfb6a792732810e2878c81257921bcd3b9",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-6_-6.glb": {
+      "sha256": "4c695398f804e64695285e80990334691af6558dab60acb493b56f11448bf9bf",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-6_0.glb": {
+      "sha256": "814449d3f865b4a48697264429a9a8da19146079a3ddff96b70bd02a7921c322",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-6_1.glb": {
+      "sha256": "0addf961ace141347247f2fbb681b82cdd5292a878ae43c9c23c18aa8d205b22",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-6_2.glb": {
+      "sha256": "0aca4adfc6baa6738b49c53c396f0e3849fcb31c8667facb068d9db67867d87a",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-6_3.glb": {
+      "sha256": "9121cc227ed6a526bc59135874a6218251662207a4fd9793d692ff490075a465",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-6_4.glb": {
+      "sha256": "62f2ee940aee0f38d13300acebc08b25949894a2cb07f2d405ff3fa424c67a79",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_-6_5.glb": {
+      "sha256": "30244b90c390720a3511de304ca8ecb93bc98fc00c97bf2f82cc18e63c3b0e86",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_0_-1.glb": {
+      "sha256": "4c68886b85866c62b88b4e3ecf33c4a1966d59d8f9c43669c838ee051393d9e3",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_0_-2.glb": {
+      "sha256": "d04a8fbe8a704e930f636ba65c59b5f0e24c1037697f122dba81d0288e20d7ad",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_0_-3.glb": {
+      "sha256": "a089dcb87c4757c8a47970fcfd66281b533472fe43692cb65fd26f8c6f5313d1",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_0_-4.glb": {
+      "sha256": "73c23832e12d0d1085817d467fcb0e853f711fad74101c3339eb08a7e06181bf",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_0_-5.glb": {
+      "sha256": "75a1b568790fbb8aa2106675056995ef91144b3ffda2e0f5aea1eed1eb785b9d",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_0_0.glb": {
+      "sha256": "b3cc2acd3584e5332ac06ce11e9af88cb9f9a34536569aca1cd640aea966c6e3",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_0_1.glb": {
+      "sha256": "1c5d6a02c204231191e66423afafabf708004d6951188488bb032e8aa7be942d",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_0_2.glb": {
+      "sha256": "cb96b63d219165a648d68588a838fcccfbd3c6ec2e8125de16c210a79dfc0d49",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_0_3.glb": {
+      "sha256": "416e0423816d0f9e74596432b9878a19fbcf471406ce43ea9d89e2e83d1e9682",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_0_4.glb": {
+      "sha256": "14e26176490ab9587ca189dbbcec9495690e68100a7996da5c9907dc998c2bc0",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_0_5.glb": {
+      "sha256": "342e09eff4bdfb64101fdfb5b5bca5e1578038be291182a2067f5aca30afe79b",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_1_-1.glb": {
+      "sha256": "0c80bff2afd8733b9b3310c650db9dcde70ca99fc12969f890f699835179f758",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_1_-2.glb": {
+      "sha256": "3af6f286c137237dfc6e7c41f11d90cc4e1e8e754d6b164551518f26a7e2376c",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_1_-3.glb": {
+      "sha256": "668c2b321efdae55342f014db17e46592cd1136f3b1d31f854779c1a1c58eb68",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_1_-4.glb": {
+      "sha256": "77d3f193689bb407205a742db05ceb480bbc2de0f641de62784612939f78ce93",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_1_-5.glb": {
+      "sha256": "5f3547cac24d7ec487c4a83a23829ff3186c58cbc584c5caaa00534741214893",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_1_-6.glb": {
+      "sha256": "5017f339d4dbfced59249c0b81c8f22c74b9f270ed44f5dd4e9e37627bc0b275",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_1_0.glb": {
+      "sha256": "529d1959a16c3662104d767f012a0b74068fce71297fc41b519cb979eefef89f",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_1_1.glb": {
+      "sha256": "6f93f612e0ccfb7a44d80ca99ec2832d6c12c518149d1da87ef45bbf631686f8",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_1_2.glb": {
+      "sha256": "db23979302fcefd989143b64496ec02ed77cf0229fa03d21907592ca08d96eea",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_1_3.glb": {
+      "sha256": "0b2b88e4633877c3ce196df5099a92b3908665e1fc5d2c92b1b1408aba9350c8",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_1_4.glb": {
+      "sha256": "f614aaeb5eea14e42629dc80f4db6b84bf75da05bc559496a05b7dae068a8a37",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_1_5.glb": {
+      "sha256": "a89b7db9644d279e330a8d4312dc5e73d19bec46e8bddccdfe4459ef759312d6",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_2_-1.glb": {
+      "sha256": "9cc4455e9b875c7d2f26bb67f20286cdf7c43bc43193259660d44583d9a3dee1",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_2_-2.glb": {
+      "sha256": "2ee5b9bb9ea2f27290c275dc66fdf289c199b305a5ac6f1097a421d5385519bb",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_2_-3.glb": {
+      "sha256": "17198268e6ab51d4f01e693f79b8a3d43bfa07629bf78c12a99b9d5c41e1feca",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_2_-4.glb": {
+      "sha256": "10a8f3fd090dad71de33cccefe0909d341855bb82c08daf2500c3732fdbb479e",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_2_-5.glb": {
+      "sha256": "6a08b4715b3fcccbcf2e98802ce28aab3de4380a27db02bded949ad626df9cbe",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_2_-6.glb": {
+      "sha256": "dfd9f768879d24997308c9f0e230e703e7d7ed4b6ca6dfd4c3b88b6d8f57baca",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_2_0.glb": {
+      "sha256": "0e43ed034291ed6cf02af12feb2db0f34f84d95bda5902d801b0883865e04bf2",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_2_1.glb": {
+      "sha256": "9e8fa84c87ab76e2e9679604fe8cc1c32336e8bbe70ca56e86812fa9f7cca093",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_2_2.glb": {
+      "sha256": "053788fd956dd91571e17e3ecc02ecc63fe64e9742e20679dd225ab5fd045682",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_2_3.glb": {
+      "sha256": "7aeebe52598d4c0692e1320b8ddaf7b361d6de371681a0b0b88b2b0276489f21",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_2_4.glb": {
+      "sha256": "f4340a9652469fa504c55a7d87eb3f05afc5aed2b5537c83a1f0549dbb97e046",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_2_5.glb": {
+      "sha256": "7a7d3f04c437c64ed4122a1abff39b137d8a778860f8f5b5101560d6f7b4b750",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_3_-1.glb": {
+      "sha256": "8f4e12c6c75e6090b8ae9dadc2dea11d40b5c2acf075740c07e6304c2ead5b07",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_3_-2.glb": {
+      "sha256": "22ad05bf265afe440760e9259d10b9559ff6f09a60126543a8a50d882d76b656",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_3_-3.glb": {
+      "sha256": "316b69f38a36788f72601ab474eae5d4c30041fc7be039f402a1c63c0aae7dc2",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_3_-4.glb": {
+      "sha256": "cc49868fcc0e99b183fa5e0ebf891c85483bfe4351a8cddb162f25548baa5f0d",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_3_-5.glb": {
+      "sha256": "b8aa1b0f2b5ed90cfd69a57449dc79276eb0c1af693179ae318ec8ba07a55739",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_3_-6.glb": {
+      "sha256": "3e7b04a220451633d2d174dfac8e47c630dad31489e483b28fe17d0db81bdb4c",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_3_0.glb": {
+      "sha256": "ecae4d2d9bab4646044cb7454bb209322dba11bc1a5ad76f8c4dc35d416756a5",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_3_1.glb": {
+      "sha256": "dc43b3f053906f0ed534fdd2c7409ecdca09ec3bd01282266e3758558ca9e79a",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_3_2.glb": {
+      "sha256": "addd4dbfbe62c25bc1172773c82791abf12a3effbe016ca302cb968b06641026",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_3_3.glb": {
+      "sha256": "7d8ff70577e87ac2edde7cf301a0cf6109e04109709bd3d9d7ab269b4cdd7a81",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_3_4.glb": {
+      "sha256": "3be5effd02af8300bca1a084d12a1c3285f52781d87250d864af009ffab9f1b0",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_3_5.glb": {
+      "sha256": "e8f7a36c1093aebc001864ce664504afddb8c0bada0a168982d4d7d8c4e3299b",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_4_-1.glb": {
+      "sha256": "6decbc791ce453af9511de25aa7abb8cb84b9bac9ffcb7d41660d3b2fe1d4478",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_4_-2.glb": {
+      "sha256": "ee6228e1ac93fae5b50a72d812ac78816eeb34c774935f5c0228485bf17b09a7",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_4_-3.glb": {
+      "sha256": "853e656d50bc1bbafdedcab358effaa7cd52543a923cf33a8447a8ddab754857",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_4_-4.glb": {
+      "sha256": "a139a696898ae4273ac8d19542864beefc6dec01c3253724c316fbb2c8b41686",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_4_-5.glb": {
+      "sha256": "415abdd173ee0a9396f6288d07c8507642829065d9eeec693fed45aa32a9db0c",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_4_-6.glb": {
+      "sha256": "53057e34b7d9eaab99789cd9d4058063d276f1dda9a69abe9ec2e45ddb2a1012",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_4_0.glb": {
+      "sha256": "faa4e8901137ae71fb1f5f632f3c6631d762a9f01c5a829e4af210220abd753a",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_4_1.glb": {
+      "sha256": "690367e14ca61a6fd5bf17e711ed9e518b7a030dd928c618aa7fd2906ef545e8",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_4_2.glb": {
+      "sha256": "0d3fd97c283dee7544a757f3329e264ca112409612f0921c016d8050cde03a1e",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_4_3.glb": {
+      "sha256": "4160e6b401e77ff96c2026a8b692b7cb6a87b0a900243534e52db43abd1abe15",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_4_4.glb": {
+      "sha256": "95bf625a782e30cabb23586e71bf748b125610dd587e78d10689313ebd3f8bb0",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_4_5.glb": {
+      "sha256": "6eb0b20c862a1b672d899d9899ef6f7605f4981425df6713aa1536c06abd671e",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_5_-1.glb": {
+      "sha256": "010ced70fb61bb5aa9ea876257186d973491eefa3e319932d7297a7cd48aaf91",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_5_-2.glb": {
+      "sha256": "27c4048a5396a81c60288b4f26ed1e4bb18aed3e36f2ee7782ae443d0561f95a",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_5_-3.glb": {
+      "sha256": "ffc1aa9589e8abe13fd0b7ee3062eca0ac1bf86eb4fdaa2548d5e18a97a08893",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_5_-4.glb": {
+      "sha256": "fff59be466df19e066913384574252bfb4c5d9f10465c869b46ea65f31e2e14a",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_5_-5.glb": {
+      "sha256": "7a23c99108c49e0b4fa80d29d076b508214626bd3f38466bdcd46f441db76325",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_5_-6.glb": {
+      "sha256": "589fe45b0c3b6640002d283d10e541842641be7915815c68bc5b349d6ff4c243",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_5_0.glb": {
+      "sha256": "74c1a81582fff79d947452c65c037654eb38c557cd834a0215c9dc890db47bd4",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_5_1.glb": {
+      "sha256": "855df879876bf0b381bc1a1603a18866c370272c3370c85617fa8cb5977c6f44",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_5_2.glb": {
+      "sha256": "5dcb6577ede6c2c892209bc0666f49dcf8288dd117112866c69630e4271daf99",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_5_3.glb": {
+      "sha256": "fe845aebcb84c61cb51117313a93f319124e3dff7f3f0e0dd685e4f22c3bd41e",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_5_4.glb": {
+      "sha256": "c4ac425a0a90a9215822c76ce0135949f0601d51255d6edf28da59b1867fa50e",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/chunks/chunk_5_5.glb": {
+      "sha256": "7f12f39706ec5d4b05143b558db7f36294f8e882ba7923032650a1f02aca1538",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    },
+    "3d/manifest.json": {
+      "sha256": "6a8ad035d332d65780763b4500c61b0b3f935ff89a82f9a9ca85e876dbc1b2ae",
+      "sources": [
+        "bma-zone",
+        "bma-road-surfaces",
+        "bma-buildings",
+        "osm-via-hdx",
+        "google-heights"
+      ]
+    }
+  }
+}
