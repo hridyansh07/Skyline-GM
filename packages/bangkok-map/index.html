@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#132e2e">
+    <title>Skyline GM | Bangkok site study</title>
+  </head>
+  <body>
+    <header>
+      <div class="brand"><span class="mark" aria-hidden="true">▥</span><span>Skyline <strong>GM</strong></span></div>
+      <span class="header-detail">Bangkok site study</span>
+      <span class="plan">2013 enacted plan</span>
+    </header>
+    <main>
+      <section class="map-pane" aria-label="Site views">
+        <div class="views" role="group" aria-label="Site view">
+          <button id="view-map" aria-pressed="true">2D map</button>
+          <button id="view-skyline" aria-pressed="false">3D skyline</button>
+        </div>
+        <div id="map" tabindex="0" aria-label="Plot editor map"></div>
+        <div id="skyline" hidden aria-label="3D skyline preview"></div>
+        <div id="skyline-note" class="skyline-note" hidden role="status"></div>
+        <div id="legend" class="legend" aria-label="Map legend"><span class="zone">พ.3-27</span><span class="buildings">Buildings</span><span class="water">Waterways</span><span class="station">MRT</span></div>
+        <div class="credits">Bangkok Metropolitan Administration · © OpenStreetMap contributors · Google Open Buildings</div>
+      </section>
+      <aside aria-label="Plot inputs">
+        <p class="eyebrow">Khlong Toei · Bangkok</p>
+        <h1>Site study <span lang="th">พ.3-27</span></h1>
+        <p class="intro">Draw a plot and confirm the road it faces. Distances and areas use local ground metres.</p>
+        <div class="tools" role="group" aria-label="Map mode">
+          <button id="draw" type="button" aria-pressed="false" disabled>Draw plot</button>
+          <button id="edit" type="button" aria-pressed="false" disabled>Edit</button>
+          <button id="road" type="button" aria-pressed="false" disabled>Pick road</button>
+        </div>
+        <p class="hint" id="hint" role="status">Loading the surveyed map…</p>
+        <dl class="metrics">
+          <div><dt>Plot area</dt><dd id="area">—</dd></div>
+          <div><dt>Enacted zone</dt><dd id="zone">—</dd></div>
+          <div><dt>Nearest MRT</dt><dd id="transit">—</dd></div>
+          <div><dt>Canal edge</dt><dd id="canal">—</dd></div>
+        </dl>
+        <section class="road-details" aria-label="Facing road">
+          <span class="eyebrow">Facing road</span>
+          <p id="road-name">None selected</p>
+          <label for="row-override">Road ROW override (m)</label>
+          <input id="row-override" type="number" inputmode="decimal" min="0.01" step="any" placeholder="Choose a road first" disabled>
+          <p id="row-source" class="small">ROW is the full width between road boundaries.</p>
+        </section>
+        <label for="building">Building use</label>
+        <select id="building"><option value="condo">Condominium</option><option value="office">Commercial / Office</option><option value="hotel">Hotel</option></select>
+        <details>
+          <summary>Potential FAR bonuses</summary>
+          <label><input type="checkbox" value="public_open_space"> Public open space</label>
+          <label><input type="checkbox" value="stormwater_detention"> Stormwater detention</label>
+          <label><input type="checkbox" value="green_building"> Green building</label>
+          <label><input type="checkbox" value="public_parking"> Public parking</label>
+        </details>
+        <div class="footer"><p>Map inputs only. No legal envelope or compliance determination is available.</p><button id="clear" disabled>Clear plot</button></div>
+      </aside>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

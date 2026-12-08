@@ -1,0 +1,29 @@
+{
+  "name": "@skyline-gm/bangkok-map",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsx scripts/chunks.ts --verify && tsc && vite build",
+    "preview": "vite preview",
+    "chunks": "tsx scripts/chunks.ts"
+  },
+  "dependencies": {
+    "earcut": "^3.0.2",
+    "meshoptimizer": "^1.0.1",
+    "ol": "^10.8.0",
+    "polygon-clipping": "^0.15.7",
+    "proj4": "^2.19.10",
+    "three": "^0.181.2"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.2.1",
+    "@gltf-transform/extensions": "^4.2.1",
+    "@types/geojson": "^7946.0.16",
+    "@types/node": "^22.0.0",
+    "@types/three": "^0.181.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.0"
+  }
+}

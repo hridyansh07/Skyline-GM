@@ -1,0 +1,5 @@
+{
+  "name": "skyline-gm",
+  "private": true,
+  "workspaces": ["packages/*"]
+}
