@@ -1,5 +1,31 @@
 {
-  "name": "skyline-gm",
+  "name": "gm-bangkok",
   "private": true,
-  "workspaces": ["packages/*"]
+  "packageManager": "pnpm@10.20.0",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "legal:download": "pnpm --filter @gm-bangkok/legal-etl run download",
+    "legal:verify": "pnpm --filter @gm-bangkok/legal-etl run verify",
+    "rules:ocr": "pnpm --filter @gm-bangkok/rules run ocr",
+    "rules:build": "pnpm --filter @gm-bangkok/rules run build",
+    "rules:check": "pnpm --filter @gm-bangkok/rules run check-citations",
+    "golden": "pnpm --filter @gm-bangkok/engine run golden",
+    "height-roads": "pnpm --filter @gm-bangkok/engine run height-roads",
+    "lint": "eslint packages/sdk",
+    "format": "prettier --write packages/sdk",
+    "format:check": "prettier --check packages/sdk",
+    "sdk:example": "pnpm --filter @gm-bangkok/sdk run example",
+    "map:dev": "pnpm --filter @gm-bangkok/map run dev",
+    "map:chunks": "pnpm --filter @gm-bangkok/map run chunks",
+    "map:build": "pnpm --filter @gm-bangkok/map run build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "prettier": "^3.10.2",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.75.0"
+  }
 }

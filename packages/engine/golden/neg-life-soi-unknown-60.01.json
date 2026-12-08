@@ -1,0 +1,22 @@
+{
+ "id": "neg-life-soi-unknown-60.01",
+ "kind": "negative",
+ "extends": "life-rama4-asoke",
+ "warnsOn": "mr55.cl44",
+ "description": "As neg-life-soi-public-60.01 but with the soi's public status unknown: as public the soi governs and the height fails; as not public Rama 4 governs and it passes. The cases disagree, so the result is a warning, not a fail.",
+ "plot": {
+  "cornerRoads": {
+   "buildingLengthAlongNarrower": 60.01
+  }
+ },
+ "building": {},
+ "expect": [
+  {
+   "quantity": "governing:mr55.cl44",
+   "rule": "mr55.cl44",
+   "expected": "unknown roads as public: Soi Charoen Suk (cl.44 nearest public road); unknown roads as not public: Rama 4 (cl.44 nearest public road)",
+   "tol": 0,
+   "cite": []
+  }
+ ]
+}

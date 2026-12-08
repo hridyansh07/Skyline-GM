@@ -1,0 +1,32 @@
+{
+ "id": "fict-neg-soi-unknown-70",
+ "kind": "negative",
+ "extends": "fict-corner-tower",
+ "description": "V6: Side Soi public status unknown, length 70 → as public it fails (32), as not public it passes (104) → warning.",
+ "plot": {
+  "roads": [
+   {
+    "name": "Main Road",
+    "row": 24,
+    "public": "public",
+    "frontage": 80,
+    "connectsToRow": 30,
+    "buildingSetback": 28
+   },
+   {
+    "name": "Side Soi",
+    "row": 8,
+    "public": "unknown",
+    "frontage": 80,
+    "connectsToRow": 24,
+    "buildingSetback": 8
+   }
+  ],
+  "cornerRoads": {
+   "buildingLengthAlongNarrower": 70
+  }
+ },
+ "building": {},
+ "expect": [],
+ "warnsOn": "mr55.cl44"
+}

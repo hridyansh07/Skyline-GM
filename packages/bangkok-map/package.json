@@ -1,5 +1,5 @@
 {
-  "name": "@skyline-gm/bangkok-map",
+  "name": "@gm-bangkok/map",
   "private": true,
   "type": "module",
   "scripts": {

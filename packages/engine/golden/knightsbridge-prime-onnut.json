@@ -1,0 +1,60 @@
+{
+ "id": "knightsbridge-prime-onnut",
+ "kind": "positive",
+ "description": "Knightsbridge Prime Onnut (Origin), ONEP EIA 8058, approved 2018-03-30. Zone พ.3-31. Qualifies for the >10,000 m² tier through BTS On Nut; Sukhumvit 77 is 21.47–21.60 m (GIS says 23–30 m). Corner of unequal roads (MR 55 cl.46).",
+ "options": { "greenAreaBasis": "actual-floor-area" },
+ "plot": {
+  "zone": "พ.3-31",
+  "landArea": 3888,
+  "roads": [
+   { "name": "Sukhumvit 77 (On Nut)", "row": 21.47, "public": "public", "frontage": 12, "connectsToRow": 18, "buildingSetback": 40.8 },
+   { "name": "Soi Mae Thongkham", "row": 1.96, "public": "public", "frontage": 0, "connectsToRow": null, "buildingSetback": 6.1 }
+  ],
+  "stationDistanceM": 500,
+  "cornerRoads": { "narrower": "Soi Mae Thongkham", "wider": "Sukhumvit 77 (On Nut)", "buildingLengthAlongNarrower": 59.9 }
+ },
+ "building": {
+  "use": "condominium",
+  "floorArea": 32463.46,
+  "height": 157.55,
+  "floors": 47,
+  "footprint": 1074.46,
+  "openSpace": 2813.54,
+  "greenArea": 1260.63,
+  "retentionM3": 355.92,
+  "minBoundarySetback": 6.1,
+  "fireAccessWidth": 12,
+  "frontOpenSpace": { "width": 12, "length": 26.55, "perimeter": 158.1 },
+  "heightPoints": [{ "label": "nearest building line to Sukhumvit 77 (height there not stated)", "distances": { "Sukhumvit 77 (On Nut)": 40.8 } }]
+ },
+ "inputs": [
+  { "field": "plot.roads[*].public (both called ถนนสาธารณะ in the site description)", "cite": [{ "file": "eia-8058-report", "page": 184, "quote": "ถนนสาธารณะซอยสุขุมวิท 77 (ถนนอ่อนนุช)" }, { "file": "eia-8058-report", "page": 184, "quote": "ถนนสาธารณะซอยแม่ทอง" }] },
+  { "field": "plot.landArea", "cite": [{ "file": "eia-8058-report", "page": 196, "quote": "3,888.00" }] },
+  { "field": "plot.roads[0].row (narrowest of 21.47–21.60)", "cite": [{ "file": "eia-8058-report", "page": 208, "quote": "21.47-21.60 เมตร" }] },
+  { "field": "plot.roads[0].frontage (EIA: a clear strip at least 12 m wide on Sukhumvit 77; side length not stated, entered as 12)", "cite": [{ "file": "eia-8058-report", "page": 216, "quote": "มีที่ว่างกว้างไม่น้อยกว่า 12" }] },
+  { "field": "plot.roads[0].connectsToRow (Sukhumvit, at least 18 m)", "cite": [{ "file": "eia-8058-report", "page": 216, "quote": "เชื่อมกับถนนสุขุมวิท กว้างไม่น้อยกว่า 18" }] },
+  { "field": "plot.roads[0].buildingSetback / heightPoints[0].distance", "cite": [{ "file": "eia-8058-report", "page": 220, "quote": "แนวเขตที่ดินน้อยที่สุด 40.80 เมตร" }] },
+  { "field": "plot.roads[1] (lane ROW 1.96–2.21 m, narrowest entered; building at least 6.10 m back)", "cite": [{ "file": "eia-8058-report", "page": 220, "quote": "ทางกว้าง 1.96-2.21 เมตร" }, { "file": "eia-8058-report", "page": 220, "quote": "ไม่น้อยกว่า 6.10 เมตร" }] },
+  { "field": "plot.cornerRoads.buildingLengthAlongNarrower", "cite": [{ "file": "eia-8058-report", "page": 221, "quote": "59.90 เมตร (ไม่เกิน 60 เมตร)" }] },
+  { "field": "plot.stationDistanceM (EIA: within 500 m of BTS On Nut; distance not stated, entered at the limit)", "cite": [{ "file": "eia-8058-report", "page": 201, "quote": "500 เมตร จากบริเวณโดยรอบสถานีรถไฟฟ้าขนส่งมวลชน (สถานีอ่อนนุช)" }] },
+  { "field": "building.floorArea", "cite": [{ "file": "eia-8058-report", "page": 197, "quote": "32,463.46 ตารางเมตร" }] },
+  { "field": "building.height", "cite": [{ "file": "eia-8058-report", "page": 237, "quote": "พื้นชั้นหลังคา 157.55 เมตร" }] },
+  { "field": "building.floors", "cite": [{ "file": "eia-8058-report", "page": 168, "quote": "สูง 47 ชั้น" }] },
+  { "field": "building.footprint / openSpace", "cite": [{ "file": "eia-8058-report", "page": 196, "quote": "1,074.46" }, { "file": "eia-8058-report", "page": 197, "quote": "2,813.54 ตารางเมตร" }] },
+  { "field": "building.greenArea", "cite": [{ "file": "eia-8058-report", "page": 198, "quote": "1,260.63 ตารางเมตร" }] },
+  { "field": "building.retentionM3", "cite": [{ "file": "eia-8058-report", "page": 197, "quote": "355.92 ลูกบาศก์เมตร" }] },
+  { "field": "building.minBoundarySetback", "cite": [{ "file": "eia-8058-report", "page": 217, "quote": "อย่างน้อย 6.10" }] },
+  { "field": "building.frontOpenSpace (perimeter not printed: back-computed as 6 × 26.35)", "cite": [{ "file": "eia-8058-report", "page": 210, "quote": "26.55 เมตร" }, { "file": "eia-8058-report", "page": 210, "quote": "26.35 เมตร" }] }
+ ],
+ "expect": [
+  { "quantity": "baseFloorArea", "rule": "plan2556.cl20.p3.1", "expected": 27216, "tol": 0.005, "cite": [{ "file": "eia-8058-report", "page": 202, "quote": "27,216.00 ตารางเมตร" }] },
+  { "quantity": "maxFloorAreaFullBonus", "rule": "plan2556.cl57", "expected": 32659.2, "tol": 0.005, "derived": "27,216 + 5,443.20 (FAR +20%)", "cite": [{ "file": "eia-8058-report", "page": 202, "quote": "27,216 x 20/100 = 5,443.20" }] },
+  { "quantity": "retentionForFullBonusM3", "rule": "plan2556.cl55", "expected": 311.04, "tol": 0.005, "cite": [{ "file": "eia-8058-report", "page": 202, "quote": "3,888 / 50 x 4 = 311.04" }] },
+  { "quantity": "minOpenSpaceOsr", "rule": "plan2556.cl20.p3.2.osr", "expected": 1460.86, "tol": 0.005, "cite": [{ "file": "eia-8058-report", "page": 197, "quote": "1,460.86 ตารางเมตร" }] },
+  { "quantity": "minOpenSpaceLand", "rule": "bma2544.cl52.1", "expected": 1166.4, "tol": 0.005, "cite": [{ "file": "eia-8058-report", "page": 197, "quote": "1,166.40 ตารางเมตร" }] },
+  { "quantity": "minGreenArea", "rule": "plan2556.cl20.p3.2.green", "expected": 730.43, "tol": 0.005, "cite": [{ "file": "eia-8058-report", "page": 198, "quote": "730.43 ตารางเมตร" }], "derived": "50% × 4.5% × actual floor area 32,463.46 = 730.43 (the consultant's basis, also the engine default)" },
+  { "quantity": "governing:mr55.cl44", "rule": "mr55.cl46", "expected": "Sukhumvit 77 (On Nut) (cl.46 corner)", "tol": 0, "cite": [], "derived": "engine-derived: Soi Mae Thongkham is nearest (6.10 m) but cl.46 hands it to Sukhumvit 77 (59.90 m ≤ 60 m, pdf 221)" },
+  { "quantity": "heightLimitAt:40.8", "rule": "mr55.cl44", "expected": 124.54, "tol": 0.005, "derived": "2 × (21.47 + 40.80); the EIA shows the plane only on drawings (no numeric limit)", "cite": [{ "file": "eia-8058-report", "page": 208, "quote": "21.47-21.60 เมตร" }, { "file": "eia-8058-report", "page": 220, "quote": "40.80 เมตร" }] },
+  { "quantity": "roadSetbacks.0.required", "rule": "bma2544.cl50", "expected": 2, "tol": 0, "cite": [{ "file": "eia-8058-report", "page": 220, "quote": "(ไม่น้อย\nกว่า 2 เมตร)" }] }
+ ]
+}

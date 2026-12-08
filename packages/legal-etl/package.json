@@ -1,0 +1,19 @@
+{
+  "name": "@gm-bangkok/legal-etl",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "download": "tsx src/cli.ts",
+    "verify": "tsx src/cli.ts --verify",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "playwright-core": "^1.65.2",
+    "unpdf": "^0.12.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

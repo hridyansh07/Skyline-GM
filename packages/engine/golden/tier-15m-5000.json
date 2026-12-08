@@ -1,0 +1,21 @@
+{
+ "id": "tier-15m-5000",
+ "kind": "positive",
+ "extends": "tier-20m-base",
+ "description": "Exactly 5,000 m² on a 15 m road, no station: not prohibited.",
+ "plot": {
+  "roads": [
+   {
+    "name": "road",
+    "row": 15,
+    "public": "public",
+    "frontage": 20,
+    "connectsToRow": 20,
+    "buildingSetback": 10
+   }
+  ]
+ },
+ "building": {
+  "floorArea": 5000
+ }
+}

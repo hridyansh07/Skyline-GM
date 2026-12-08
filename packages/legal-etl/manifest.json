@@ -1,0 +1,4273 @@
+{
+  "schema": 1,
+  "generated_by": "packages/legal-etl (pnpm legal:download)",
+  "generated_at": "2026-12-08T13:22:33.603Z",
+  "node": "v20.19.3",
+  "user_agent": "gm-bangkok-legal-etl/1.0 (offline legal-source archiver; read-only)",
+  "eia_included": true,
+  "draft_listing": {
+    "url": "https://plan4bangkok.com/process/#p90-documents",
+    "http": {
+      "status": 200,
+      "final_url": "https://plan4bangkok.com/process/",
+      "etag": null,
+      "last_modified": null,
+      "content_length": 19437,
+      "content_type": "text/html; charset=UTF-8",
+      "content_disposition": null
+    },
+    "sha256": "96f0f2da9b2e6679cd2ea2f4fd72aa340f04cd9a6f1729b477638c779a3cd5dc",
+    "documents": 29
+  },
+  "hosts": [
+    {
+      "url": "https://cityplangis.bangkok.go.th/",
+      "http": {
+        "status": 200,
+        "final_url": "https://cityplangis.bangkok.go.th/",
+        "etag": "\"a91b387a785d61:0\"",
+        "last_modified": "Tue, 08 Sep 2020 06:16:03 GMT",
+        "content_length": 703,
+        "content_type": "text/html",
+        "content_disposition": null
+      }
+    },
+    {
+      "url": "https://www.krisdika.go.th/",
+      "http": {
+        "status": null,
+        "final_url": "https://www.krisdika.go.th/",
+        "etag": null,
+        "last_modified": null,
+        "content_length": null,
+        "content_type": null,
+        "content_disposition": null,
+        "error": "fetch failed (DEPTH_ZERO_SELF_SIGNED_CERT self-signed certificate)"
+      }
+    }
+  ],
+  "instruments": [
+    {
+      "id": "tpa2562",
+      "title_th": "พระราชบัญญัติการผังเมือง พ.ศ. ๒๕๖๒",
+      "title_en": "Town Planning Act B.E. 2562 (2019)",
+      "currency_method": "Gazette title search for พระราชบัญญัติการผังเมือง, all categories, 2562 to today: no amending Act or Emergency Decree after 29 May 2562. The (No. 4) Act of 2558 amended the 2518 Act, which the 2562 Act repealed.",
+      "checks": [
+        {
+          "keyword": "พระราชบัญญัติการผังเมือง",
+          "field": "title",
+          "date_from": "29/05/2562",
+          "date_to": "08/12/2569",
+          "total_results": 1,
+          "relevant": [
+            {
+              "title": "พระราชบัญญัติการผังเมือง พ.ศ. ๒๕๖๒",
+              "url": "https://ratchakitcha.soc.go.th/documents/17082728.pdf",
+              "date_th": "๒๙ พ.ค. ๒๕๖๒",
+              "citation_text": "เล่ม ๑๓๖ ตอนที่ ๗๑ ก หน้า ๒๗",
+              "status": "catalogued as tpa2562"
+            }
+          ]
+        }
+      ],
+      "files": [
+        "tpa2562"
+      ],
+      "unverified": []
+    },
+    {
+      "id": "bca2522",
+      "title_th": "พระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒",
+      "title_en": "Building Control Act B.E. 2522 (1979)",
+      "currency_method": "A Gazette title search for พระราชบัญญัติควบคุมอาคาร over all dates (487 results, mostly decrees extending the Act to new municipalities) lists the original and the amending Acts No. 2 (2535), 3 (2543), 4 (2550) and 5 (2558). Each run repeats the search from the No. 5 Act's publication to today. Two Constitutional Court rulings on section 40 (13/2552 and 25/2568) are kept as related items because they bear on that section's validity.",
+      "checks": [
+        {
+          "keyword": "พระราชบัญญัติควบคุมอาคาร",
+          "field": "title",
+          "date_from": "27/08/2558",
+          "date_to": "08/12/2569",
+          "total_results": 20,
+          "relevant": [
+            {
+              "title": "คำวินิจฉัยของศาลรัฐธรรมนูญ คำวินิจฉัยที่ ๒๕/๒๕๖๘ เรื่อง พระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒ มาตรา ๔๐ เฉพาะในส่วนที่บัญญัติว่า \"ในกรณีที่มีการก่อสร้าง ดัดแปลง รื้อถอน หรือเคลื่อนย้ายอาคาร โดยฝ่าฝืนกฎหมายอื่นที่เกี่ยวข้อง\" ขัดหรือแย้งต่อรัฐธรรมนูญ มาตรา ๒๖ วรรคหนึ่ง ประกอบมาตรา ๓๗ วรรคหนึ่ง และมาตรา ๒๙ วรรคหนึ่ง หรือไม่ [ระหว่าง ศาลปกครองสูงสุด ผู้ร้อง - ผู้ถูกร้อง]",
+              "url": "https://ratchakitcha.soc.go.th/documents/100682.pdf",
+              "date_th": "๓๐ ธ.ค. ๒๕๖๘",
+              "citation_text": "เล่ม ๑๔๒ ตอนที่ ๙๑ ก หน้า ๖",
+              "status": "catalogued as ccr-25-2568"
+            },
+            {
+              "title": "พระราชบัญญัติควบคุมอาคาร (ฉบับที่ ๕) พ.ศ. ๒๕๕๘",
+              "url": "https://ratchakitcha.soc.go.th/documents/2050116.pdf",
+              "date_th": "๒๗ ส.ค. ๒๕๕๘",
+              "citation_text": "เล่ม ๑๓๒ ตอนที่ ๘๒ ก หน้า ๓๒",
+              "status": "catalogued as bca2558"
+            }
+          ]
+        }
+      ],
+      "files": [
+        "bca2522",
+        "bca2535",
+        "bca2543",
+        "bca2550",
+        "ccr-13-2552",
+        "bca2558",
+        "ccr-25-2568"
+      ],
+      "unverified": []
+    },
+    {
+      "id": "bkk-plan-2556",
+      "title_th": "กฎกระทรวงให้ใช้บังคับผังเมืองรวมกรุงเทพมหานคร พ.ศ. ๒๕๕๖",
+      "title_en": "Ministerial Regulation enforcing the Bangkok Comprehensive Plan B.E. 2556 (2013)",
+      "currency_method": "Gazette title search for ผังเมืองรวมกรุงเทพมหานคร, all categories, from 16 May 2556: the correction notice of 9 Oct 2556 and the BMA Ordinance of 2569 that amends the plan (issued under the 2562 Act, s.33 and s.111). The gazette copy of the plan includes the maps and annexed lists (288 pages). ASA's download page lists the same 2569 amendment.",
+      "checks": [
+        {
+          "keyword": "ผังเมืองรวมกรุงเทพมหานคร",
+          "field": "title",
+          "date_from": "16/05/2556",
+          "date_to": "08/12/2569",
+          "total_results": 4,
+          "relevant": [
+            {
+              "title": "ข้อบัญญัติกรุงเทพมหานคร เรื่อง ให้ใช้บังคับผังเมืองรวมกรุงเทพมหานคร พ.ศ. ๒๕๖๙",
+              "url": "https://ratchakitcha.soc.go.th/documents/108120.pdf",
+              "date_th": "๑๓ มี.ค. ๒๕๖๙",
+              "citation_text": "เล่ม ๑๔๓ ตอนพิเศษ ๖๖ ง หน้า ๔๐",
+              "status": "catalogued as plan2556-bma2569"
+            },
+            {
+              "title": "ระเบียบกรุงเทพมหานครว่าด้วยวิธีปฏิบัติให้เป็นไปตามกฎกระทรวงผังเมืองรวมกรุงเทพมหานคร (ฉบับที่ ๒) พ.ศ. ๒๕๕๘",
+              "url": "https://ratchakitcha.soc.go.th/documents/2060987.pdf",
+              "date_th": "๑๖ ธ.ค. ๒๕๕๘",
+              "citation_text": "เล่ม ๑๓๒ ตอนพิเศษ ๓๓๐ ง หน้า ๑",
+              "status": "reviewed: BMA implementing regulation (ระเบียบ) for applying the plan, not an amendment of it"
+            },
+            {
+              "title": "แก้คำผิด กฎกระทรวงให้ใช้บังคับผังเมืองรวมกรุงเทพมหานคร พ.ศ. ๒๕๕๖ [ซึ่งประกาศในราชกิจจานุเบกษา ฉบับกฤษฎีกา เล่ม ๑๓๐ ตอนที่ ๔๑ ก วันที่ ๑๖ พฤษภาคม ๒๕๕๖]",
+              "url": "https://ratchakitcha.soc.go.th/documents/1986945.pdf",
+              "date_th": "๙ ต.ค. ๒๕๕๖",
+              "citation_text": "เล่ม ๑๓๐ ตอนที่ ๙๑ ก หน้า ๖๕",
+              "status": "catalogued as plan2556-correction"
+            },
+            {
+              "title": "กฎกระทรวงให้ใช้บังคับผังเมืองรวมกรุงเทพมหานคร พ.ศ. ๒๕๕๖",
+              "url": "https://ratchakitcha.soc.go.th/documents/1969710.pdf",
+              "date_th": "๑๖ พ.ค. ๒๕๕๖",
+              "citation_text": "เล่ม ๑๓๐ ตอนที่ ๔๑ ก หน้า ๑",
+              "status": "catalogued as plan2556"
+            }
+          ]
+        }
+      ],
+      "files": [
+        "plan2556",
+        "plan2556-correction",
+        "plan2556-bma2569",
+        "asa-mr56-bma-full",
+        "asa-bb69-bma"
+      ],
+      "unverified": []
+    },
+    {
+      "id": "mr33",
+      "title_th": "กฎกระทรวง ฉบับที่ ๓๓ (พ.ศ. ๒๕๓๕) ออกตามความในพระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒",
+      "title_en": "Ministerial Regulation No. 33 B.E. 2535 (1992): high-rise and extra-large buildings",
+      "currency_method": "Amending regulations found in the Gazette: No. 42 (2537, exempts mechanical car parks), No. 50 (2540) and No. 69 (2564). ASA's consolidated text (updated to No. 69) cites the same three and no later one. Each run lists every Gazette title containing ควบคุมอาคาร since MR 68 (3 Dec 2563); every ministerial regulation among them was read, and none after No. 69 touches No. 33. MR 50 is itself only an amendment of No. 33 and has not been amended.",
+      "checks": [
+        {
+          "keyword": "ควบคุมอาคาร",
+          "field": "title",
+          "date_from": "03/12/2563",
+          "date_to": "08/12/2569",
+          "total_results": 46,
+          "relevant": [
+            {
+              "title": "กฎกระทรวง ฉบับที่ ๗๒ (พ.ศ. ๒๕๖๘) ออกตามความในพระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒",
+              "url": "https://ratchakitcha.soc.go.th/documents/94829.pdf",
+              "date_th": "๑๙ พ.ย. ๒๕๖๘",
+              "citation_text": "เล่ม ๑๔๒ ตอนที่ ๗๖ ก หน้า ๘",
+              "status": "reviewed: MR 72 (2568) amends MR 11 (2528) solar panels"
+            },
+            {
+              "title": "กฎกระทรวงว่าด้วยการควบคุมป้ายหรือสิ่งที่สร้างขึ้นสำหรับติดหรือตั้งป้าย ตามกฎหมายว่าด้วยการควบคุมอาคาร (ฉบับที่ ๒) พ.ศ. ๒๕๖๗",
+              "url": "https://ratchakitcha.soc.go.th/documents/47014.pdf",
+              "date_th": "๑๐ ต.ค. ๒๕๖๗",
+              "citation_text": "เล่ม ๑๔๑ ตอนที่ ๖๓ ก หน้า ๔",
+              "status": "reviewed: signage regulation (No. 2) 2567, not MR 33/55"
+            },
+            {
+              "title": "กฎกระทรวง ฉบับที่ ๗๑ (พ.ศ. ๒๕๖๖) ออกตามความในพระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒",
+              "url": "https://ratchakitcha.soc.go.th/documents/16156.pdf",
+              "date_th": "๒๖ ธ.ค. ๒๕๖๖",
+              "citation_text": "เล่ม ๑๔๐ ตอนที่ ๗๓ ก หน้า ๔",
+              "status": "reviewed: MR 71 (2566) amends MR 44 (2538) wastewater"
+            },
+            {
+              "title": "กฎกระทรวง ฉบับที่ ๖๙ (พ.ศ. ๒๕๖๔) ออกตามความในพระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒",
+              "url": "https://ratchakitcha.soc.go.th/documents/17166352.pdf",
+              "date_th": "๔ มิ.ย. ๒๕๖๔",
+              "citation_text": "เล่ม ๑๓๘ ตอนที่ ๓๘ ก หน้า ๙",
+              "status": "catalogued as mr69"
+            },
+            {
+              "title": "กฎกระทรวง ฉบับที่ ๗๐ (พ.ศ. ๒๕๖๔) ออกตามความในพระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒",
+              "url": "https://ratchakitcha.soc.go.th/documents/17166353.pdf",
+              "date_th": "๔ มิ.ย. ๒๕๖๔",
+              "citation_text": "เล่ม ๑๓๘ ตอนที่ ๓๘ ก หน้า ๑๔",
+              "status": "reviewed: MR 70 (2564) amends MR 7 (2528) fees"
+            },
+            {
+              "title": "กฎกระทรวงกำหนดแบบคำขออนุญาต ใบอนุญาต ใบรับรอง คำสั่ง และแบบหนังสือตามกฎหมายว่าด้วยการควบคุมอาคาร พ.ศ. ๒๕๖๔",
+              "url": "https://ratchakitcha.soc.go.th/documents/17162927.pdf",
+              "date_th": "๑๙ มี.ค. ๒๕๖๔",
+              "citation_text": "เล่ม ๑๓๘ ตอนที่ ๒๐ ก หน้า ๔",
+              "status": "reviewed: 2564 regulation prescribing application and permit forms; cites MR 8 and MR 47 only"
+            },
+            {
+              "title": "กฎกระทรวงกำหนดหลักเกณฑ์ วิธีการ และเงื่อนไขในการขออนุญาต การอนุญาต การต่ออายุใบอนุญาต การโอนใบอนุญาต การออกใบรับรอง และการออกใบแทนตามกฎหมายว่าด้วยการควบคุมอาคาร พ.ศ. ๒๕๖๔",
+              "url": "https://ratchakitcha.soc.go.th/documents/17162928.pdf",
+              "date_th": "๑๙ มี.ค. ๒๕๖๔",
+              "citation_text": "เล่ม ๑๓๘ ตอนที่ ๒๐ ก หน้า ๙",
+              "status": "reviewed: 2564 regulation on permit procedures; cites MR 10, 29, 45, 56 and 57 only"
+            },
+            {
+              "title": "กฎกระทรวง ฉบับที่ ๖๘ (พ.ศ. ๒๕๖๓) ออกตามความในพระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒",
+              "url": "https://ratchakitcha.soc.go.th/documents/17152498.pdf",
+              "date_th": "๓ ธ.ค. ๒๕๖๓",
+              "citation_text": "เล่ม ๑๓๗ ตอนที่ ๙๘ ก หน้า ๒๑",
+              "status": "catalogued as mr68"
+            }
+          ]
+        }
+      ],
+      "files": [
+        "mr33",
+        "mr42",
+        "mr50",
+        "mr69",
+        "asa-mr33-upd69"
+      ],
+      "unverified": []
+    },
+    {
+      "id": "mr55",
+      "title_th": "กฎกระทรวง ฉบับที่ ๕๕ (พ.ศ. ๒๕๔๓) ออกตามความในพระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒",
+      "title_en": "Ministerial Regulation No. 55 B.E. 2543 (2000): building form, open space and setbacks",
+      "currency_method": "Amending regulations: No. 58 (2546), No. 61 (2550), No. 66 (2559) and No. 68 (2563). ASA's consolidated text (updated to No. 68) cites the same four. The gazette texts of Nos. 58, 61, 66 and 68 name No. 55; Nos. 69–72 and the two 2564 procedural regulations were read and do not. No. 58 is missing from the Gazette's search index (the whole of Vol. 120, Sect. 13 ก is); its original is served at the Gazette's legacy /DATA/PDF/ path.",
+      "checks": [
+        {
+          "keyword": "ควบคุมอาคาร",
+          "field": "title",
+          "date_from": "03/12/2563",
+          "date_to": "08/12/2569",
+          "total_results": 46,
+          "relevant": [
+            {
+              "title": "กฎกระทรวง ฉบับที่ ๗๒ (พ.ศ. ๒๕๖๘) ออกตามความในพระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒",
+              "url": "https://ratchakitcha.soc.go.th/documents/94829.pdf",
+              "date_th": "๑๙ พ.ย. ๒๕๖๘",
+              "citation_text": "เล่ม ๑๔๒ ตอนที่ ๗๖ ก หน้า ๘",
+              "status": "reviewed: MR 72 (2568) amends MR 11 (2528) solar panels"
+            },
+            {
+              "title": "กฎกระทรวงว่าด้วยการควบคุมป้ายหรือสิ่งที่สร้างขึ้นสำหรับติดหรือตั้งป้าย ตามกฎหมายว่าด้วยการควบคุมอาคาร (ฉบับที่ ๒) พ.ศ. ๒๕๖๗",
+              "url": "https://ratchakitcha.soc.go.th/documents/47014.pdf",
+              "date_th": "๑๐ ต.ค. ๒๕๖๗",
+              "citation_text": "เล่ม ๑๔๑ ตอนที่ ๖๓ ก หน้า ๔",
+              "status": "reviewed: signage regulation (No. 2) 2567, not MR 33/55"
+            },
+            {
+              "title": "กฎกระทรวง ฉบับที่ ๗๑ (พ.ศ. ๒๕๖๖) ออกตามความในพระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒",
+              "url": "https://ratchakitcha.soc.go.th/documents/16156.pdf",
+              "date_th": "๒๖ ธ.ค. ๒๕๖๖",
+              "citation_text": "เล่ม ๑๔๐ ตอนที่ ๗๓ ก หน้า ๔",
+              "status": "reviewed: MR 71 (2566) amends MR 44 (2538) wastewater"
+            },
+            {
+              "title": "กฎกระทรวง ฉบับที่ ๖๙ (พ.ศ. ๒๕๖๔) ออกตามความในพระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒",
+              "url": "https://ratchakitcha.soc.go.th/documents/17166352.pdf",
+              "date_th": "๔ มิ.ย. ๒๕๖๔",
+              "citation_text": "เล่ม ๑๓๘ ตอนที่ ๓๘ ก หน้า ๙",
+              "status": "catalogued as mr69"
+            },
+            {
+              "title": "กฎกระทรวง ฉบับที่ ๗๐ (พ.ศ. ๒๕๖๔) ออกตามความในพระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒",
+              "url": "https://ratchakitcha.soc.go.th/documents/17166353.pdf",
+              "date_th": "๔ มิ.ย. ๒๕๖๔",
+              "citation_text": "เล่ม ๑๓๘ ตอนที่ ๓๘ ก หน้า ๑๔",
+              "status": "reviewed: MR 70 (2564) amends MR 7 (2528) fees"
+            },
+            {
+              "title": "กฎกระทรวงกำหนดแบบคำขออนุญาต ใบอนุญาต ใบรับรอง คำสั่ง และแบบหนังสือตามกฎหมายว่าด้วยการควบคุมอาคาร พ.ศ. ๒๕๖๔",
+              "url": "https://ratchakitcha.soc.go.th/documents/17162927.pdf",
+              "date_th": "๑๙ มี.ค. ๒๕๖๔",
+              "citation_text": "เล่ม ๑๓๘ ตอนที่ ๒๐ ก หน้า ๔",
+              "status": "reviewed: 2564 regulation prescribing application and permit forms; cites MR 8 and MR 47 only"
+            },
+            {
+              "title": "กฎกระทรวงกำหนดหลักเกณฑ์ วิธีการ และเงื่อนไขในการขออนุญาต การอนุญาต การต่ออายุใบอนุญาต การโอนใบอนุญาต การออกใบรับรอง และการออกใบแทนตามกฎหมายว่าด้วยการควบคุมอาคาร พ.ศ. ๒๕๖๔",
+              "url": "https://ratchakitcha.soc.go.th/documents/17162928.pdf",
+              "date_th": "๑๙ มี.ค. ๒๕๖๔",
+              "citation_text": "เล่ม ๑๓๘ ตอนที่ ๒๐ ก หน้า ๙",
+              "status": "reviewed: 2564 regulation on permit procedures; cites MR 10, 29, 45, 56 and 57 only"
+            },
+            {
+              "title": "กฎกระทรวง ฉบับที่ ๖๘ (พ.ศ. ๒๕๖๓) ออกตามความในพระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒",
+              "url": "https://ratchakitcha.soc.go.th/documents/17152498.pdf",
+              "date_th": "๓ ธ.ค. ๒๕๖๓",
+              "citation_text": "เล่ม ๑๓๗ ตอนที่ ๙๘ ก หน้า ๒๑",
+              "status": "catalogued as mr68"
+            }
+          ]
+        },
+        {
+          "keyword": "ฉบับที่ ๕๘ (พ.ศ. ๒๕๔๖)",
+          "field": "title",
+          "date_from": "",
+          "date_to": "08/12/2569",
+          "total_results": 2,
+          "relevant": []
+        }
+      ],
+      "files": [
+        "mr55",
+        "mr58",
+        "mr61",
+        "mr66",
+        "mr68",
+        "asa-mr58",
+        "asa-mr55-upd68",
+        "asa-bcmr55-63"
+      ],
+      "unverified": []
+    },
+    {
+      "id": "bma-bco-2544",
+      "title_th": "ข้อบัญญัติกรุงเทพมหานคร เรื่อง ควบคุมอาคาร พ.ศ. ๒๕๔๔",
+      "title_en": "BMA Building Control Ordinance B.E. 2544 (2001)",
+      "currency_method": "Gazette title and full-text searches for ข้อบัญญัติกรุงเทพมหานคร เรื่อง ควบคุมอาคาร find only the 2544 original; later BMA ordinances under the Building Control Act cover signs and restricted zones and do not amend it. ASA lists no amendment either.",
+      "checks": [
+        {
+          "keyword": "ข้อบัญญัติกรุงเทพมหานคร เรื่อง ควบคุมอาคาร",
+          "field": "title",
+          "date_from": "",
+          "date_to": "08/12/2569",
+          "total_results": 2,
+          "relevant": [
+            {
+              "title": "ข้อบัญญัติกรุงเทพมหานคร เรื่อง ควบคุมอาคาร พ.ศ. ๒๕๔๔",
+              "url": "https://ratchakitcha.soc.go.th/documents/1746579.pdf",
+              "date_th": "๓ ส.ค. ๒๕๔๔",
+              "citation_text": "เล่ม ๑๑๘ ตอนพิเศษ ๗๕ ง หน้า ๑๘",
+              "status": "catalogued as bma-bco-2544"
+            }
+          ]
+        }
+      ],
+      "files": [
+        "bma-bco-2544",
+        "asa-bb44-03"
+      ],
+      "unverified": []
+    },
+    {
+      "id": "bkk-plan-draft4",
+      "title_th": "ร่างผังเมืองรวมกรุงเทพมหานคร (ปรับปรุงครั้งที่ ๔) เอกสารปิดประกาศ ๙๐ วัน",
+      "title_en": "Draft 4th revision of the Bangkok Comprehensive Plan, 90-day public posting documents (DRAFT, not law)",
+      "currency_method": "Draft. The file list is read live from the BMA posting page on every run; verify reports added or removed documents.",
+      "checks": [],
+      "files": [
+        "draft4-01",
+        "draft4-02",
+        "draft4-03",
+        "draft4-04",
+        "draft4-05",
+        "draft4-06",
+        "draft4-07",
+        "draft4-08",
+        "draft4-09",
+        "draft4-10",
+        "draft4-11",
+        "draft4-12",
+        "draft4-13",
+        "draft4-14",
+        "draft4-15",
+        "draft4-16",
+        "draft4-17",
+        "draft4-18",
+        "draft4-19",
+        "draft4-20",
+        "draft4-21",
+        "draft4-22",
+        "draft4-23",
+        "draft4-24",
+        "draft4-25",
+        "draft4-26",
+        "draft4-27",
+        "draft4-28",
+        "draft4-29"
+      ],
+      "unverified": []
+    },
+    {
+      "id": "ocs-28-2536",
+      "title_th": "ความเห็นคณะกรรมการกฤษฎีกา เรื่องเสร็จที่ ๒๘/๒๕๓๖",
+      "title_en": "Council of State opinion 28/2536 (1993)",
+      "currency_method": "An opinion, not legislation; it is not amended. The copy is the signed PDF published by the Office of the Council of State.",
+      "checks": [],
+      "files": [
+        "ocs-28-2536"
+      ],
+      "unverified": []
+    },
+    {
+      "id": "eia",
+      "title_th": "รายงานการประเมินผลกระทบสิ่งแวดล้อม (อาคารอ้างอิง)",
+      "title_en": "EIA reports of the reference buildings (optional, --eia)",
+      "currency_method": "Evidence for golden tests, not law.",
+      "checks": [],
+      "files": [
+        "eia-10223-report",
+        "eia-10223-approval",
+        "eia-8058-report",
+        "eia-8134-report"
+      ],
+      "unverified": []
+    }
+  ],
+  "files": [
+    {
+      "id": "tpa2562",
+      "instrument": "tpa2562",
+      "title_th": "พระราชบัญญัติการผังเมือง พ.ศ. ๒๕๖๒",
+      "title_en": "Town Planning Act B.E. 2562 (2019)",
+      "instrument_type": "act",
+      "role": "primary_gazette",
+      "source_url": "https://ratchakitcha.soc.go.th/documents/17082728.pdf",
+      "route": "gazette-documents",
+      "via": "browser",
+      "alternate_routes": [
+        {
+          "url": "https://www.ratchakitcha.soc.go.th/DATA/PDF/2562/A/071/T_0027.PDF",
+          "route": "gazette-legacy-path",
+          "http": {
+            "status": 200,
+            "final_url": "https://www.ratchakitcha.soc.go.th/DATA/PDF/2562/A/071/T_0027.PDF",
+            "etag": "070c50ed7287d89b8aed5c19249ffd62",
+            "last_modified": "Tue, 17 Jan 2023 08:55:47 GMT",
+            "content_length": 354533,
+            "content_type": "application/pdf",
+            "content_disposition": null
+          },
+          "sha256": "10d509630f7a9d53033ab54a48deec72dff1de7fe11c4baa65a030deaaed2594",
+          "identical": true
+        }
+      ],
+      "fetched_at": "2026-12-08T13:22:37.122Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://ratchakitcha.soc.go.th/documents/17082728.pdf",
+        "etag": null,
+        "last_modified": "Tue, 08 Dec 2026 13:22:46 GMT",
+        "content_length": null,
+        "content_type": "application/pdf",
+        "content_disposition": "inline; filename=17082728.pdf"
+      },
+      "local_path": ".data/legal/tpa2562.pdf",
+      "format": "pdf",
+      "sha256": "10d509630f7a9d53033ab54a48deec72dff1de7fe11c4baa65a030deaaed2594",
+      "bytes": 354533,
+      "pdf": {
+        "page_count": 44,
+        "info": {
+          "Creator": "pdftk 2.02 - www.pdftk.com",
+          "Producer": "itext-paulo-155 (itextpdf.sf.net-lowagie.com)",
+          "CreationDate": "D:20190529032411-06'00'",
+          "ModDate": "D:20190529032411-06'00'"
+        },
+        "has_text_layer": true,
+        "text_chars_sampled": 25460,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": {
+        "volume": 136,
+        "section": "71 ก",
+        "special_section": false,
+        "page": 27,
+        "date": "2019-05-29",
+        "date_th": "29 พฤษภาคม 2562"
+      },
+      "citation_readings": [
+        {
+          "method": "text_layer",
+          "printed": "พระราชบัญญัติ การผังเมือง พ.ศ. ๒๕๖๒ พระบาทสมเด็จพระปรเมนทรรามาธิบดีศรีสินทรมหาวชิราลงกรณ พระวชิรเกล้าเจ้าอยู่หัว ให้ไว้ ณ วันที่ ๒๔ พฤษภาคม พ.ศ. ๒๕๖๒ เป็นปีที่ ๔ ในรัชกาลปัจจุบัน พระบาทสมเด็จพระปรเมนทรรามาธิบดีศรีสินทรมหาวชิราลงกรณ พระวชิรเกล้าเจ้าอยู่หัว มีพร",
+          "citation": {
+            "volume": null,
+            "section": null,
+            "special_section": false,
+            "page": null,
+            "date": null,
+            "date_th": null
+          }
+        },
+        {
+          "method": "ocr",
+          "detail": "rendered at 2.0x",
+          "printed": "หน้า ๒๗ | ๗๑ | ก | เล่ม ๑๓๖ ตอนที่ | ๒๙ พฤษภาคม ๒๕๖๒ | ราชกิจจานุเบกษา",
+          "citation": {
+            "volume": 136,
+            "section": "71 ก",
+            "special_section": false,
+            "page": 27,
+            "date": "2019-05-29",
+            "date_th": "29 พฤษภาคม 2562"
+          }
+        },
+        {
+          "method": "ocr",
+          "detail": "rendered at 3.0x",
+          "printed": "หน้า ๒๗ | ก | ตอนที่ ๗๑ | เล่ม ๑๓๖ | ๒๙ พฤษภาคม ๒๕๖๒ | ราชกิจจานุเบกษา",
+          "citation": {
+            "volume": 136,
+            "section": "71 ก",
+            "special_section": false,
+            "page": 27,
+            "date": "2019-05-29",
+            "date_th": "29 พฤษภาคม 2562"
+          }
+        },
+        {
+          "method": "ocr",
+          "detail": "rendered at 4.0x",
+          "printed": "หน้า ๒๗ | ก | ๗๑ | เล่ม ๑๓๖ ตอนที่ | ๒๙ พฤษภาคม ๒๕๖๒ | ราชกิจจานุเบกษา",
+          "citation": {
+            "volume": 136,
+            "section": null,
+            "special_section": false,
+            "page": 27,
+            "date": "2019-05-29",
+            "date_th": "29 พฤษภาคม 2562"
+          }
+        }
+      ],
+      "gazette_index": {
+        "title": "พระราชบัญญัติการผังเมือง พ.ศ. ๒๕๖๒",
+        "date_th": "๒๙ พ.ค. ๒๕๖๒",
+        "citation_text": "เล่ม ๑๓๖ ตอนที่ ๗๑ ก หน้า ๒๗",
+        "citation": {
+          "volume": 136,
+          "section": "71 ก",
+          "special_section": false,
+          "page": 27,
+          "date": "2019-05-29",
+          "date_th": "29 พฤษภาคม 2562"
+        },
+        "matches_document": "exact"
+      },
+      "amends": [],
+      "note": "Primary URL is the one the Gazette's own search lists; the legacy /DATA/PDF/ path serves the same bytes to a browser."
+    },
+    {
+      "id": "bca2522",
+      "instrument": "bca2522",
+      "title_th": "พระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒",
+      "title_en": "Building Control Act B.E. 2522 (1979)",
+      "instrument_type": "act",
+      "role": "primary_gazette",
+      "source_url": "https://ratchakitcha.soc.go.th/documents/1421221.pdf",
+      "route": "gazette-documents",
+      "via": "browser",
+      "fetched_at": "2026-12-08T13:22:53.055Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://ratchakitcha.soc.go.th/documents/1421221.pdf",
+        "etag": null,
+        "last_modified": "Tue, 08 Dec 2026 13:22:54 GMT",
+        "content_length": null,
+        "content_type": "application/pdf",
+        "content_disposition": "inline; filename=1421221.pdf"
+      },
+      "local_path": ".data/legal/bca2522.pdf",
+      "format": "pdf",
+      "sha256": "9d665393febdc480a40f7fd8b2c16473cfd153e29a46e4b2b388c4a1ab3147e5",
+      "bytes": 1317567,
+      "pdf": {
+        "page_count": 43,
+        "info": {},
+        "has_text_layer": false,
+        "text_chars_sampled": 0,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": {
+        "volume": 96,
+        "section": "80",
+        "special_section": false,
+        "page": 1,
+        "date": "1979-05-14",
+        "date_th": "14 พฤษภาคม 2522"
+      },
+      "citation_readings": [
+        {
+          "method": "ocr",
+          "detail": "rendered at 2.0x",
+          "printed": "ฉบับพิเศษ หน้า ๑ | เล่ม ฿๖ ตอนที่ ๘๐ | ๑๔ พฤษภาคม ๒๕๒๒ | ราชกิจจานุเบกษา",
+          "citation": {
+            "volume": null,
+            "section": "80",
+            "special_section": false,
+            "page": 1,
+            "date": "1979-05-14",
+            "date_th": "14 พฤษภาคม 2522"
+          }
+        },
+        {
+          "method": "ocr",
+          "detail": "rendered at 3.0x",
+          "printed": "ฉบับพิเศษ หน้า ค | เล่ม ฿๖ ตอนที่ ๘๐ | ราชกิจจานุเบกษา ๑๔ พฤษภาคม ๒๕๒๒",
+          "citation": {
+            "volume": null,
+            "section": "80 ค",
+            "special_section": false,
+            "page": null,
+            "date": "1979-05-14",
+            "date_th": "14 พฤษภาคม 2522"
+          }
+        },
+        {
+          "method": "ocr",
+          "detail": "rendered at 4.0x",
+          "printed": "ฉบับพิเศษ หน้า ๑ | เล่ม ฿๖ ตอนที่ ๘๐ | ราชกิอจานุเบกษา ๑๔ พฤษภาคม ๒๕๒๒๒",
+          "citation": {
+            "volume": null,
+            "section": "80",
+            "special_section": false,
+            "page": 1,
+            "date": "1979-05-14",
+            "date_th": "14 พฤษภาคม 2522"
+          }
+        },
+        {
+          "method": "visual_check",
+          "detail": "model reading (Claude, Amp agent) of the rendered page-1 header image, 2026-12-08; OCR confuses ๙ with ๔/๕/๘ on this scan",
+          "printed": "ฉบับพิเศษ หน้า ๑ เล่ม ๙๖ ตอนที่ ๘๐ ราชกิจจานุเบกษา ๑๔ พฤษภาคม ๒๕๒๒",
+          "citation": {
+            "volume": 96,
+            "section": "80",
+            "special_section": false,
+            "page": 1,
+            "date": "1979-05-14",
+            "date_th": "14 พฤษภาคม 2522"
+          }
+        }
+      ],
+      "gazette_index": {
+        "title": "พระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒",
+        "date_th": "๑๔ พ.ค. ๒๕๒๒",
+        "citation_text": "เล่ม ๙๖ ตอนที่ ๘๐ ก หน้า ๑",
+        "citation": {
+          "volume": 96,
+          "section": "80 ก",
+          "special_section": false,
+          "page": 1,
+          "date": "1979-05-14",
+          "date_th": "14 พฤษภาคม 2522"
+        },
+        "matches_document": "series_letter_not_printed",
+        "difference": "page prints section 80, index lists 80 ก"
+      },
+      "amends": []
+    },
+    {
+      "id": "bca2535",
+      "instrument": "bca2522",
+      "title_th": "พระราชบัญญัติควบคุมอาคาร (ฉบับที่ ๒) พ.ศ. ๒๕๓๕",
+      "title_en": "Building Control Act (No. 2) B.E. 2535 (1992)",
+      "instrument_type": "act",
+      "role": "amendment",
+      "source_url": "https://ratchakitcha.soc.go.th/documents/1625170.pdf",
+      "route": "gazette-documents",
+      "via": "browser",
+      "fetched_at": "2026-12-08T13:22:57.868Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://ratchakitcha.soc.go.th/documents/1625170.pdf",
+        "etag": null,
+        "last_modified": "Tue, 08 Dec 2026 13:22:59 GMT",
+        "content_length": null,
+        "content_type": "application/pdf",
+        "content_disposition": "inline; filename=1625170.pdf"
+      },
+      "local_path": ".data/legal/bca2535.pdf",
+      "format": "pdf",
+      "sha256": "6b165a42aaf18c518c6a5287e096008bee80e476d01f79bcef3be1e8680d540b",
+      "bytes": 1052515,
+      "pdf": {
+        "page_count": 20,
+        "info": {},
+        "has_text_layer": false,
+        "text_chars_sampled": 0,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": {
+        "volume": 109,
+        "section": "39",
+        "special_section": false,
+        "page": 1,
+        "date": "1992-04-06",
+        "date_th": "6 เมษายน 2535"
+      },
+      "citation_readings": [
+        {
+          "method": "ocr",
+          "detail": "rendered at 2.0x",
+          "printed": "หน้า ๑ | ๖ เมษายน ๒๕๓๕ | ๓๙ | ราชกิจจานุเบกษา | เล่ม ๑๐๙ ตอนที่",
+          "citation": {
+            "volume": 109,
+            "section": null,
+            "special_section": false,
+            "page": 1,
+            "date": "1992-04-06",
+            "date_th": "6 เมษายน 2535"
+          }
+        },
+        {
+          "method": "ocr",
+          "detail": "rendered at 3.0x",
+          "printed": "หน้า ๑ | ๖ เมษายน ๒๕๓๕ | ราชกิจจานุเบกษา | เล่ม ๑๐๔ ตอนที่ ๓๘",
+          "citation": {
+            "volume": 104,
+            "section": "38",
+            "special_section": false,
+            "page": 1,
+            "date": "1992-04-06",
+            "date_th": "6 เมษายน 2535"
+          }
+        },
+        {
+          "method": "ocr",
+          "detail": "rendered at 4.0x",
+          "printed": "หน้า ด | ๖ เมษายน ๒๕๓๕ | ราชกิจจานุเบกษา | เล่ม ๑๐๔ ตอนที่ ๓๔",
+          "citation": {
+            "volume": 104,
+            "section": "34",
+            "special_section": false,
+            "page": null,
+            "date": "1992-04-06",
+            "date_th": "6 เมษายน 2535"
+          }
+        },
+        {
+          "method": "ocr",
+          "detail": "rendered at 6.0x",
+          "printed": "หน้า ๑ | ๖ เมษายน ๒๕๓๕ | ราชกิจจานุเบกษา | เล่ม ๑๐๕ ตอนที่ ๓๔_",
+          "citation": {
+            "volume": 105,
+            "section": "34",
+            "special_section": false,
+            "page": 1,
+            "date": "1992-04-06",
+            "date_th": "6 เมษายน 2535"
+          }
+        },
+        {
+          "method": "visual_check",
+          "detail": "model reading (Claude, Amp agent) of the rendered page-1 header image, 2026-12-08; OCR confuses ๙ with ๔/๕/๘ on this scan",
+          "printed": "หน้า ๑ เล่ม ๑๐๙ ตอนที่ ๓๙ ราชกิจจานุเบกษา ๖ เมษายน ๒๕๓๕",
+          "citation": {
+            "volume": 109,
+            "section": "39",
+            "special_section": false,
+            "page": 1,
+            "date": "1992-04-06",
+            "date_th": "6 เมษายน 2535"
+          }
+        }
+      ],
+      "gazette_index": {
+        "title": "พระราชบัญญัติควบคุมอาคาร (ฉบับที่ ๒) พ.ศ. ๒๕๓๕",
+        "date_th": "๖ เม.ย. ๒๕๓๕",
+        "citation_text": "เล่ม ๑๐๙ ตอนที่ ๓๙ ก หน้า ๑",
+        "citation": {
+          "volume": 109,
+          "section": "39 ก",
+          "special_section": false,
+          "page": 1,
+          "date": "1992-04-06",
+          "date_th": "6 เมษายน 2535"
+        },
+        "matches_document": "series_letter_not_printed",
+        "difference": "page prints section 39, index lists 39 ก"
+      },
+      "amends": [
+        "bca2522"
+      ]
+    },
+    {
+      "id": "bca2543",
+      "instrument": "bca2522",
+      "title_th": "พระราชบัญญัติควบคุมอาคาร (ฉบับที่ ๓) พ.ศ. ๒๕๔๓",
+      "title_en": "Building Control Act (No. 3) B.E. 2543 (2000)",
+      "instrument_type": "act",
+      "role": "amendment",
+      "source_url": "https://ratchakitcha.soc.go.th/documents/538553672217396040.pdf",
+      "route": "gazette-documents",
+      "via": "browser",
+      "fetched_at": "2026-12-08T13:23:02.394Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://ratchakitcha.soc.go.th/documents/538553672217396040.pdf",
+        "etag": null,
+        "last_modified": "Tue, 08 Dec 2026 13:23:04 GMT",
+        "content_length": null,
+        "content_type": "application/pdf",
+        "content_disposition": "inline; filename=538553672217396040.pdf"
+      },
+      "local_path": ".data/legal/bca2543.pdf",
+      "format": "pdf",
+      "sha256": "7a8196daea2799e320b7d7bd3d4f257f3c286a86d636664bffc3dc4734a229b1",
+      "bytes": 742311,
+      "pdf": {
+        "page_count": 14,
+        "info": {
+          "Creator": "Acrobat 5.0 Scan Plug-in for Windows",
+          "Producer": "Acrobat 5.0 Scan Plug-in for Windows",
+          "CreationDate": "D:20011213161108+07'00'",
+          "ModDate": "D:20011213161118+07'00'"
+        },
+        "has_text_layer": false,
+        "text_chars_sampled": 0,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": {
+        "volume": 117,
+        "section": "42 ก",
+        "special_section": false,
+        "page": 1,
+        "date": "2000-05-15",
+        "date_th": "15 พฤษภาคม 2543"
+      },
+      "citation_readings": [
+        {
+          "method": "ocr",
+          "detail": "rendered at 2.0x",
+          "printed": "หน้า ๑ | ๑๕ พฤษภาคม ๒๕๔๓ | ราชกิจจานุเบกษา | เล่ม ๑๑๗ ตอนที่ ๔๒ ก",
+          "citation": {
+            "volume": 117,
+            "section": "42 ก",
+            "special_section": false,
+            "page": 1,
+            "date": "2000-05-15",
+            "date_th": "15 พฤษภาคม 2543"
+          }
+        },
+        {
+          "method": "ocr",
+          "detail": "rendered at 3.0x",
+          "printed": "หน้า ๑ | ๑๕ พฤษภาคม ๒๕๔๓ | เล่ม | ๑๑๗ ตอนที่ ๔๒ ก | ราชกิจจานุเบกษา",
+          "citation": {
+            "volume": 117,
+            "section": "42 ก",
+            "special_section": false,
+            "page": 1,
+            "date": "2000-05-15",
+            "date_th": "15 พฤษภาคม 2543"
+          }
+        }
+      ],
+      "gazette_index": {
+        "title": "พระราชบัญญัติควบคุมอาคาร (ฉบับที่ ๓) พ.ศ. ๒๕๔๓",
+        "date_th": "๑๕ พ.ค. ๒๕๔๓",
+        "citation_text": "เล่ม ๑๑๗ ตอนที่ ๔๒ ก หน้า ๑",
+        "citation": {
+          "volume": 117,
+          "section": "42 ก",
+          "special_section": false,
+          "page": 1,
+          "date": "2000-05-15",
+          "date_th": "15 พฤษภาคม 2543"
+        },
+        "matches_document": "exact"
+      },
+      "amends": [
+        "bca2522"
+      ]
+    },
+    {
+      "id": "bca2550",
+      "instrument": "bca2522",
+      "title_th": "พระราชบัญญัติควบคุมอาคาร (ฉบับที่ ๔) พ.ศ. ๒๕๕๐",
+      "title_en": "Building Control Act (No. 4) B.E. 2550 (2007)",
+      "instrument_type": "act",
+      "role": "amendment",
+      "source_url": "https://ratchakitcha.soc.go.th/documents/228665.pdf",
+      "route": "gazette-documents",
+      "via": "browser",
+      "fetched_at": "2026-12-08T13:23:06.806Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://ratchakitcha.soc.go.th/documents/228665.pdf",
+        "etag": null,
+        "last_modified": "Tue, 08 Dec 2026 13:23:08 GMT",
+        "content_length": null,
+        "content_type": "application/pdf",
+        "content_disposition": "inline; filename=228665.pdf"
+      },
+      "local_path": ".data/legal/bca2550.pdf",
+      "format": "pdf",
+      "sha256": "6f4c412ada0a3f24f2ca1131bb61fcd74f11e5c5cfbb3415e57940f737751039",
+      "bytes": 70457,
+      "pdf": {
+        "page_count": 3,
+        "info": {
+          "Title": "untitled",
+          "Producer": "Acrobat Distiller 6.0 (Windows)",
+          "CreationDate": "D:20071015143928+07'00'",
+          "ModDate": "D:20071015143928+07'00'"
+        },
+        "has_text_layer": true,
+        "text_chars_sampled": 2060,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": {
+        "volume": 124,
+        "section": "68 ก",
+        "special_section": false,
+        "page": 1,
+        "date": "2007-10-16",
+        "date_th": "16 ตุลาคม 2550"
+      },
+      "citation_readings": [
+        {
+          "method": "text_layer",
+          "printed": "หนา ๑ เลม ๑๒๔ ตอนที่ ๖๘ ก ราชกิจจานุเบกษา ๑๖ ตุลาคม ๒๕๕๐ พระราชบัญญัติ ควบคุมอาคาร (ฉบับที่ ๔) พ.ศ. ๒๕๕๐ ภูมิพลอดุลยเดช ป.ร. ใหไว ณ วันที่ ๗ ตุลาคม พ.ศ. ๒๕๕๐ เปนปที่ ๖๒ ในรัชกาลปจจุบัน พระบาทสมเด็จพระปรมินทรมหาภูมิพลอดุลยเดช มีพระบรมราชโองการโปรดเกลา ฯ",
+          "citation": {
+            "volume": 124,
+            "section": "68 ก",
+            "special_section": false,
+            "page": 1,
+            "date": "2007-10-16",
+            "date_th": "16 ตุลาคม 2550"
+          }
+        }
+      ],
+      "gazette_index": {
+        "title": "พระราชบัญญัติควบคุมอาคาร (ฉบับที่ ๔) พ.ศ. ๒๕๕๐",
+        "date_th": "๑๖ ต.ค. ๒๕๕๐",
+        "citation_text": "เล่ม ๑๒๔ ตอนที่ ๖๘ ก หน้า ๑",
+        "citation": {
+          "volume": 124,
+          "section": "68 ก",
+          "special_section": false,
+          "page": 1,
+          "date": "2007-10-16",
+          "date_th": "16 ตุลาคม 2550"
+        },
+        "matches_document": "exact"
+      },
+      "amends": [
+        "bca2522"
+      ]
+    },
+    {
+      "id": "bca2558",
+      "instrument": "bca2522",
+      "title_th": "พระราชบัญญัติควบคุมอาคาร (ฉบับที่ ๕) พ.ศ. ๒๕๕๘",
+      "title_en": "Building Control Act (No. 5) B.E. 2558 (2015)",
+      "instrument_type": "act",
+      "role": "amendment",
+      "source_url": "https://ratchakitcha.soc.go.th/documents/2050116.pdf",
+      "route": "gazette-documents",
+      "via": "browser",
+      "fetched_at": "2026-12-08T13:23:10.601Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://ratchakitcha.soc.go.th/documents/2050116.pdf",
+        "etag": null,
+        "last_modified": "Tue, 08 Dec 2026 13:23:12 GMT",
+        "content_length": null,
+        "content_type": "application/pdf",
+        "content_disposition": "inline; filename=2050116.pdf"
+      },
+      "local_path": ".data/legal/bca2558.pdf",
+      "format": "pdf",
+      "sha256": "98b5ad5bec55e08b2612e7b03c09ea21c8d1dffd811ceb9d028af0a9ca47d5bc",
+      "bytes": 93919,
+      "pdf": {
+        "page_count": 7,
+        "info": {
+          "Title": "Microsoft Word - 32.doc",
+          "Author": "khanittha.n",
+          "Creator": "PScript5.dll Version 5.2.2",
+          "Producer": "Acrobat Distiller 10.1.13 (Windows)",
+          "CreationDate": "D:20150827161045+07'00'",
+          "ModDate": "D:20150827161045+07'00'"
+        },
+        "has_text_layer": true,
+        "text_chars_sampled": 13922,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": {
+        "volume": 132,
+        "section": "82 ก",
+        "special_section": false,
+        "page": 32,
+        "date": "2015-08-27",
+        "date_th": "27 สิงหาคม 2558"
+      },
+      "citation_readings": [
+        {
+          "method": "text_layer",
+          "printed": "หน้า ๓๒ เล่ม ๑๓๒ ตอนที่ ๘๒ ก ราชกิจจานุเบกษา ๒๗ สิงหาคม ๒๕๕๘ พระราชบัญญัติ ควบคุมอาคาร (ฉบับที่ ๕) พ.ศ. ๒๕๕๘ ภูมิพลอดุลยเดช ป.ร. ให้ไว้ ณ วันที่ ๒๔ สิงหาคม พ.ศ. ๒๕๕๘ เป็นปีที่ ๗๐ ในรัชกาลปัจจุบัน พระบาทสมเด็จพระปรมินทรมหาภูมิพลอดุลยเดช มีพระบรมราชโองการโปรดเกล",
+          "citation": {
+            "volume": 132,
+            "section": "82 ก",
+            "special_section": false,
+            "page": 32,
+            "date": "2015-08-27",
+            "date_th": "27 สิงหาคม 2558"
+          }
+        }
+      ],
+      "gazette_index": {
+        "title": "พระราชบัญญัติควบคุมอาคาร (ฉบับที่ ๕) พ.ศ. ๒๕๕๘",
+        "date_th": "๒๗ ส.ค. ๒๕๕๘",
+        "citation_text": "เล่ม ๑๓๒ ตอนที่ ๘๒ ก หน้า ๓๒",
+        "citation": {
+          "volume": 132,
+          "section": "82 ก",
+          "special_section": false,
+          "page": 32,
+          "date": "2015-08-27",
+          "date_th": "27 สิงหาคม 2558"
+        },
+        "matches_document": "exact"
+      },
+      "amends": [
+        "bca2522"
+      ]
+    },
+    {
+      "id": "ccr-13-2552",
+      "instrument": "bca2522",
+      "title_th": "คำวินิจฉัยของศาลรัฐธรรมนูญ ที่ ๑๓/๒๕๕๒ (พระราชบัญญัติควบคุมอาคาร มาตรา ๔๐ (๒) และมาตรา ๔๒)",
+      "title_en": "Constitutional Court ruling 13/2552 (2009) on Building Control Act s.40(2) and s.42",
+      "instrument_type": "constitutional court ruling",
+      "role": "related",
+      "source_url": "https://ratchakitcha.soc.go.th/documents/1802694.pdf",
+      "route": "gazette-documents",
+      "via": "browser",
+      "fetched_at": "2026-12-08T13:23:14.449Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://ratchakitcha.soc.go.th/documents/1802694.pdf",
+        "etag": null,
+        "last_modified": "Tue, 08 Dec 2026 13:23:16 GMT",
+        "content_length": null,
+        "content_type": "application/pdf",
+        "content_disposition": "inline; filename=1802694.pdf"
+      },
+      "local_path": ".data/legal/ccr-13-2552.pdf",
+      "format": "pdf",
+      "sha256": "878b2ffd00688c36133e049c9a253b96848533c8da9c1d4a5223795a12348e58",
+      "bytes": 1604326,
+      "pdf": {
+        "page_count": 47,
+        "info": {
+          "Title": "Microsoft Word - 52-TON-A-053-061-DNB 11.doc",
+          "Author": "user",
+          "Creator": "PScript5.dll Version 5.2.2",
+          "Producer": "Acrobat Distiller 7.0 (Windows)",
+          "CreationDate": "D:20091202140910+07'00'",
+          "ModDate": "D:20091202145601+07'00'"
+        },
+        "has_text_layer": true,
+        "text_chars_sampled": 24441,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": {
+        "volume": 126,
+        "section": "91 ก",
+        "special_section": false,
+        "page": 53,
+        "date": "2009-12-02",
+        "date_th": "2 ธันวาคม 2552"
+      },
+      "citation_readings": [
+        {
+          "method": "text_layer",
+          "printed": "หนา ๕๓ เลม ๑๒๖ ตอนที่ ๙๑ ก ราชกิจจานุเบกษา ๒ ธันวาคม ๒๕๕๒ คําวินิจฉัยที่ ๑๓/๒๕๕๒ เรื่องพิจารณาที่ ๖/๒๕๔๙ ในพระปรมาภิไธยพระมหากษัตริย ศาลรัฐธรรมนูญ วันที่ ๒๖ สิงหาคม พุทธศักราช ๒๕๕๒ เรื่อง ศาลปกครองสูงสุดสงคําโตแยงของผูฟองคดี (นายประสิทธิ์ กิจเสมอใจ) เพ",
+          "citation": {
+            "volume": 126,
+            "section": "91 ก",
+            "special_section": false,
+            "page": 53,
+            "date": "2009-12-02",
+            "date_th": "2 ธันวาคม 2552"
+          }
+        }
+      ],
+      "gazette_index": {
+        "title": "คำวินิจฉัยของศาลรัฐธรรมนูญ คำวินิจฉัยที่ ๑๓/๒๕๕๒ เรื่อง ศาลปกครองสูงสุดส่งคำโต้แย้งของผู้ฟ้องคดี (นายประสิทธิ์ กิจเสมอใจ) เพื่อขอให้ศาลรัฐธรรมนูญพิจารณาวินิจฉัยว่า พระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒ มาตรา ๔๐ (๒) และมาตรา ๔๒ ขัดหรือแย้งต่อรัฐธรรมนูญแห่งราชอาณาจักรไทย พุทธศักราช ๒๕๔๐ มาตรา ๖ มาตรา ๒๙ มาตรา ๓๓ และมาตรา ๓๕ หรือไม่",
+        "date_th": "๒ ธ.ค. ๒๕๕๒",
+        "citation_text": "เล่ม ๑๒๖ ตอนที่ ๙๑ ก หน้า ๕๓",
+        "citation": {
+          "volume": 126,
+          "section": "91 ก",
+          "special_section": false,
+          "page": 53,
+          "date": "2009-12-02",
+          "date_th": "2 ธันวาคม 2552"
+        },
+        "matches_document": "exact"
+      },
+      "amends": [
+        "bca2522"
+      ]
+    },
+    {
+      "id": "ccr-25-2568",
+      "instrument": "bca2522",
+      "title_th": "คำวินิจฉัยของศาลรัฐธรรมนูญ ที่ ๒๕/๒๕๖๘ (พระราชบัญญัติควบคุมอาคาร มาตรา ๔๐)",
+      "title_en": "Constitutional Court ruling 25/2568 (2025) on Building Control Act s.40",
+      "instrument_type": "constitutional court ruling",
+      "role": "related",
+      "source_url": "https://ratchakitcha.soc.go.th/documents/100682.pdf",
+      "route": "gazette-documents",
+      "via": "browser",
+      "fetched_at": "2026-12-08T13:23:18.938Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://ratchakitcha.soc.go.th/documents/100682.pdf",
+        "etag": null,
+        "last_modified": "Tue, 08 Dec 2026 13:23:20 GMT",
+        "content_length": null,
+        "content_type": "application/pdf",
+        "content_disposition": "inline; filename=100682.pdf"
+      },
+      "local_path": ".data/legal/ccr-25-2568.pdf",
+      "format": "pdf",
+      "sha256": "032e9e110e5fde1735eef84a90d074553fa4a6de35751fafcb00523df2450c23",
+      "bytes": 151093,
+      "pdf": {
+        "page_count": 11,
+        "info": {
+          "Producer": "TCPDF 6.6.2 (http://www.tcpdf.org)",
+          "CreationDate": "D:20251230110115+00'00'",
+          "ModDate": "D:20251230110115+00'00'"
+        },
+        "has_text_layer": true,
+        "text_chars_sampled": 20313,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": {
+        "volume": 142,
+        "section": "91 ก",
+        "special_section": false,
+        "page": 6,
+        "date": "2025-12-30",
+        "date_th": "30 ธันวาคม 2568"
+      },
+      "citation_readings": [
+        {
+          "method": "text_layer",
+          "printed": "ในพระปรมาภิไธยพระมหากษัตริย ศาลรัฐธรรมนูญ คําวินิจฉัยที่ ๒๕/๒๕๖๘ เรื่องพิจารณาที่ ๒๐/๒๕๖๘ วันที่ ๘ เดือน ธันวาคม พุทธศักราช ๒๕๖๘ ศาลปกครองสูงสุด ผูรอง ระหวาง - ผูถูกรอง เรื่อง พระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒ มาตรา ๔๐ เฉพาะในสวนที่บัญญัติวา “ในกรณีที",
+          "citation": {
+            "volume": null,
+            "section": null,
+            "special_section": false,
+            "page": null,
+            "date": null,
+            "date_th": null
+          }
+        },
+        {
+          "method": "ocr",
+          "detail": "rendered at 2.0x",
+          "printed": "หน้า ๖ | ก | ๓๐ธันวาคม ๒๕๖๘ | ตอนที่ ๙๑ | เล่ม ๑๔๒ | ราชกิจจานุเบกษา",
+          "citation": {
+            "volume": 142,
+            "section": "91 ก",
+            "special_section": false,
+            "page": 6,
+            "date": "2025-12-30",
+            "date_th": "30 ธันวาคม 2568"
+          }
+        },
+        {
+          "method": "ocr",
+          "detail": "rendered at 3.0x",
+          "printed": "หน้า ๖ | ก | ๓๐ ธันวาคม ๒๕๖๘ | เล่ม ๑๔๒ ตอนที่ ๙๑ | ราชกิจจานุเบกษา",
+          "citation": {
+            "volume": 142,
+            "section": "91 ก",
+            "special_section": false,
+            "page": 6,
+            "date": "2025-12-30",
+            "date_th": "30 ธันวาคม 2568"
+          }
+        },
+        {
+          "method": "ocr",
+          "detail": "rendered at 6.0x",
+          "printed": "หน้า ๖ | ๓๐ ธันวาคม ๒๕๖๘ | เล่ม ๑๔๒ ตอนที่ ๙๑ | ราชกิจจานุเบกษา",
+          "citation": {
+            "volume": 142,
+            "section": "91",
+            "special_section": false,
+            "page": 6,
+            "date": "2025-12-30",
+            "date_th": "30 ธันวาคม 2568"
+          }
+        }
+      ],
+      "gazette_index": {
+        "title": "คำวินิจฉัยของศาลรัฐธรรมนูญ คำวินิจฉัยที่ ๒๕/๒๕๖๘ เรื่อง พระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒ มาตรา ๔๐ เฉพาะในส่วนที่บัญญัติว่า \"ในกรณีที่มีการก่อสร้าง ดัดแปลง รื้อถอน หรือเคลื่อนย้ายอาคาร โดยฝ่าฝืนกฎหมายอื่นที่เกี่ยวข้อง\" ขัดหรือแย้งต่อรัฐธรรมนูญ มาตรา ๒๖ วรรคหนึ่ง ประกอบมาตรา ๓๗ วรรคหนึ่ง และมาตรา ๒๙ วรรคหนึ่ง หรือไม่ [ระหว่าง ศาลปกครองสูงสุด ผู้ร้อง - ผู้ถูกร้อง]",
+        "date_th": "๓๐ ธ.ค. ๒๕๖๘",
+        "citation_text": "เล่ม ๑๔๒ ตอนที่ ๙๑ ก หน้า ๖",
+        "citation": {
+          "volume": 142,
+          "section": "91 ก",
+          "special_section": false,
+          "page": 6,
+          "date": "2025-12-30",
+          "date_th": "30 ธันวาคม 2568"
+        },
+        "matches_document": "exact"
+      },
+      "amends": [
+        "bca2522"
+      ]
+    },
+    {
+      "id": "plan2556",
+      "instrument": "bkk-plan-2556",
+      "title_th": "กฎกระทรวงให้ใช้บังคับผังเมืองรวมกรุงเทพมหานคร พ.ศ. ๒๕๕๖",
+      "title_en": "Ministerial Regulation enforcing the Bangkok Comprehensive Plan B.E. 2556 (2013), with maps and annexed lists",
+      "instrument_type": "ministerial regulation",
+      "role": "primary_gazette",
+      "source_url": "https://ratchakitcha.soc.go.th/documents/1969710.pdf",
+      "route": "gazette-documents",
+      "via": "browser",
+      "fetched_at": "2026-12-08T13:23:23.205Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://ratchakitcha.soc.go.th/documents/1969710.pdf",
+        "etag": null,
+        "last_modified": "Tue, 08 Dec 2026 13:23:25 GMT",
+        "content_length": null,
+        "content_type": "application/pdf",
+        "content_disposition": "inline; filename=1969710.pdf"
+      },
+      "local_path": ".data/legal/plan2556.pdf",
+      "format": "pdf",
+      "sha256": "ee6ae444857aa1b27d732db3b406c935214808eaf00ffe07aa4c41332ed28fa4",
+      "bytes": 61815246,
+      "pdf": {
+        "page_count": 288,
+        "info": {
+          "Title": "<4D6963726F736F667420576F7264202D20A1AEA1C3D0B7C3C7A72DE3CBE9E3AAE9BAD1A7A4D1BABCD1A7E0C1D7CDA7C3C7C1A1C3D8A7E0B7BEC1CBD2B9A4C320323535362E646F63>",
+          "Author": "user",
+          "Creator": "PScript5.dll Version 5.2.2",
+          "Producer": "Acrobat Distiller 10.1.4 (Windows)",
+          "CreationDate": "D:20130516163045+07'00'",
+          "ModDate": "D:20131009112131+07'00'"
+        },
+        "has_text_layer": true,
+        "text_chars_sampled": 22145,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": {
+        "volume": 130,
+        "section": "41 ก",
+        "special_section": false,
+        "page": 1,
+        "date": "2013-05-16",
+        "date_th": "16 พฤษภาคม 2556"
+      },
+      "citation_readings": [
+        {
+          "method": "text_layer",
+          "printed": "หน้า ๑ เล่ม ๑๓๐ ตอนที่ ๔๑ ก ราชกิจจานุเบกษา ๑๖ พฤษภาคม ๒๕๕๖ กฎกระทรวง ให้ใช้บังคับผังเมืองรวมกรุงเทพมหานคร พ.ศ. ๒๕๕๖ อาศัยอํานาจตามความในมาตรา ๕ แห่งพระราชบัญญัติการผังเมือง พ.ศ. ๒๕๑๘ และ มาตรา ๒๖ วรรคหนึ่ง แห่งพระราชบัญญัติการผังเมือง พ.ศ. ๒๕๑๘ ซึ่งแก้ไขเพิ่ม",
+          "citation": {
+            "volume": 130,
+            "section": "41 ก",
+            "special_section": false,
+            "page": 1,
+            "date": "2013-05-16",
+            "date_th": "16 พฤษภาคม 2556"
+          }
+        }
+      ],
+      "gazette_index": {
+        "title": "กฎกระทรวงให้ใช้บังคับผังเมืองรวมกรุงเทพมหานคร พ.ศ. ๒๕๕๖",
+        "date_th": "๑๖ พ.ค. ๒๕๕๖",
+        "citation_text": "เล่ม ๑๓๐ ตอนที่ ๔๑ ก หน้า ๑",
+        "citation": {
+          "volume": 130,
+          "section": "41 ก",
+          "special_section": false,
+          "page": 1,
+          "date": "2013-05-16",
+          "date_th": "16 พฤษภาคม 2556"
+        },
+        "matches_document": "exact"
+      },
+      "amends": []
+    },
+    {
+      "id": "plan2556-correction",
+      "instrument": "bkk-plan-2556",
+      "title_th": "แก้คำผิด กฎกระทรวงให้ใช้บังคับผังเมืองรวมกรุงเทพมหานคร พ.ศ. ๒๕๕๖",
+      "title_en": "Correction notice to the 2013 Bangkok Comprehensive Plan",
+      "instrument_type": "correction notice",
+      "role": "correction",
+      "source_url": "https://ratchakitcha.soc.go.th/documents/1986945.pdf",
+      "route": "gazette-documents",
+      "via": "browser",
+      "fetched_at": "2026-12-08T13:23:42.027Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://ratchakitcha.soc.go.th/documents/1986945.pdf",
+        "etag": null,
+        "last_modified": "Tue, 08 Dec 2026 13:23:43 GMT",
+        "content_length": null,
+        "content_type": "application/pdf",
+        "content_disposition": "inline; filename=1986945.pdf"
+      },
+      "local_path": ".data/legal/plan2556-correction.pdf",
+      "format": "pdf",
+      "sha256": "45362d66c0ad4e153741de5a818f8ba26f715a5bd86e51d58ff202b7bd9a32e5",
+      "bytes": 32918,
+      "pdf": {
+        "page_count": 1,
+        "info": {
+          "Title": "Microsoft Word - 65.doc",
+          "Author": "khanittha.n",
+          "Creator": "PScript5.dll Version 5.2.2",
+          "Producer": "Acrobat Distiller 10.1.4 (Windows)",
+          "CreationDate": "D:20131009105121+07'00'",
+          "ModDate": "D:20131009105121+07'00'"
+        },
+        "has_text_layer": true,
+        "text_chars_sampled": 489,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": {
+        "volume": 130,
+        "section": "91 ก",
+        "special_section": false,
+        "page": 65,
+        "date": "2013-10-09",
+        "date_th": "9 ตุลาคม 2556"
+      },
+      "citation_readings": [
+        {
+          "method": "text_layer",
+          "printed": "หน้า ๖๕ เล่ม ๑๓๐ ตอนที่ ๙๑ ก ราชกิจจานุเบกษา ๙ ตุลาคม ๒๕๕๖ แก้คําผิด กฎกระทรวง ให้ใช้บังคับผังเมืองรวมกรุงเทพมหานคร พ.ศ. ๒๕๕๖ ซึ่งประกาศในราชกิจจานุเบกษา ฉบับกฤษฎีกา เล่ม ๑๓๐ ตอนที่ ๔๑ ก วันที่ ๑๖ พฤษภาคม ๒๕๕๖ หน้า ๑๒ ใน (๓) (ข) คําว่า “(๑๑)” ให้แก้เป็น “(๑๒)”",
+          "citation": {
+            "volume": 130,
+            "section": "91 ก",
+            "special_section": false,
+            "page": 65,
+            "date": "2013-10-09",
+            "date_th": "9 ตุลาคม 2556"
+          }
+        }
+      ],
+      "gazette_index": {
+        "title": "แก้คำผิด กฎกระทรวงให้ใช้บังคับผังเมืองรวมกรุงเทพมหานคร พ.ศ. ๒๕๕๖ [ซึ่งประกาศในราชกิจจานุเบกษา ฉบับกฤษฎีกา เล่ม ๑๓๐ ตอนที่ ๔๑ ก วันที่ ๑๖ พฤษภาคม ๒๕๕๖]",
+        "date_th": "๙ ต.ค. ๒๕๕๖",
+        "citation_text": "เล่ม ๑๓๐ ตอนที่ ๙๑ ก หน้า ๖๕",
+        "citation": {
+          "volume": 130,
+          "section": "91 ก",
+          "special_section": false,
+          "page": 65,
+          "date": "2013-10-09",
+          "date_th": "9 ตุลาคม 2556"
+        },
+        "matches_document": "exact"
+      },
+      "amends": [
+        "plan2556"
+      ]
+    },
+    {
+      "id": "plan2556-bma2569",
+      "instrument": "bkk-plan-2556",
+      "title_th": "ข้อบัญญัติกรุงเทพมหานคร เรื่อง ให้ใช้บังคับผังเมืองรวมกรุงเทพมหานคร พ.ศ. ๒๕๖๙",
+      "title_en": "BMA Ordinance amending the 2013 Bangkok Comprehensive Plan B.E. 2569 (2026)",
+      "instrument_type": "BMA ordinance",
+      "role": "amendment",
+      "source_url": "https://ratchakitcha.soc.go.th/documents/108120.pdf",
+      "route": "gazette-documents",
+      "via": "browser",
+      "fetched_at": "2026-12-08T13:23:45.889Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://ratchakitcha.soc.go.th/documents/108120.pdf",
+        "etag": null,
+        "last_modified": "Tue, 08 Dec 2026 13:23:47 GMT",
+        "content_length": null,
+        "content_type": "application/pdf",
+        "content_disposition": "inline; filename=108120.pdf"
+      },
+      "local_path": ".data/legal/plan2556-bma2569.pdf",
+      "format": "pdf",
+      "sha256": "843e7c901bd61fb9c4123c7331e7926fac2297485898de8abab1b0abc8c23c1c",
+      "bytes": 101003,
+      "pdf": {
+        "page_count": 6,
+        "info": {
+          "Producer": "TCPDF 6.6.2 (http://www.tcpdf.org)",
+          "CreationDate": "D:20260313121720+00'00'",
+          "ModDate": "D:20260313121720+00'00'"
+        },
+        "has_text_layer": true,
+        "text_chars_sampled": 11306,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": {
+        "volume": 143,
+        "section": "66 ง",
+        "special_section": true,
+        "page": 40,
+        "date": "2026-03-13",
+        "date_th": "13 มีนาคม 2569"
+      },
+      "citation_readings": [
+        {
+          "method": "text_layer",
+          "printed": "\u0010Oอ&?\u000f\u000f?!>\u000f1B\u000fN#พ/ห@%ค1 N1APอ\u000f QหOQ\u0012O&?\u000fค?&(?\u000fN/Aอ\u000f1//\u000f1B\u000fN#พ/ห@%ค1 พ.0. `cdg P 0#?PN'็%\u000f@12/ค/1O\u000fOR\u0010Nพ>P/N!>/\u000f\u0010\u000f1>#1/\u000fQหOQ\u0012O&?\u000fค?&(?\u000fN/Aอ\u000f1//\u000f1B\u000fN#พ/ห@%ค1 พ.0. `ccd N\u0011พ@>&1>N/\u001fห1AอN\u0011พ@>2N/%ห%@P\u000f2N/%Q QหONห/@>2/\u000f?&2.@พ\u000f@1\u001f์Oล>2>P\u000fO/ ลOอ/ #?PN'ล?P0%O'ล\u000fR'ห1AอNพ",
+          "citation": {
+            "volume": null,
+            "section": null,
+            "special_section": false,
+            "page": null,
+            "date": null,
+            "date_th": null
+          }
+        },
+        {
+          "method": "ocr",
+          "detail": "rendered at 2.0x",
+          "printed": "หน้า ๔๐ | ตอนพิเศษ ๖๖ | ๑๓ มีนาคม ๒๕๖๙ | ๑๔๓ | เล่ม | ราชกิจจานุเบกษา | ข้อบัญญัติกรุงเทพมหานคร | เรื่อง ให้ใช้บังคับผังเมืองรวมกรุงเทพมหานคร | ๓ ๖",
+          "citation": {
+            "volume": null,
+            "section": "66",
+            "special_section": true,
+            "page": 40,
+            "date": "2026-03-13",
+            "date_th": "13 มีนาคม 2569"
+          }
+        },
+        {
+          "method": "ocr",
+          "detail": "rendered at 3.0x",
+          "printed": "หน้า ๔๐ | ๑)เา | มีนาคม | ๒๕๖๙ | เล่ม ๑๔๓ ตอนพิเศษ ๖๖ ง | ราชกิจจานุเบกษา | ข้อบัญญัติกรุงเทพมหานคร | เรื่อง ให้ใช้บังคับผังเมืองรวมกรุงเทพมหานคร | พ๙ เ๒มนก",
+          "citation": {
+            "volume": 143,
+            "section": "66 ง",
+            "special_section": true,
+            "page": 40,
+            "date": null,
+            "date_th": null
+          }
+        },
+        {
+          "method": "ocr",
+          "detail": "rendered at 4.0x",
+          "printed": "หน้า ๔๐ | ๑๓ มีนาคม ๒๕๖๙ | ราชกิจจานุเบกษา | เล่ม ๑๔๓ ตอนพิเศษ ๖๖ ง | ข้อบัญญัติกรุงเทพมหานคร | เรื่อง ให้ใช้บังคับผังเมืองรวมกรุงเทพมหานคร | พส เneก",
+          "citation": {
+            "volume": 143,
+            "section": "66 ง",
+            "special_section": true,
+            "page": 40,
+            "date": "2026-03-13",
+            "date_th": "13 มีนาคม 2569"
+          }
+        },
+        {
+          "method": "ocr",
+          "detail": "rendered at 6.0x",
+          "printed": "หน้า ๔๐ | ๑๓ มีนาคม ๒๕๖๙ | เล่ม ๑๔๓ ตอนพิเศษ ๖๖ ง ราชกิจจานุเบกษา | ข้อบัญญัติกรุงเทพมหานคร | เรื่อง ให้ใช้บังคับผังเมืองรวมกรุงเทพมหานคร | พศ เตeนก",
+          "citation": {
+            "volume": 143,
+            "section": "66 ง",
+            "special_section": true,
+            "page": 40,
+            "date": "2026-03-13",
+            "date_th": "13 มีนาคม 2569"
+          }
+        }
+      ],
+      "gazette_index": {
+        "title": "ข้อบัญญัติกรุงเทพมหานคร เรื่อง ให้ใช้บังคับผังเมืองรวมกรุงเทพมหานคร พ.ศ. ๒๕๖๙",
+        "date_th": "๑๓ มี.ค. ๒๕๖๙",
+        "citation_text": "เล่ม ๑๔๓ ตอนพิเศษ ๖๖ ง หน้า ๔๐",
+        "citation": {
+          "volume": 143,
+          "section": "66 ง",
+          "special_section": true,
+          "page": 40,
+          "date": "2026-03-13",
+          "date_th": "13 มีนาคม 2569"
+        },
+        "matches_document": "exact"
+      },
+      "amends": [
+        "plan2556"
+      ]
+    },
+    {
+      "id": "asa-mr56-bma-full",
+      "instrument": "bkk-plan-2556",
+      "title_th": "กฎกระทรวงให้ใช้บังคับผังเมืองรวมกรุงเทพมหานคร พ.ศ. ๒๕๕๖ (ASA)",
+      "title_en": "2013 Bangkok Comprehensive Plan, ASA copy",
+      "instrument_type": "ministerial regulation",
+      "role": "secondary_copy",
+      "source_url": "https://download.asa.or.th/03media/04law/cpa/mr56-bma-full.pdf",
+      "route": "asa",
+      "via": "http",
+      "fetched_at": "2026-12-08T13:23:50.443Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://download.asa.or.th/03media/04law/cpa/mr56-bma-full.pdf",
+        "etag": "\"e9232e86c012da9b41dd1ba2ae5ac61f\"",
+        "last_modified": "Tue, 17 Sep 2024 13:09:26 GMT",
+        "content_length": 15667653,
+        "content_type": "application/pdf",
+        "content_disposition": "inline"
+      },
+      "local_path": ".data/legal/asa-mr56-bma-full.pdf",
+      "format": "pdf",
+      "sha256": "90210c6508848f4d9d5716e7da7e3a6be976824092e63918a1954308d0b74fcb",
+      "bytes": 15667653,
+      "pdf": {
+        "page_count": 287,
+        "info": {
+          "Title": "<4D6963726F736F667420576F7264202D20A1AEA1C3D0B7C3C7A72DE3CBE9E3AAE9BAD1A7A4D1BABCD1A7E0C1D7CDA7C3C7C1A1C3D8A7E0B7BEC1CBD2B9A4C320323535362E646F63>",
+          "Author": "user",
+          "Creator": "PScript5.dll Version 5.2.2",
+          "Producer": "PDF Squeezer 4",
+          "CreationDate": "D:20130516163045+07'00'",
+          "ModDate": "D:20240917195644+07'00'"
+        },
+        "has_text_layer": true,
+        "text_chars_sampled": 22772,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": null,
+      "citation_readings": [],
+      "gazette_index": null,
+      "amends": [],
+      "copy_of": "plan2556",
+      "identical_to_copy_of": false
+    },
+    {
+      "id": "asa-bb69-bma",
+      "instrument": "bkk-plan-2556",
+      "title_th": "ข้อบัญญัติกรุงเทพมหานคร เรื่อง ให้ใช้บังคับผังเมืองรวมกรุงเทพมหานคร พ.ศ. ๒๕๖๙ (ASA)",
+      "title_en": "BMA Ordinance 2569 amending the 2013 plan, ASA copy",
+      "instrument_type": "BMA ordinance",
+      "role": "secondary_copy",
+      "source_url": "https://download.asa.or.th/03media/04law/cpa/bb69-bma.pdf",
+      "route": "asa",
+      "via": "http",
+      "fetched_at": "2026-12-08T13:23:53.152Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://download.asa.or.th/03media/04law/cpa/bb69-bma.pdf",
+        "etag": "\"9f33905f80b0e510c6050db8bc5d7dd7\"",
+        "last_modified": "Fri, 27 Mar 2026 03:15:31 GMT",
+        "content_length": 101003,
+        "content_type": "application/pdf",
+        "content_disposition": "inline"
+      },
+      "local_path": ".data/legal/asa-bb69-bma.pdf",
+      "format": "pdf",
+      "sha256": "843e7c901bd61fb9c4123c7331e7926fac2297485898de8abab1b0abc8c23c1c",
+      "bytes": 101003,
+      "pdf": {
+        "page_count": 6,
+        "info": {
+          "Producer": "TCPDF 6.6.2 (http://www.tcpdf.org)",
+          "CreationDate": "D:20260313121720+00'00'",
+          "ModDate": "D:20260313121720+00'00'"
+        },
+        "has_text_layer": true,
+        "text_chars_sampled": 11306,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": null,
+      "citation_readings": [],
+      "gazette_index": null,
+      "amends": [],
+      "copy_of": "plan2556-bma2569",
+      "identical_to_copy_of": true
+    },
+    {
+      "id": "mr33",
+      "instrument": "mr33",
+      "title_th": "กฎกระทรวง ฉบับที่ ๓๓ (พ.ศ. ๒๕๓๕) ออกตามความในพระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒",
+      "title_en": "Ministerial Regulation No. 33 B.E. 2535 (1992)",
+      "instrument_type": "ministerial regulation",
+      "role": "primary_gazette",
+      "source_url": "https://ratchakitcha.soc.go.th/documents/1624992.pdf",
+      "route": "gazette-documents",
+      "via": "browser",
+      "fetched_at": "2026-12-08T13:23:53.366Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://ratchakitcha.soc.go.th/documents/1624992.pdf",
+        "etag": null,
+        "last_modified": "Tue, 08 Dec 2026 13:23:56 GMT",
+        "content_length": null,
+        "content_type": "application/pdf",
+        "content_disposition": "inline; filename=1624992.pdf"
+      },
+      "local_path": ".data/legal/mr33.pdf",
+      "format": "pdf",
+      "sha256": "69bb04d266e2660c986b4700024399817c599b96ac8ed68ca4a69db3bf5027f2",
+      "bytes": 774254,
+      "pdf": {
+        "page_count": 18,
+        "info": {},
+        "has_text_layer": false,
+        "text_chars_sampled": 0,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": {
+        "volume": 109,
+        "section": "11",
+        "special_section": false,
+        "page": 6,
+        "date": "1992-02-17",
+        "date_th": "17 กุมภาพันธ์ 2535"
+      },
+      "citation_readings": [
+        {
+          "method": "ocr",
+          "detail": "rendered at 2.0x",
+          "printed": "หน้า ๖ | ๑๗ กุมภาพันธ์ ๒๕๓๕ | ราชกิจจานุเบกษา | เล่ม ๑๐๘ ตอนที่ ๑๑",
+          "citation": {
+            "volume": 108,
+            "section": "11",
+            "special_section": false,
+            "page": 6,
+            "date": "1992-02-17",
+            "date_th": "17 กุมภาพันธ์ 2535"
+          }
+        },
+        {
+          "method": "ocr",
+          "detail": "rendered at 3.0x",
+          "printed": "หน้า ๖ | ๑๑ | เล่ม ๑๐๕ ตอนที่ | ๑๗ กุมภาพันธ์ ๒๕๓๕ | ราชกิจจานุเบกษา | เี่ย โป",
+          "citation": {
+            "volume": 105,
+            "section": null,
+            "special_section": false,
+            "page": 6,
+            "date": "1992-02-17",
+            "date_th": "17 กุมภาพันธ์ 2535"
+          }
+        },
+        {
+          "method": "ocr",
+          "detail": "rendered at 4.0x",
+          "printed": "หน้า ๖ | เล่ม ๑๐๘ ตอนที่ | ๑๑ | ราชกิจจานุเบกษา | ๑๗ กุมภาพันธ์ ๒๕๓๕",
+          "citation": {
+            "volume": 108,
+            "section": "11",
+            "special_section": false,
+            "page": 6,
+            "date": "1992-02-17",
+            "date_th": "17 กุมภาพันธ์ 2535"
+          }
+        },
+        {
+          "method": "ocr",
+          "detail": "rendered at 6.0x",
+          "printed": "หน้า ๖ | เล่ม ๑๐๕ ตอนที่ | ๑๑ | ราชกิจจานุเบกษา | ๑๗ กุมภาพันธ์ ๒๕๓๕",
+          "citation": {
+            "volume": 105,
+            "section": "11",
+            "special_section": false,
+            "page": 6,
+            "date": "1992-02-17",
+            "date_th": "17 กุมภาพันธ์ 2535"
+          }
+        },
+        {
+          "method": "visual_check",
+          "detail": "model reading (Claude, Amp agent) of the rendered page-1 header image, 2026-12-08; OCR confuses ๙ with ๔/๕/๘ on this scan; a separate Claude Code session also read ๑๐๙ = 109 from the rendered header",
+          "printed": "หน้า ๖ เล่ม ๑๐๙ ตอนที่ ๑๑ ราชกิจจานุเบกษา ๑๗ กุมภาพันธ์ ๒๕๓๕",
+          "citation": {
+            "volume": 109,
+            "section": "11",
+            "special_section": false,
+            "page": 6,
+            "date": "1992-02-17",
+            "date_th": "17 กุมภาพันธ์ 2535"
+          }
+        }
+      ],
+      "gazette_index": {
+        "title": "กฎกระทรวง ฉบับที่ ๓๓ (พ.ศ. ๒๕๓๕) ออกตามความในพระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒",
+        "date_th": "๑๗ ก.พ. ๒๕๓๕",
+        "citation_text": "เล่ม ๑๐๙ ตอนที่ ๑๑ ก หน้า ๖",
+        "citation": {
+          "volume": 109,
+          "section": "11 ก",
+          "special_section": false,
+          "page": 6,
+          "date": "1992-02-17",
+          "date_th": "17 กุมภาพันธ์ 2535"
+        },
+        "matches_document": "series_letter_not_printed",
+        "difference": "page prints section 11, index lists 11 ก"
+      },
+      "amends": []
+    },
+    {
+      "id": "mr42",
+      "instrument": "mr33",
+      "title_th": "กฎกระทรวง ฉบับที่ ๔๒ (พ.ศ. ๒๕๓๗) ออกตามความในพระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒",
+      "title_en": "Ministerial Regulation No. 42 B.E. 2537 (1994): exempts mechanical car-park buildings from MR 33",
+      "instrument_type": "ministerial regulation",
+      "role": "amendment",
+      "source_url": "https://ratchakitcha.soc.go.th/documents/1646618.pdf",
+      "route": "gazette-documents",
+      "via": "browser",
+      "fetched_at": "2026-12-08T13:23:59.163Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://ratchakitcha.soc.go.th/documents/1646618.pdf",
+        "etag": null,
+        "last_modified": "Tue, 08 Dec 2026 13:24:01 GMT",
+        "content_length": null,
+        "content_type": "application/pdf",
+        "content_disposition": "inline; filename=1646618.pdf"
+      },
+      "local_path": ".data/legal/mr42.pdf",
+      "format": "pdf",
+      "sha256": "7d0a95d612d86dfc30dd90b245332c8605fe0a0228d6d4bc403094fcc137f582",
+      "bytes": 47694,
+      "pdf": {
+        "page_count": 2,
+        "info": {},
+        "has_text_layer": false,
+        "text_chars_sampled": 0,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": {
+        "volume": 111,
+        "section": "37 ก",
+        "special_section": false,
+        "page": 28,
+        "date": "1994-08-31",
+        "date_th": "31 สิงหาคม 2537"
+      },
+      "citation_readings": [
+        {
+          "method": "ocr",
+          "detail": "rendered at 2.0x",
+          "printed": "หน้า ๒๘ | เล่ม ๑๑๑ ตอนที่ ๓๗ ก | ๓๑ สิงหาคม ๒๕๓๗ | ราชกิจจานุเบกษา",
+          "citation": {
+            "volume": 111,
+            "section": "37 ก",
+            "special_section": false,
+            "page": 28,
+            "date": "1994-08-31",
+            "date_th": "31 สิงหาคม 2537"
+          }
+        },
+        {
+          "method": "ocr",
+          "detail": "rendered at 3.0x",
+          "printed": "หน้า ๒๘ | เล่ม ๑๑๑ ตอนที่ ๓๗ ก | ราชกิจจานุเบกษา | ๓๑ สิงหาคม ๒๕๓๗",
+          "citation": {
+            "volume": 111,
+            "section": "37 ก",
+            "special_section": false,
+            "page": 28,
+            "date": "1994-08-31",
+            "date_th": "31 สิงหาคม 2537"
+          }
+        }
+      ],
+      "gazette_index": {
+        "title": "กฎกระทรวง ฉบับที่ ๔๒ (พ.ศ. ๒๕๓๗) ออกตามความในพระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒ [ยกเว้นมิให้ใช้กฎกระทรวง ฉบับที่ ๓๓ (พ.ศ. ๒๕๓๕) ฯ แก่อาคารจอดรถซึ่งติดตั้งระบบเคลื่อนย้ายรถด้วยเครื่องจักรกลที่ได้รับการคำนวณออกแบบเพื่อใช้ประโยชน์ในการจอดรถโดยเฉพาะ]",
+        "date_th": "๓๑ ส.ค. ๒๕๓๗",
+        "citation_text": "เล่ม ๑๑๑ ตอนที่ ๓๗ ก หน้า ๒๘",
+        "citation": {
+          "volume": 111,
+          "section": "37 ก",
+          "special_section": false,
+          "page": 28,
+          "date": "1994-08-31",
+          "date_th": "31 สิงหาคม 2537"
+        },
+        "matches_document": "exact"
+      },
+      "amends": [
+        "mr33"
+      ]
+    },
+    {
+      "id": "mr50",
+      "instrument": "mr33",
+      "title_th": "กฎกระทรวง ฉบับที่ ๕๐ (พ.ศ. ๒๕๔๐) ออกตามความในพระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒",
+      "title_en": "Ministerial Regulation No. 50 B.E. 2540 (1997), amending MR 33",
+      "instrument_type": "ministerial regulation",
+      "role": "amendment",
+      "source_url": "https://ratchakitcha.soc.go.th/documents/1682772.pdf",
+      "route": "gazette-documents",
+      "via": "browser",
+      "fetched_at": "2026-12-08T13:24:03.477Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://ratchakitcha.soc.go.th/documents/1682772.pdf",
+        "etag": null,
+        "last_modified": "Tue, 08 Dec 2026 13:24:05 GMT",
+        "content_length": null,
+        "content_type": "application/pdf",
+        "content_disposition": "inline; filename=1682772.pdf"
+      },
+      "local_path": ".data/legal/mr50.pdf",
+      "format": "pdf",
+      "sha256": "cf9fd886405953511d516a3831dcca72b40367bbaa97dbe1f6bb88e5f64da05c",
+      "bytes": 428896,
+      "pdf": {
+        "page_count": 9,
+        "info": {},
+        "has_text_layer": false,
+        "text_chars_sampled": 0,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": {
+        "volume": 114,
+        "section": "67 ก",
+        "special_section": false,
+        "page": 57,
+        "date": "1997-11-11",
+        "date_th": "11 พฤศจิกายน 2540"
+      },
+      "citation_readings": [
+        {
+          "method": "ocr",
+          "detail": "rendered at 2.0x",
+          "printed": "หน้า ๕๗ | เล่ม ๑๑๔ ตอนที่ ๖๗ ค | ๑๑ พฤศจิกายน ๒๕๔๐ | ราชกิจจานุเบกษา",
+          "citation": {
+            "volume": 114,
+            "section": "67 ค",
+            "special_section": false,
+            "page": 57,
+            "date": "1997-11-11",
+            "date_th": "11 พฤศจิกายน 2540"
+          }
+        },
+        {
+          "method": "ocr",
+          "detail": "rendered at 3.0x",
+          "printed": "หน้า ๕๗ | เล่ม ๑๑๔ ตอนที่ ๖๗ ก | ราชกิจจานุเบกษา | ๑๑ พฤศจิกายน ๒๕๔๐ | --_",
+          "citation": {
+            "volume": 114,
+            "section": "67 ก",
+            "special_section": false,
+            "page": 57,
+            "date": "1997-11-11",
+            "date_th": "11 พฤศจิกายน 2540"
+          }
+        },
+        {
+          "method": "ocr",
+          "detail": "rendered at 4.0x",
+          "printed": "หน้า ๕๗ | ราชกิจจานุเบกษา | เล่ม ๑๑๔ ตอนที่ ๖๗ ก | ๑๑ พฤศจิกายน ๒๕๔๐ | --.",
+          "citation": {
+            "volume": 114,
+            "section": "67 ก",
+            "special_section": false,
+            "page": 57,
+            "date": "1997-11-11",
+            "date_th": "11 พฤศจิกายน 2540"
+          }
+        },
+        {
+          "method": "ocr",
+          "detail": "rendered at 6.0x",
+          "printed": "หน้า ๕๗ | เล่ม ๑๑๔ ตอนที่ ๖๗ ก | ราชกิจจานุเบกษา | ๑๑ พฤศจิกายน ๒๕๔๐ | --.",
+          "citation": {
+            "volume": 114,
+            "section": "67 ก",
+            "special_section": false,
+            "page": 57,
+            "date": "1997-11-11",
+            "date_th": "11 พฤศจิกายน 2540"
+          }
+        }
+      ],
+      "gazette_index": {
+        "title": "กฎกระทรวง ฉบับที่ ๕๐ (พ.ศ. ๒๕๔๐) ออกตามความในพระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒ [กำหนดให้อาคารสูงและอาคารขนาดใหญ่พิเศษที่ได้รับยกเว้นไม่ต้องปฏิบัติตามกฎกระทรวง ฉบับที่ ๓๓ (พ.ศ. ๒๕๓๕) หากจะขอแก้ไขแบบแปลนหรือดัดแปลง หรือเปลี่ยนการใช้อาคารจากที่ได้รับอนุญาต ต้องจัดให้มีระบบป้องกันเพลิงไหม้ที่พอเพียง และถ้าเป็นอาคารที่ยังมิได้ก่อสร้างแต่ได้รับอนุญาตให้แก้ไขแบบแปลนแล้วต้องปฏิบัติตามกฎกระทรวง ฉบับที่ ๓๓ ฯ และกำหนดมาตรฐานก่อสร้างเพิ่มพร้อมแก้ไขบทบัญญัติบางข้อด้วย]",
+        "date_th": "๑๑ พ.ย. ๒๕๔๐",
+        "citation_text": "เล่ม ๑๑๔ ตอนที่ ๖๗ ก หน้า ๕๗",
+        "citation": {
+          "volume": 114,
+          "section": "67 ก",
+          "special_section": false,
+          "page": 57,
+          "date": "1997-11-11",
+          "date_th": "11 พฤศจิกายน 2540"
+        },
+        "matches_document": "exact"
+      },
+      "amends": [
+        "mr33"
+      ]
+    },
+    {
+      "id": "mr69",
+      "instrument": "mr33",
+      "title_th": "กฎกระทรวง ฉบับที่ ๖๙ (พ.ศ. ๒๕๖๔) ออกตามความในพระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒",
+      "title_en": "Ministerial Regulation No. 69 B.E. 2564 (2021), amending MR 33 chapter 2 (fire safety)",
+      "instrument_type": "ministerial regulation",
+      "role": "amendment",
+      "source_url": "https://ratchakitcha.soc.go.th/documents/17166352.pdf",
+      "route": "gazette-documents",
+      "via": "browser",
+      "fetched_at": "2026-12-08T13:24:07.859Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://ratchakitcha.soc.go.th/documents/17166352.pdf",
+        "etag": null,
+        "last_modified": "Tue, 08 Dec 2026 13:24:09 GMT",
+        "content_length": null,
+        "content_type": "application/pdf",
+        "content_disposition": "inline; filename=17166352.pdf"
+      },
+      "local_path": ".data/legal/mr69.pdf",
+      "format": "pdf",
+      "sha256": "41a261bcaf824bef129231fc3d9157baf354f09c80d6b5211e89ca15eccbd75b",
+      "bytes": 972263,
+      "pdf": {
+        "page_count": 9,
+        "info": {
+          "Creator": "pdftk 2.02 - www.pdftk.com",
+          "Producer": "itext-paulo-155 (itextpdf.sf.net-lowagie.com)",
+          "CreationDate": "D:20210610211135-06'00'",
+          "ModDate": "D:20210610211135-06'00'"
+        },
+        "has_text_layer": true,
+        "text_chars_sampled": 6537,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": {
+        "volume": 138,
+        "section": "38 ก",
+        "special_section": false,
+        "page": 9,
+        "date": "2021-06-04",
+        "date_th": "4 มิถุนายน 2564"
+      },
+      "citation_readings": [
+        {
+          "method": "text_layer",
+          "printed": "กฎกระทรวง ฉบับที่ ๖๙ (พ.ศ. ๒๕๖๔) ออกตามความในพระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒ อาศัยอานาจตามความในมาตรา ๕ (๓) แห่งพระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒ และมาตรา ๘ (๔) แห่งพระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒ ซึ่งแก้ไขเพิ่มเติม โดยพระราชบัญญัติควบคุมอาคาร (ฉบับที่ ",
+          "citation": {
+            "volume": null,
+            "section": null,
+            "special_section": false,
+            "page": null,
+            "date": null,
+            "date_th": null
+          }
+        },
+        {
+          "method": "ocr",
+          "detail": "rendered at 2.0x",
+          "printed": "หน้า ๙ | เล่ม ๑๓๘ ตอนที่ ๓๘ | ก | ๔ มิถุนายน ๒๕๖๔ | ราชกิจจานุเบกษา",
+          "citation": {
+            "volume": 138,
+            "section": "38 ก",
+            "special_section": false,
+            "page": 9,
+            "date": "2021-06-04",
+            "date_th": "4 มิถุนายน 2564"
+          }
+        },
+        {
+          "method": "ocr",
+          "detail": "rendered at 3.0x",
+          "printed": "หน้า ๙ | เล่ม ๑๓๘ ตอนที่ ๓๘ ก | ๔ มิถุนายน ๒๕๖๔ | ราชกิจจานุเบกษา",
+          "citation": {
+            "volume": 138,
+            "section": "38 ก",
+            "special_section": false,
+            "page": 9,
+            "date": "2021-06-04",
+            "date_th": "4 มิถุนายน 2564"
+          }
+        },
+        {
+          "method": "ocr",
+          "detail": "rendered at 6.0x",
+          "printed": "หน้า ๙ | ๓๘ ก | เล่ม ๑๓๘ ตอนที่ | ๔ มิถุนายน ๒๕๖๔ | ราชกิจจานุเบกษา",
+          "citation": {
+            "volume": 138,
+            "section": "38 ก",
+            "special_section": false,
+            "page": 9,
+            "date": "2021-06-04",
+            "date_th": "4 มิถุนายน 2564"
+          }
+        }
+      ],
+      "gazette_index": {
+        "title": "กฎกระทรวง ฉบับที่ ๖๙ (พ.ศ. ๒๕๖๔) ออกตามความในพระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒",
+        "date_th": "๔ มิ.ย. ๒๕๖๔",
+        "citation_text": "เล่ม ๑๓๘ ตอนที่ ๓๘ ก หน้า ๙",
+        "citation": {
+          "volume": 138,
+          "section": "38 ก",
+          "special_section": false,
+          "page": 9,
+          "date": "2021-06-04",
+          "date_th": "4 มิถุนายน 2564"
+        },
+        "matches_document": "exact"
+      },
+      "amends": [
+        "mr33"
+      ]
+    },
+    {
+      "id": "asa-mr33-upd69",
+      "instrument": "mr33",
+      "title_th": "กฎกระทรวง ฉบับที่ ๓๓ (พ.ศ. ๒๕๓๕) ฉบับรวมแก้ไขถึงฉบับที่ ๖๙ (ASA)",
+      "title_en": "MR 33 consolidated to MR 69, ASA copy",
+      "instrument_type": "ministerial regulation",
+      "role": "secondary_copy",
+      "source_url": "https://download.asa.or.th/03media/04law/cba/mr/mr35-33-upd69.pdf",
+      "route": "asa",
+      "via": "http",
+      "fetched_at": "2026-12-08T13:24:12.384Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://download.asa.or.th/03media/04law/cba/mr/mr35-33-upd69.pdf",
+        "etag": "\"40cdcd2449fee0937b2a37300dd37704\"",
+        "last_modified": "Mon, 16 Sep 2024 17:23:52 GMT",
+        "content_length": 192696,
+        "content_type": "application/pdf",
+        "content_disposition": "inline"
+      },
+      "local_path": ".data/legal/asa-mr33-upd69.pdf",
+      "format": "pdf",
+      "sha256": "2eba308ef7a92b745eb2c753ccdfb2ed32b2083f27da027786454cb103c7d47b",
+      "bytes": 192696,
+      "pdf": {
+        "page_count": 14,
+        "info": {
+          "Producer": "Foxit Reader PDF Printer Version 6.2.0.0319",
+          "CreationDate": "D:20210609140741+07'00'",
+          "ModDate": "D:20210609140741+07'00'"
+        },
+        "has_text_layer": true,
+        "text_chars_sampled": 29452,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": null,
+      "citation_readings": [],
+      "gazette_index": null,
+      "amends": [],
+      "copy_of": "mr33",
+      "identical_to_copy_of": false
+    },
+    {
+      "id": "mr55",
+      "instrument": "mr55",
+      "title_th": "กฎกระทรวง ฉบับที่ ๕๕ (พ.ศ. ๒๕๔๓) ออกตามความในพระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒",
+      "title_en": "Ministerial Regulation No. 55 B.E. 2543 (2000)",
+      "instrument_type": "ministerial regulation",
+      "role": "primary_gazette",
+      "source_url": "https://ratchakitcha.soc.go.th/documents/19247.pdf",
+      "route": "gazette-documents",
+      "via": "browser",
+      "fetched_at": "2026-12-08T13:24:12.979Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://ratchakitcha.soc.go.th/documents/19247.pdf",
+        "etag": null,
+        "last_modified": "Tue, 08 Dec 2026 13:24:15 GMT",
+        "content_length": null,
+        "content_type": "application/pdf",
+        "content_disposition": "inline; filename=19247.pdf"
+      },
+      "local_path": ".data/legal/mr55.pdf",
+      "format": "pdf",
+      "sha256": "714c0b2db79f74ea54f86b6468ce67594cbe7331485423a35595b3545f5e45a7",
+      "bytes": 777184,
+      "pdf": {
+        "page_count": 15,
+        "info": {
+          "Creator": "Acrobat 5.0 Scan Plug-in for Windows",
+          "Producer": "Acrobat 5.0 Scan Plug-in for Windows",
+          "CreationDate": "D:20020224151453+07'00'",
+          "ModDate": "D:20020224151613+07'00'"
+        },
+        "has_text_layer": false,
+        "text_chars_sampled": 0,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": {
+        "volume": 117,
+        "section": "75 ก",
+        "special_section": false,
+        "page": 16,
+        "date": "2000-08-07",
+        "date_th": "7 สิงหาคม 2543"
+      },
+      "citation_readings": [
+        {
+          "method": "ocr",
+          "detail": "rendered at 2.0x",
+          "printed": "หน้า ๑๖ | เล่ม ๑๑๗ | ตอนที่ ๗๕ ก | ๗ สิงหาคม ๒๕๔๓ | ราชกิจจานุเบกษา",
+          "citation": {
+            "volume": 117,
+            "section": "75 ก",
+            "special_section": false,
+            "page": 16,
+            "date": "2000-08-07",
+            "date_th": "7 สิงหาคม 2543"
+          }
+        },
+        {
+          "method": "ocr",
+          "detail": "rendered at 3.0x",
+          "printed": "หน้า ๑๖ | เล่ม ๑๑๗ ตอนที่ ๗๕ ก | ๗ สิงหาคม ๒๕๔๓ | ราชกิจจานุเบกษา",
+          "citation": {
+            "volume": 117,
+            "section": "75 ก",
+            "special_section": false,
+            "page": 16,
+            "date": "2000-08-07",
+            "date_th": "7 สิงหาคม 2543"
+          }
+        }
+      ],
+      "gazette_index": {
+        "title": "กฎกระทรวง ฉบับที่ ๕๕ (พ.ศ. ๒๕๔๓) ออกตามความในพระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒ [กำหนดลักษณะ แบบ รูปทรง สัดส่วน เนื้อที่ ที่ตั้งของอาคาร ระดับ เนื้อที่ของที่ว่างภายนอกอาคารหรือแนวอาคาร และระยะหรือระดับระหว่างอาคารกับอาคารหรือเขตที่ดินของผู้อื่น หรือระหว่างถนนกับอาคาร ทางเท้าหรือที่สาธารณะ]",
+        "date_th": "๗ ส.ค. ๒๕๔๓",
+        "citation_text": "เล่ม ๑๑๗ ตอนที่ ๗๕ ก หน้า ๑๖",
+        "citation": {
+          "volume": 117,
+          "section": "75 ก",
+          "special_section": false,
+          "page": 16,
+          "date": "2000-08-07",
+          "date_th": "7 สิงหาคม 2543"
+        },
+        "matches_document": "exact"
+      },
+      "amends": []
+    },
+    {
+      "id": "mr58",
+      "instrument": "mr55",
+      "title_th": "กฎกระทรวง ฉบับที่ ๕๘ (พ.ศ. ๒๕๔๖) ออกตามความในพระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒",
+      "title_en": "Ministerial Regulation No. 58 B.E. 2546 (2003): adds para. 3 to MR 55 clause 38 and para. 4 to clause 39 (warehouses and factories in IEAT industrial estates)",
+      "instrument_type": "ministerial regulation",
+      "role": "amendment",
+      "source_url": "https://www.ratchakitcha.soc.go.th/DATA/PDF/2546/A/013/6.PDF",
+      "route": "gazette-legacy-path",
+      "via": "browser",
+      "fetched_at": "2026-12-08T13:24:18.335Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://www.ratchakitcha.soc.go.th/DATA/PDF/2546/A/013/6.PDF",
+        "etag": "36ec677289ea85f917148945dfa7fe3c",
+        "last_modified": "Wed, 18 Jan 2023 14:36:16 GMT",
+        "content_length": 94998,
+        "content_type": "application/pdf",
+        "content_disposition": null
+      },
+      "local_path": ".data/legal/mr58.pdf",
+      "format": "pdf",
+      "sha256": "3ba4b33af71be03c8b0898c5dc1eab1f18c4924045bdb82625bf394e236045f1",
+      "bytes": 94998,
+      "pdf": {
+        "page_count": 3,
+        "info": {},
+        "has_text_layer": false,
+        "text_chars_sampled": 0,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": {
+        "volume": 120,
+        "section": "13 ก",
+        "special_section": false,
+        "page": 6,
+        "date": "2003-02-13",
+        "date_th": "13 กุมภาพันธ์ 2546"
+      },
+      "citation_readings": [
+        {
+          "method": "ocr",
+          "detail": "rendered at 2.0x",
+          "printed": "หน้า ๖ | ๑๓ ก | เล่ม ๑๒๐ ตอนที่ | ราชกิจจานุเบกษา | ๑๓ กุมภาพันธ์ ๒๕๔๖ | Mo A Taa",
+          "citation": {
+            "volume": 120,
+            "section": "13 ก",
+            "special_section": false,
+            "page": 6,
+            "date": "2003-02-13",
+            "date_th": "13 กุมภาพันธ์ 2546"
+          }
+        },
+        {
+          "method": "ocr",
+          "detail": "rendered at 3.0x",
+          "printed": "หน้า ๖ | ๑๓ ก | เล่ม ๑๒๐ ตอนที่ | ราชกิจจานุเบกษา | ๑๓ กุมภาพันธ์ ๒๕๔๖ | Moo A su",
+          "citation": {
+            "volume": 120,
+            "section": "13 ก",
+            "special_section": false,
+            "page": 6,
+            "date": "2003-02-13",
+            "date_th": "13 กุมภาพันธ์ 2546"
+          }
+        },
+        {
+          "method": "ocr",
+          "detail": "rendered at 4.0x",
+          "printed": "หน้า ๖ | เล่ม ๑๒๐ ตอนที่ | ๑๓) ก | ราชกิจจานุเบกษา | ๑๓ กุมภาพันธ์ ๒๕๔๖ | Ao 2 จ",
+          "citation": {
+            "volume": 120,
+            "section": "13 ก",
+            "special_section": false,
+            "page": 6,
+            "date": "2003-02-13",
+            "date_th": "13 กุมภาพันธ์ 2546"
+          }
+        },
+        {
+          "method": "ocr",
+          "detail": "rendered at 6.0x",
+          "printed": "หน้า ๖ | ตอนที่ | ๑๓ ก | เล่ม ๑๒๐ | ราชกิจจานุเบกษา | ๑๓ กุมภาพันธ์ ๒๕๔๖ | Nuo A su",
+          "citation": {
+            "volume": 120,
+            "section": "13 ก",
+            "special_section": false,
+            "page": 6,
+            "date": "2003-02-13",
+            "date_th": "13 กุมภาพันธ์ 2546"
+          }
+        }
+      ],
+      "gazette_index": null,
+      "amends": [
+        "mr55"
+      ],
+      "note": "Not in the Gazette's search index; served at the Gazette's legacy path /DATA/PDF/<year>/<series>/<section>/<page>.PDF. Does not apply to condominiums, kept for a complete amendment chain."
+    },
+    {
+      "id": "asa-mr58",
+      "instrument": "mr55",
+      "title_th": "กฎกระทรวง ฉบับที่ ๕๘ (พ.ศ. ๒๕๔๖) ออกตามความในพระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒ (ASA)",
+      "title_en": "MR 58, ASA scan",
+      "instrument_type": "ministerial regulation",
+      "role": "secondary_copy",
+      "source_url": "https://download.asa.or.th/03media/04law/cba/mr/mr46-58.pdf",
+      "route": "asa",
+      "via": "http",
+      "fetched_at": "2026-12-08T13:24:20.774Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://download.asa.or.th/03media/04law/cba/mr/mr46-58.pdf",
+        "etag": "\"10b82253b949da66a13a383865486c6a\"",
+        "last_modified": "Mon, 16 Sep 2024 17:24:34 GMT",
+        "content_length": 31517,
+        "content_type": "application/pdf",
+        "content_disposition": "inline"
+      },
+      "local_path": ".data/legal/asa-mr58.pdf",
+      "format": "pdf",
+      "sha256": "9cdaf05e03c97b60ada9b0d9188398b269a3a3eca44e0845940f79fc74705aef",
+      "bytes": 31517,
+      "pdf": {
+        "page_count": 3,
+        "info": {
+          "Title": "....UIG6-8",
+          "Author": "A",
+          "Creator": "PageMaker 5.0",
+          "Producer": "Acrobat Distiller 5.0 (Windows)",
+          "CreationDate": "D:20030305070140Z",
+          "ModDate": "D:20030314100351+07'00'"
+        },
+        "has_text_layer": true,
+        "text_chars_sampled": 2975,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": null,
+      "citation_readings": [],
+      "gazette_index": null,
+      "amends": [],
+      "copy_of": "mr58",
+      "identical_to_copy_of": false
+    },
+    {
+      "id": "mr61",
+      "instrument": "mr55",
+      "title_th": "กฎกระทรวง ฉบับที่ ๖๑ (พ.ศ. ๒๕๕๐) ออกตามความในพระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒",
+      "title_en": "Ministerial Regulation No. 61 B.E. 2550 (2007), replacing MR 55 clause 48",
+      "instrument_type": "ministerial regulation",
+      "role": "amendment",
+      "source_url": "https://ratchakitcha.soc.go.th/documents/212167.pdf",
+      "route": "gazette-documents",
+      "via": "browser",
+      "fetched_at": "2026-12-08T13:24:21.165Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://ratchakitcha.soc.go.th/documents/212167.pdf",
+        "etag": null,
+        "last_modified": "Tue, 08 Dec 2026 13:24:24 GMT",
+        "content_length": null,
+        "content_type": "application/pdf",
+        "content_disposition": "inline; filename=212167.pdf"
+      },
+      "local_path": ".data/legal/mr61.pdf",
+      "format": "pdf",
+      "sha256": "2192f323666cea58947ff8451c5d18c29a140701c2fd2f59dab187c8bbdf98d9",
+      "bytes": 75859,
+      "pdf": {
+        "page_count": 3,
+        "info": {
+          "Title": "untitled",
+          "Producer": "Acrobat Distiller 6.0 (Windows)",
+          "CreationDate": "D:20070326110021+07'00'",
+          "ModDate": "D:20070326110021+07'00'"
+        },
+        "has_text_layer": true,
+        "text_chars_sampled": 2821,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": {
+        "volume": 124,
+        "section": "17 ก",
+        "special_section": false,
+        "page": 29,
+        "date": "2007-03-26",
+        "date_th": "26 มีนาคม 2550"
+      },
+      "citation_readings": [
+        {
+          "method": "text_layer",
+          "printed": "หนา ๒๙ เลม ๑๒๔ ตอนที่ ๑๗ ก ราชกิจจานุเบกษา ๒๖ มีนาคม ๒๕๕๐ กฎกระทรวง ฉบับที่ ๖๑ (พ.ศ. ๒๕๕๐) ออกตามความในพระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒ อาศัยอํานาจตามความในมาตรา ๕ (๓) แหงพระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒ และมาตรา ๘ (๑) (๗) และ (๘) แหงพระราชบัญญัติควบคุ",
+          "citation": {
+            "volume": 124,
+            "section": "17 ก",
+            "special_section": false,
+            "page": 29,
+            "date": "2007-03-26",
+            "date_th": "26 มีนาคม 2550"
+          }
+        }
+      ],
+      "gazette_index": {
+        "title": "กฎกระทรวง ฉบับที่ ๖๑ (พ.ศ. ๒๕๕๐) ออกตามความในพระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒",
+        "date_th": "๒๖ มี.ค. ๒๕๕๐",
+        "citation_text": "เล่ม ๑๒๔ ตอนที่ ๑๗ ก หน้า ๒๙",
+        "citation": {
+          "volume": 124,
+          "section": "17 ก",
+          "special_section": false,
+          "page": 29,
+          "date": "2007-03-26",
+          "date_th": "26 มีนาคม 2550"
+        },
+        "matches_document": "exact"
+      },
+      "amends": [
+        "mr55"
+      ]
+    },
+    {
+      "id": "mr66",
+      "instrument": "mr55",
+      "title_th": "กฎกระทรวง ฉบับที่ ๖๖ (พ.ศ. ๒๕๕๙) ออกตามความในพระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒",
+      "title_en": "Ministerial Regulation No. 66 B.E. 2559 (2016), adding skybridge rules to MR 55",
+      "instrument_type": "ministerial regulation",
+      "role": "amendment",
+      "source_url": "https://ratchakitcha.soc.go.th/documents/2079860.pdf",
+      "route": "gazette-documents",
+      "via": "browser",
+      "fetched_at": "2026-12-08T13:24:26.168Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://ratchakitcha.soc.go.th/documents/2079860.pdf",
+        "etag": null,
+        "last_modified": "Tue, 08 Dec 2026 13:24:28 GMT",
+        "content_length": null,
+        "content_type": "application/pdf",
+        "content_disposition": "inline; filename=2079860.pdf"
+      },
+      "local_path": ".data/legal/mr66.pdf",
+      "format": "pdf",
+      "sha256": "f6537785529e5e263b0ab8d6006707d1ab5cd202bf0982f9cf590f155d99f567",
+      "bytes": 46162,
+      "pdf": {
+        "page_count": 3,
+        "info": {
+          "Title": "Microsoft Word - 1.doc",
+          "Author": "nattaya.s",
+          "Creator": "PScript5.dll Version 5.2.2",
+          "Producer": "Acrobat Distiller 10.1.4 (Windows)",
+          "CreationDate": "D:20160819152426+07'00'",
+          "ModDate": "D:20160819152426+07'00'"
+        },
+        "has_text_layer": true,
+        "text_chars_sampled": 3277,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": {
+        "volume": 133,
+        "section": "72 ก",
+        "special_section": false,
+        "page": 1,
+        "date": "2016-08-19",
+        "date_th": "19 สิงหาคม 2559"
+      },
+      "citation_readings": [
+        {
+          "method": "text_layer",
+          "printed": "หน้า ๑ เล่ม ๑๓๓ ตอนที่ ๗๒ ก ราชกิจจานุเบกษา ๑๙ สิงหาคม ๒๕๕๙ กฎกระทรวง ฉบับที่ ๖๖ (พ.ศ. ๒๕๕๙) ออกตามความในพระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒ อาศัยอํานาจตามความในมาตรา ๕ (๓) แห่งพระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒ มาตรา ๘ (๑) (๒) (๗) (๘) และ (๑๓) แห่งพระราชบัญญัต",
+          "citation": {
+            "volume": 133,
+            "section": "72 ก",
+            "special_section": false,
+            "page": 1,
+            "date": "2016-08-19",
+            "date_th": "19 สิงหาคม 2559"
+          }
+        }
+      ],
+      "gazette_index": {
+        "title": "กฎกระทรวง ฉบับที่ ๖๖ (พ.ศ. ๒๕๕๙) ออกตามความในพระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒",
+        "date_th": "๑๙ ส.ค. ๒๕๕๙",
+        "citation_text": "เล่ม ๑๓๓ ตอนที่ ๗๒ ก หน้า ๑",
+        "citation": {
+          "volume": 133,
+          "section": "72 ก",
+          "special_section": false,
+          "page": 1,
+          "date": "2016-08-19",
+          "date_th": "19 สิงหาคม 2559"
+        },
+        "matches_document": "exact"
+      },
+      "amends": [
+        "mr55"
+      ]
+    },
+    {
+      "id": "mr68",
+      "instrument": "mr55",
+      "title_th": "กฎกระทรวง ฉบับที่ ๖๘ (พ.ศ. ๒๕๖๓) ออกตามความในพระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒",
+      "title_en": "Ministerial Regulation No. 68 B.E. 2563 (2020), amending MR 55 definitions and setbacks",
+      "instrument_type": "ministerial regulation",
+      "role": "amendment",
+      "source_url": "https://ratchakitcha.soc.go.th/documents/17152498.pdf",
+      "route": "gazette-documents",
+      "via": "browser",
+      "fetched_at": "2026-12-08T13:24:29.989Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://ratchakitcha.soc.go.th/documents/17152498.pdf",
+        "etag": null,
+        "last_modified": "Tue, 08 Dec 2026 13:24:31 GMT",
+        "content_length": null,
+        "content_type": "application/pdf",
+        "content_disposition": "inline; filename=17152498.pdf"
+      },
+      "local_path": ".data/legal/mr68.pdf",
+      "format": "pdf",
+      "sha256": "e115e7ad2683fec76189f4f812e5ae7f56031050d28eb460dd107f462f0d7e7d",
+      "bytes": 109649,
+      "pdf": {
+        "page_count": 4,
+        "info": {
+          "Creator": "pdftk 2.02 - www.pdftk.com",
+          "Producer": "itext-paulo-155 (itextpdf.sf.net-lowagie.com)",
+          "CreationDate": "D:20201203043758-07'00'",
+          "ModDate": "D:20201203043758-07'00'"
+        },
+        "has_text_layer": true,
+        "text_chars_sampled": 5519,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": {
+        "volume": 137,
+        "section": "98 ก",
+        "special_section": false,
+        "page": 21,
+        "date": "2020-12-03",
+        "date_th": "3 ธันวาคม 2563"
+      },
+      "citation_readings": [
+        {
+          "method": "text_layer",
+          "printed": "กฎกระทรวง ฉบับที่ ๖๘ (พ.ศ. ๒๕๖๓) ออกตามความในพระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒ อาศัยอานาจตามความในมาตรา ๕ วรรคหนึ่ง (๓) แห่งพระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒ และมาตรา ๘ วรรคหนึ่ง (๑) (๒) (๗) (๘) และ (๑๑) แห่งพระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒ ซึ่งแก้ไขเพิ่มเ",
+          "citation": {
+            "volume": null,
+            "section": null,
+            "special_section": false,
+            "page": null,
+            "date": null,
+            "date_th": null
+          }
+        },
+        {
+          "method": "ocr",
+          "detail": "rendered at 2.0x",
+          "printed": "หน้า ๒๑ | ๓ ธันวาคม ๒๕๖๓ | เล่ม ๑๓๗ ตอนที่ ๙๘ | ก | ราชกิจจานุเบกษา",
+          "citation": {
+            "volume": 137,
+            "section": "98 ก",
+            "special_section": false,
+            "page": 21,
+            "date": "2020-12-03",
+            "date_th": "3 ธันวาคม 2563"
+          }
+        },
+        {
+          "method": "ocr",
+          "detail": "rendered at 3.0x",
+          "printed": "หน้า ๒๑ | เล่ม ๑๓๗ ตอนที่ ๙๘ ก | ราชกิจจานุเบกษา | ๓ ธันวาคม ๒๕๖๓",
+          "citation": {
+            "volume": 137,
+            "section": "98 ก",
+            "special_section": false,
+            "page": 21,
+            "date": "2020-12-03",
+            "date_th": "3 ธันวาคม 2563"
+          }
+        },
+        {
+          "method": "ocr",
+          "detail": "rendered at 6.0x",
+          "printed": "หน้า ๒๑ | เล่ม ๑๓๗ ตอนที่ | ๓ ธันวาคม ๒๕๖๓ | ๙๘ ก | ราชกิจจานุเบกษา",
+          "citation": {
+            "volume": 137,
+            "section": "98 ก",
+            "special_section": false,
+            "page": 21,
+            "date": "2020-12-03",
+            "date_th": "3 ธันวาคม 2563"
+          }
+        }
+      ],
+      "gazette_index": {
+        "title": "กฎกระทรวง ฉบับที่ ๖๘ (พ.ศ. ๒๕๖๓) ออกตามความในพระราชบัญญัติควบคุมอาคาร พ.ศ. ๒๕๒๒",
+        "date_th": "๓ ธ.ค. ๒๕๖๓",
+        "citation_text": "เล่ม ๑๓๗ ตอนที่ ๙๘ ก หน้า ๒๑",
+        "citation": {
+          "volume": 137,
+          "section": "98 ก",
+          "special_section": false,
+          "page": 21,
+          "date": "2020-12-03",
+          "date_th": "3 ธันวาคม 2563"
+        },
+        "matches_document": "exact"
+      },
+      "amends": [
+        "mr55"
+      ]
+    },
+    {
+      "id": "asa-mr55-upd68",
+      "instrument": "mr55",
+      "title_th": "กฎกระทรวง ฉบับที่ ๕๕ (พ.ศ. ๒๕๔๓) ฉบับรวมแก้ไขถึงฉบับที่ ๖๘ (ASA)",
+      "title_en": "MR 55 consolidated to MR 68, ASA copy",
+      "instrument_type": "ministerial regulation",
+      "role": "secondary_copy",
+      "source_url": "https://download.asa.or.th/03media/04law/cba/mr/mr43-55-upd68.pdf",
+      "route": "asa",
+      "via": "http",
+      "fetched_at": "2026-12-08T13:24:34.248Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://download.asa.or.th/03media/04law/cba/mr/mr43-55-upd68.pdf",
+        "etag": "\"6ef5ee691a81c5f6f4860a8dfb770da3\"",
+        "last_modified": "Fri, 11 Sep 2026 07:33:12 GMT",
+        "content_length": 182925,
+        "content_type": "application/pdf",
+        "content_disposition": "inline"
+      },
+      "local_path": ".data/legal/asa-mr55-upd68.pdf",
+      "format": "pdf",
+      "sha256": "0ad89f2d5527339bd911ef67d16a68c88270ccec3f5810ff9cea524c467f8ddb",
+      "bytes": 182925,
+      "pdf": {
+        "page_count": 12,
+        "info": {
+          "Title": "กฎกระทรวง ฉบับที่ 55 (พ.ศ. 2543)",
+          "Author": "Supin Riansrivilai",
+          "Subject": "กฎหมายควบคุมอาคาร",
+          "Creator": "Acrobat PDFMaker 7.0.7 for Word",
+          "Producer": "Acrobat Distiller 7.0.5 (Windows)",
+          "CreationDate": "D:20061012115329+07'00'",
+          "ModDate": "D:20260910104303+07'00'"
+        },
+        "has_text_layer": true,
+        "text_chars_sampled": 32768,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": null,
+      "citation_readings": [],
+      "gazette_index": null,
+      "amends": [],
+      "copy_of": "mr55",
+      "identical_to_copy_of": false
+    },
+    {
+      "id": "asa-bcmr55-63",
+      "instrument": "mr55",
+      "title_th": "กฎกระทรวง ฉบับที่ ๕๕ (พ.ศ. ๒๕๔๓) ฉบับรวม (ASA, ภาคผนวก A1)",
+      "title_en": "MR 55 consolidated, ASA appendix A1 copy",
+      "instrument_type": "ministerial regulation",
+      "role": "secondary_copy",
+      "source_url": "https://download.asa.or.th/03media/04law/fubr/a1_bcmr55-63.pdf",
+      "route": "asa",
+      "via": "http",
+      "fetched_at": "2026-12-08T13:24:34.897Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://download.asa.or.th/03media/04law/fubr/a1_bcmr55-63.pdf",
+        "etag": "\"b4325666de365fe1761486958bb9feef\"",
+        "last_modified": "Sun, 15 Sep 2024 15:56:35 GMT",
+        "content_length": 160320,
+        "content_type": "application/pdf",
+        "content_disposition": null
+      },
+      "local_path": ".data/legal/asa-bcmr55-63.pdf",
+      "format": "pdf",
+      "sha256": "103be8da38366c99d3ba17173d2c98c6aa1bbe927e87a13135202c516e24acc6",
+      "bytes": 160320,
+      "pdf": {
+        "page_count": 12,
+        "info": {
+          "Title": "Microsoft Word - a1_bcmr55-63.docx",
+          "Author": "Supin",
+          "Creator": "PScript5.dll Version 5.2.2",
+          "Producer": "Acrobat Distiller 9.0.0 (Windows)",
+          "CreationDate": "D:20201209124059+07'00'",
+          "ModDate": "D:20201209124059+07'00'"
+        },
+        "has_text_layer": true,
+        "text_chars_sampled": 32778,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": null,
+      "citation_readings": [],
+      "gazette_index": null,
+      "amends": [],
+      "copy_of": "mr55",
+      "identical_to_copy_of": false
+    },
+    {
+      "id": "bma-bco-2544",
+      "instrument": "bma-bco-2544",
+      "title_th": "ข้อบัญญัติกรุงเทพมหานคร เรื่อง ควบคุมอาคาร พ.ศ. ๒๕๔๔",
+      "title_en": "BMA Building Control Ordinance B.E. 2544 (2001)",
+      "instrument_type": "BMA ordinance",
+      "role": "primary_gazette",
+      "source_url": "https://ratchakitcha.soc.go.th/documents/1746579.pdf",
+      "route": "gazette-documents",
+      "via": "browser",
+      "fetched_at": "2026-12-08T13:24:35.971Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://ratchakitcha.soc.go.th/documents/1746579.pdf",
+        "etag": null,
+        "last_modified": "Tue, 08 Dec 2026 13:24:39 GMT",
+        "content_length": null,
+        "content_type": "application/pdf",
+        "content_disposition": "inline; filename=1746579.pdf"
+      },
+      "local_path": ".data/legal/bma-bco-2544.pdf",
+      "format": "pdf",
+      "sha256": "b8fcbee692ecc706118e7046e2aa61c6ff5f57cbf06b10b877647b63891c3278",
+      "bytes": 2528938,
+      "pdf": {
+        "page_count": 82,
+        "info": {},
+        "has_text_layer": false,
+        "text_chars_sampled": 0,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": {
+        "volume": 118,
+        "section": "75 ง",
+        "special_section": true,
+        "page": 18,
+        "date": "2001-08-03",
+        "date_th": "3 สิงหาคม 2544"
+      },
+      "citation_readings": [
+        {
+          "method": "ocr",
+          "detail": "rendered at 2.0x",
+          "printed": "หน้า ๑๘ | ๓ สิงหาคม ๒๕๔๔ | เล่ม ๑๑๘ ตอนพิเศษ ๗๕ง ราชกิจจานุเบกษา | ข้อบัญญัติกรุงเทพมหานคร",
+          "citation": {
+            "volume": 118,
+            "section": "75 ง",
+            "special_section": true,
+            "page": 18,
+            "date": "2001-08-03",
+            "date_th": "3 สิงหาคม 2544"
+          }
+        },
+        {
+          "method": "ocr",
+          "detail": "rendered at 3.0x",
+          "printed": "หน้า ๑๘ | ๓ สิงหาคม ๒๕๔๔ | เล่ม ๑๑๘ ตอนพิเศษ ๗๕ ง ราชกิจจานุเบกษา | ข้อบัญญัติกรุงเทพมหานคร",
+          "citation": {
+            "volume": 118,
+            "section": "75 ง",
+            "special_section": true,
+            "page": 18,
+            "date": "2001-08-03",
+            "date_th": "3 สิงหาคม 2544"
+          }
+        }
+      ],
+      "gazette_index": {
+        "title": "ข้อบัญญัติกรุงเทพมหานคร เรื่อง ควบคุมอาคาร พ.ศ. ๒๕๔๔",
+        "date_th": "๓ ส.ค. ๒๕๔๔",
+        "citation_text": "เล่ม ๑๑๘ ตอนพิเศษ ๗๕ ง หน้า ๑๘",
+        "citation": {
+          "volume": 118,
+          "section": "75 ง",
+          "special_section": true,
+          "page": 18,
+          "date": "2001-08-03",
+          "date_th": "3 สิงหาคม 2544"
+        },
+        "matches_document": "exact"
+      },
+      "amends": []
+    },
+    {
+      "id": "asa-bb44-03",
+      "instrument": "bma-bco-2544",
+      "title_th": "ข้อบัญญัติกรุงเทพมหานคร เรื่อง ควบคุมอาคาร พ.ศ. ๒๕๔๔ (ASA)",
+      "title_en": "BMA Building Control Ordinance 2544, ASA copy",
+      "instrument_type": "BMA ordinance",
+      "role": "secondary_copy",
+      "source_url": "https://download.asa.or.th/03media/04law/cba/bb/bb44-03.pdf",
+      "route": "asa",
+      "via": "http",
+      "fetched_at": "2026-12-08T13:24:41.829Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://download.asa.or.th/03media/04law/cba/bb/bb44-03.pdf",
+        "etag": "\"308d9398a5c3ab71b5ef73a034ecc2a5\"",
+        "last_modified": "Mon, 16 Sep 2024 15:59:03 GMT",
+        "content_length": 318295,
+        "content_type": "application/pdf",
+        "content_disposition": "inline"
+      },
+      "local_path": ".data/legal/asa-bb44-03.pdf",
+      "format": "pdf",
+      "sha256": "00c093149488d5c36e9c772a3d22342d20f7caa2af9aa4a44505c4007cb46df5",
+      "bytes": 318295,
+      "pdf": {
+        "page_count": 34,
+        "info": {
+          "Producer": "Foxit Reader PDF Printer Version 9.7.2.2231",
+          "CreationDate": "D:20240108094044+07'00'",
+          "ModDate": "D:20240108094044+07'00'"
+        },
+        "has_text_layer": true,
+        "text_chars_sampled": 35980,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": null,
+      "citation_readings": [],
+      "gazette_index": null,
+      "amends": [],
+      "copy_of": "bma-bco-2544",
+      "identical_to_copy_of": false
+    },
+    {
+      "id": "ocs-28-2536",
+      "instrument": "ocs-28-2536",
+      "title_th": "เรื่องเสร็จที่ ๒๘/๒๕๓๖ เรื่อง การขออนุญาตก่อสร้างอาคารและการใช้ประโยชน์ที่ดินในเขตผังเมืองรวม",
+      "title_en": "Council of State opinion 28/2536 (1993): building permits and land use within a comprehensive plan area",
+      "instrument_type": "council of state opinion",
+      "role": "primary_official",
+      "source_url": "https://www.ocs.go.th/searchlaw/indexs/download/eyJ1dWlkIjoiMmJhOTQxZGUtNDY5My00Yjg1LWI5OTMtMDU0MjU1ZDhlNjZhIiwiZmlsZW5hbWUiOiLguYDguKPguLfguYjguK3guIfguYDguKrguKPguYfguIjguJfguLXguYggMjgtMjUzNl9zaWduLnBkZiJ9.rvhFwylvWhvapz-mpL6LQrnVlvlSrUfVSQOyp4M-aec",
+      "route": "ocs",
+      "via": "browser",
+      "fetched_at": "2026-12-08T13:24:42.436Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://www.ocs.go.th/searchlaw/indexs/download/eyJ1dWlkIjoiMmJhOTQxZGUtNDY5My00Yjg1LWI5OTMtMDU0MjU1ZDhlNjZhIiwiZmlsZW5hbWUiOiLguYDguKPguLfguYjguK3guIfguYDguKrguKPguYfguIjguJfguLXguYggMjgtMjUzNl9zaWduLnBkZiJ9.rvhFwylvWhvapz-mpL6LQrnVlvlSrUfVSQOyp4M-aec",
+        "etag": null,
+        "last_modified": null,
+        "content_length": null,
+        "content_type": "application/pdf",
+        "content_disposition": "inline; filename=\"%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%AA%E0%B8%A3%E0%B9%87%E0%B8%88%E0%B8%97%E0%B8%B5%E0%B9%88%2028-2536_sign.pdf\"; filename*=UTF-8''%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%AA%E0%B8%A3%E0%B9%87%E0%B8%88%E0%B8%97%E0%B8%B5%E0%B9%88%2028-2536_sign.pdf"
+      },
+      "local_path": ".data/legal/ocs-28-2536.pdf",
+      "format": "pdf",
+      "sha256": "96793a4246d71f2b9077a6f2422dc72e88a8ca94d0f3b8562ac5cb29c17d4e97",
+      "bytes": 349851,
+      "pdf": {
+        "page_count": 7,
+        "info": {
+          "Title": "เลขเสร็จ",
+          "Author": "Krisdika",
+          "Producer": "Krisdika"
+        },
+        "has_text_layer": true,
+        "text_chars_sampled": 16717,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": null,
+      "citation_readings": [],
+      "gazette_index": null,
+      "amends": [],
+      "note": "Found through https://www.ocs.go.th/searchlaw-comment (search 28/2536). Fetched through the browser: the server omits its intermediate certificate, which Node rejects (UNABLE_TO_VERIFY_LEAF_SIGNATURE) and Chrome completes; TLS verification stays on."
+    },
+    {
+      "id": "eia-10223-report",
+      "instrument": "eia",
+      "title_th": "รายงาน EIA โครงการ Life Rama 4 - Asoke (id 10223)",
+      "title_en": "EIA report, Life Rama 4–Asoke (ONEP id 10223)",
+      "instrument_type": "EIA report",
+      "role": "related",
+      "source_url": "https://eia.onep.go.th/services/web//doc/download-eia?id=10223",
+      "route": "onep-eia-local-copy",
+      "via": "http",
+      "optional": "eia",
+      "fetched_at": "2026-12-08T13:24:46.607Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://eia.onep.go.th/services/web//doc/download-eia?id=10223",
+        "etag": null,
+        "last_modified": null,
+        "content_length": null,
+        "content_type": "application/zip",
+        "content_disposition": "attachment; filename=\"à¸£à¸²à¸¢à¸à¸²à¸à¸à¸²à¸£à¸à¸£à¸°à¹à¸¡à¸´à¸à¸à¸¥à¸à¸£à¸°à¸à¸à¸ªà¸´à¹à¸à¹à¸§à¸à¸¥à¹à¸­à¸¡.pdf\""
+      },
+      "local_path": ".data/eia/eia-10223-report.pdf",
+      "local_copy": "bytes hashed from .data/eia/eia-10223-report.pdf, which was already on disk; the source URL was requested for its headers only",
+      "format": "pdf",
+      "sha256": "96f6712504dabdde2ca8f25c2cdc843b35819d8806159bbe3978ca6ced9ee031",
+      "bytes": 2145883407,
+      "pdf": {
+        "page_count": 3116,
+        "info": {
+          "Author": "JIIKEE",
+          "CreationDate": "2021-08-21T07:49:03Z",
+          "Creator": "Adobe Acrobat Pro DC 18.9.20044",
+          "ModDate": "2021-08-21T10:39:17Z",
+          "Producer": "Adobe Acrobat Pro DC 18.9.20044"
+        },
+        "has_text_layer": true,
+        "text_chars_sampled": 7339,
+        "reader": "pdfkit"
+      },
+      "gazette_citation": null,
+      "citation_readings": [],
+      "gazette_index": null,
+      "amends": []
+    },
+    {
+      "id": "eia-10223-approval",
+      "instrument": "eia",
+      "title_th": "ผลการพิจารณารายงาน EIA โครงการ Life Rama 4 - Asoke",
+      "title_en": "EIA approval letter, Life Rama 4–Asoke (ONEP id 10223)",
+      "instrument_type": "EIA approval letter",
+      "role": "related",
+      "source_url": "https://eia.onep.go.th/services/web//doc/download-eia-approval?id=10223",
+      "route": "onep-eia-local-copy",
+      "via": "http",
+      "optional": "eia",
+      "fetched_at": "2026-12-08T13:24:49.010Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://eia.onep.go.th/services/web//doc/download-eia-approval?id=10223",
+        "etag": null,
+        "last_modified": null,
+        "content_length": null,
+        "content_type": "application/pdf",
+        "content_disposition": "attachment; filename=\"à¸à¸¥à¸à¸²à¸£à¸à¸´à¸à¸²à¸£à¸à¸²à¸£à¸²à¸¢à¸à¸²à¸à¸à¸²à¸£à¸à¸£à¸°à¹à¸¡à¸´à¸à¸à¸¥à¸à¸£à¸°à¸à¸à¸ªà¸´à¹à¸à¹à¸§à¸à¸¥à¹à¸­à¸¡ à¹à¸à¸£à¸à¸à¸²à¸£ à¸­à¸²à¸à¸²à¸£à¸à¸¸à¸ à¹à¸¥à¸à¹ à¸à¸£à¸°à¸£à¸²à¸¡ 4 - à¸­à¹à¸¨à¸ (Life Rama 4 - Asoke).pdf\""
+      },
+      "local_path": ".data/eia/eia-10223-approval.pdf",
+      "local_copy": "bytes hashed from .data/eia/eia-10223-approval.pdf, which was already on disk; the source URL was requested for its headers only",
+      "format": "pdf",
+      "sha256": "57d9232895035b8ae791a82156a4eca0b99e12cc705a5c72bbfbbd2eaaac1de0",
+      "bytes": 165385582,
+      "pdf": {
+        "page_count": 242,
+        "info": {
+          "Author": "JIIKEE",
+          "CreationDate": "2021-09-07T06:05:46Z",
+          "Creator": "Adobe Acrobat Pro DC 18.9.20044",
+          "ModDate": "2021-09-07T06:07:09Z",
+          "Producer": "Adobe Acrobat Pro DC 18.9.20044"
+        },
+        "has_text_layer": false,
+        "text_chars_sampled": 0,
+        "reader": "pdfkit"
+      },
+      "gazette_citation": null,
+      "citation_readings": [],
+      "gazette_index": null,
+      "amends": []
+    },
+    {
+      "id": "eia-8058-report",
+      "instrument": "eia",
+      "title_th": "รายงาน EIA โครงการ Knightsbridge Prime Onnut (id 8058)",
+      "title_en": "EIA report, Knightsbridge Prime Onnut (ONEP id 8058)",
+      "instrument_type": "EIA report",
+      "role": "related",
+      "source_url": "https://eia.onep.go.th/services/web//doc/download-eia?id=8058",
+      "route": "onep-eia-local-copy",
+      "via": "http",
+      "optional": "eia",
+      "fetched_at": "2026-12-08T13:24:49.389Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://eia.onep.go.th/services/web//doc/download-eia?id=8058",
+        "etag": null,
+        "last_modified": null,
+        "content_length": null,
+        "content_type": "application/zip",
+        "content_disposition": "attachment; filename=\"à¸£à¸²à¸¢à¸à¸²à¸à¸à¸à¸±à¸à¸ªà¸¡à¸à¸¹à¸£à¸à¹.pdf\""
+      },
+      "local_path": ".data/eia/rep_8058.pdf",
+      "local_copy": "bytes hashed from .data/eia/rep_8058.pdf, which was already on disk; the source URL was requested for its headers only",
+      "format": "pdf",
+      "sha256": "464c1ac992d675750dc66fbaf1eb0de648fb7cbd11c61ea1a1d3df99779ef7a5",
+      "bytes": 387081016,
+      "pdf": {
+        "page_count": 1755,
+        "info": {
+          "CreationDate": "2021-06-22T01:53:48Z",
+          "ModDate": "2021-06-22T01:53:48Z",
+          "Producer": "PDFill PDF Editor 15.0"
+        },
+        "has_text_layer": true,
+        "text_chars_sampled": 11750,
+        "reader": "pdfkit"
+      },
+      "gazette_citation": null,
+      "citation_readings": [],
+      "gazette_index": null,
+      "amends": []
+    },
+    {
+      "id": "eia-8134-report",
+      "instrument": "eia",
+      "title_th": "รายงาน EIA โครงการ Niche Pride Taopoon-Interchange (id 8134)",
+      "title_en": "EIA report, Niche Pride Taopoon-Interchange (ONEP id 8134)",
+      "instrument_type": "EIA report",
+      "role": "related",
+      "source_url": "https://eia.onep.go.th/services/web//doc/download-eia?id=8134",
+      "route": "onep-eia-local-copy",
+      "via": "http",
+      "optional": "eia",
+      "fetched_at": "2026-12-08T13:24:51.346Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://eia.onep.go.th/services/web//doc/download-eia?id=8134",
+        "etag": null,
+        "last_modified": null,
+        "content_length": null,
+        "content_type": "application/zip",
+        "content_disposition": "attachment; filename=\"à¸£à¸²à¸¢à¸à¸²à¸à¸à¸²à¸£à¸§à¸´à¹à¸à¸£à¸²à¸°à¸«à¹à¸à¸¥à¸à¸£à¸°à¸à¸à¸ªà¸´à¹à¸à¹à¸§à¸à¸¥à¹à¸­à¸¡ à¹à¸à¸£à¸à¸à¸²à¸£ à¸à¸´à¸ à¹à¸à¸£à¸à¹ à¹à¸à¸²à¸à¸¹à¸-à¸­à¸´à¸à¹à¸à¸­à¸£à¹à¹à¸à¸à¸à¹ (NICHE PRIDE TAOPOON-integerERCHANGE).pdf\""
+      },
+      "local_path": ".data/eia/rep_8134.pdf",
+      "local_copy": "bytes hashed from .data/eia/rep_8134.pdf, which was already on disk; the source URL was requested for its headers only",
+      "format": "pdf",
+      "sha256": "4d49fcf209d2a48e03d9874a5b9d3bd0f9099fa95a7efe1cd42b6947349ace84",
+      "bytes": 411365345,
+      "pdf": {
+        "page_count": 1173,
+        "info": {
+          "CreationDate": "2020-09-14T04:21:26Z",
+          "Creator": "Adobe Acrobat 19.21",
+          "ModDate": "2020-09-16T05:22:41Z",
+          "Producer": "Adobe Acrobat 19.21 Image Conversion Plug-in"
+        },
+        "has_text_layer": true,
+        "text_chars_sampled": 590,
+        "reader": "pdfkit"
+      },
+      "gazette_citation": null,
+      "citation_readings": [],
+      "gazette_index": null,
+      "amends": []
+    },
+    {
+      "id": "draft4-01",
+      "instrument": "bkk-plan-draft4",
+      "title_th": "ประกาศกรุงเทพมหานคร",
+      "title_en": "Draft 4th-revision Bangkok plan, 90-day posting document 1 (DRAFT, not law)",
+      "instrument_type": "draft plan document",
+      "role": "draft",
+      "source_url": "https://drive.usercontent.google.com/download?id=1G2k4cvC_JruBdqKPVGYVEh_cTmZVbB8z&export=download&confirm=t",
+      "route": "drive-plan4bangkok",
+      "via": "http",
+      "fetched_at": "2026-12-08T13:24:53.377Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://drive.usercontent.google.com/download?id=1G2k4cvC_JruBdqKPVGYVEh_cTmZVbB8z&export=download&confirm=t",
+        "etag": null,
+        "last_modified": "Thu, 16 Jul 2026 08:35:57 GMT",
+        "content_length": 49189,
+        "content_type": "application/octet-stream",
+        "content_disposition": "attachment; filename=\"1. à¸à¸£à¸°à¸à¸²à¸¨à¸à¸£à¸¸à¸à¹à¸à¸à¸¡à¸«à¸²à¸à¸à¸£.pdf\""
+      },
+      "local_path": ".data/legal/draft4-01.pdf",
+      "format": "pdf",
+      "sha256": "04a59574af123f200715e230fe10bb314483fdb38cf27f5411fbe42a01a96ef4",
+      "bytes": 49189,
+      "pdf": {
+        "page_count": 1,
+        "info": {
+          "Producer": "EPSON Scan",
+          "CreationDate": "D:20260716110124+07'00'",
+          "ModDate": "D:20260716110124+07'00'"
+        },
+        "has_text_layer": false,
+        "text_chars_sampled": 0,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": null,
+      "citation_readings": [],
+      "gazette_index": null,
+      "amends": [],
+      "note": "Item 1 of https://plan4bangkok.com/process/#p90-documents, Google Drive file 1G2k4cvC_JruBdqKPVGYVEh_cTmZVbB8z."
+    },
+    {
+      "id": "draft4-02",
+      "instrument": "bkk-plan-draft4",
+      "title_th": "ประกาศกรุงเทพมหานคร (สำหรับการโฆษณาสื่อต่างๆ)",
+      "title_en": "Draft 4th-revision Bangkok plan, 90-day posting document 2 (DRAFT, not law)",
+      "instrument_type": "draft plan document",
+      "role": "draft",
+      "source_url": "https://drive.usercontent.google.com/download?id=1inyenXFc3ikfqrQFvw2OGxuei5ekuFPt&export=download&confirm=t",
+      "route": "drive-plan4bangkok",
+      "via": "http",
+      "fetched_at": "2026-12-08T13:24:55.080Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://drive.usercontent.google.com/download?id=1inyenXFc3ikfqrQFvw2OGxuei5ekuFPt&export=download&confirm=t",
+        "etag": null,
+        "last_modified": "Thu, 16 Jul 2026 09:42:34 GMT",
+        "content_length": 64285,
+        "content_type": "application/octet-stream",
+        "content_disposition": "attachment; filename=\"2. à¸à¸£à¸°à¸à¸²à¸¨à¸à¸£à¸¸à¸à¹à¸à¸à¸¡à¸«à¸²à¸à¸à¸£ (à¸ªà¸³à¸«à¸£à¸±à¸à¸à¸²à¸£à¹à¸à¸©à¸à¸²à¸ªà¸·à¹à¸­à¸à¹à¸²à¸à¹).pdf\""
+      },
+      "local_path": ".data/legal/draft4-02.pdf",
+      "format": "pdf",
+      "sha256": "7d0ddda1b47a25107ab4e792702407ddab1fbcab252117aeaa78a4c045c7c6c5",
+      "bytes": 64285,
+      "pdf": {
+        "page_count": 1,
+        "info": {
+          "Author": "Peerapong Hongsomboon",
+          "Creator": "Microsoft® Word 2019",
+          "Producer": "Microsoft® Word 2019",
+          "CreationDate": "D:20260716164206+07'00'",
+          "ModDate": "D:20260716164206+07'00'"
+        },
+        "has_text_layer": true,
+        "text_chars_sampled": 1636,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": null,
+      "citation_readings": [],
+      "gazette_index": null,
+      "amends": [],
+      "note": "Item 2 of https://plan4bangkok.com/process/#p90-documents, Google Drive file 1inyenXFc3ikfqrQFvw2OGxuei5ekuFPt."
+    },
+    {
+      "id": "draft4-03",
+      "instrument": "bkk-plan-draft4",
+      "title_th": "แผนที่แสดงเขตของผังเมืองรวม",
+      "title_en": "Draft 4th-revision Bangkok plan, 90-day posting document 3 (DRAFT, not law)",
+      "instrument_type": "draft plan document",
+      "role": "draft",
+      "source_url": "https://drive.usercontent.google.com/download?id=1vDmgKSeVD1ffmyiaGvGZ9a-JvW6i19eO&export=download&confirm=t",
+      "route": "drive-plan4bangkok",
+      "via": "http",
+      "fetched_at": "2026-12-08T13:24:56.256Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://drive.usercontent.google.com/download?id=1vDmgKSeVD1ffmyiaGvGZ9a-JvW6i19eO&export=download&confirm=t",
+        "etag": null,
+        "last_modified": "Tue, 21 Jul 2026 10:53:29 GMT",
+        "content_length": 11664568,
+        "content_type": "application/octet-stream",
+        "content_disposition": "attachment; filename=\"3. à¹à¸à¸à¸à¸µà¹à¹à¸ªà¸à¸à¹à¸à¸à¸à¸­à¸à¸à¸±à¸à¹à¸¡à¸·à¸­à¸à¸£à¸§à¸¡.pdf\""
+      },
+      "local_path": ".data/legal/draft4-03.pdf",
+      "format": "pdf",
+      "sha256": "0448fe854fcca40472d79a1066e9396585f033d6689772e58ce782f7e5b47d35",
+      "bytes": 11664568,
+      "pdf": {
+        "page_count": 1,
+        "info": {
+          "Title": "3. ???????????????????????????.pdf",
+          "Author": "peerapong.h",
+          "Creator": "PScript5.dll Version 5.2.2",
+          "Producer": "Acrobat Distiller 11.0 (Windows)",
+          "CreationDate": "D:20260721174208+07'00'",
+          "ModDate": "D:20260721174208+07'00'"
+        },
+        "has_text_layer": false,
+        "text_chars_sampled": 0,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": null,
+      "citation_readings": [],
+      "gazette_index": null,
+      "amends": [],
+      "note": "Item 3 of https://plan4bangkok.com/process/#p90-documents, Google Drive file 1vDmgKSeVD1ffmyiaGvGZ9a-JvW6i19eO."
+    },
+    {
+      "id": "draft4-04",
+      "instrument": "bkk-plan-draft4",
+      "title_th": "แผนผังกำหนดการใช้ประโยชน์ที่ดินฯ",
+      "title_en": "Draft 4th-revision Bangkok plan, 90-day posting document 4 (DRAFT, not law)",
+      "instrument_type": "draft plan document",
+      "role": "draft",
+      "source_url": "https://drive.usercontent.google.com/download?id=1ZlhSwsH3tJOm3q05ID6xnse64AXE7f_3&export=download&confirm=t",
+      "route": "drive-plan4bangkok",
+      "via": "http",
+      "fetched_at": "2026-12-08T13:25:00.190Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://drive.usercontent.google.com/download?id=1ZlhSwsH3tJOm3q05ID6xnse64AXE7f_3&export=download&confirm=t",
+        "etag": null,
+        "last_modified": "Tue, 21 Jul 2026 10:53:13 GMT",
+        "content_length": 23865296,
+        "content_type": "application/octet-stream",
+        "content_disposition": "attachment; filename=\"4. à¹à¸à¸à¸à¸±à¸à¸à¸³à¸«à¸à¸à¸à¸²à¸£à¹à¸à¹à¸à¸£à¸°à¹à¸¢à¸à¸à¹à¸à¸µà¹à¸à¸´à¸à¸¯.pdf\""
+      },
+      "local_path": ".data/legal/draft4-04.pdf",
+      "format": "pdf",
+      "sha256": "eea04373b9f85329b3e62c8146b35b543ffab10dcd41a68f8ae0660a332edf2f",
+      "bytes": 23865296,
+      "pdf": {
+        "page_count": 1,
+        "info": {
+          "Title": "4. ????????????????????????????????.pdf",
+          "Author": "peerapong.h",
+          "Creator": "PScript5.dll Version 5.2.2",
+          "Producer": "Acrobat Distiller 11.0 (Windows)",
+          "CreationDate": "D:20260721165413+07'00'",
+          "ModDate": "D:20260721165413+07'00'"
+        },
+        "has_text_layer": false,
+        "text_chars_sampled": 0,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": null,
+      "citation_readings": [],
+      "gazette_index": null,
+      "amends": [],
+      "note": "Item 4 of https://plan4bangkok.com/process/#p90-documents, Google Drive file 1ZlhSwsH3tJOm3q05ID6xnse64AXE7f_3."
+    },
+    {
+      "id": "draft4-05",
+      "instrument": "bkk-plan-draft4",
+      "title_th": "แผนผังแสดงที่โล่ง",
+      "title_en": "Draft 4th-revision Bangkok plan, 90-day posting document 5 (DRAFT, not law)",
+      "instrument_type": "draft plan document",
+      "role": "draft",
+      "source_url": "https://drive.usercontent.google.com/download?id=1PL0Txrkn_Gx8Z0CkeUeUSqK4UoH7VeI7&export=download&confirm=t",
+      "route": "drive-plan4bangkok",
+      "via": "http",
+      "fetched_at": "2026-12-08T13:25:06.034Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://drive.usercontent.google.com/download?id=1PL0Txrkn_Gx8Z0CkeUeUSqK4UoH7VeI7&export=download&confirm=t",
+        "etag": null,
+        "last_modified": "Tue, 21 Jul 2026 10:53:03 GMT",
+        "content_length": 16667998,
+        "content_type": "application/octet-stream",
+        "content_disposition": "attachment; filename=\"5. à¹à¸à¸à¸à¸±à¸à¹à¸ªà¸à¸à¸à¸µà¹à¹à¸¥à¹à¸.pdf\""
+      },
+      "local_path": ".data/legal/draft4-05.pdf",
+      "format": "pdf",
+      "sha256": "22da542f1b360143378bf639c9b87a962e7bf37503743890ca0604e74a7aebcc",
+      "bytes": 16667998,
+      "pdf": {
+        "page_count": 1,
+        "info": {
+          "Title": "5. ?????????????????.pdf",
+          "Author": "peerapong.h",
+          "Creator": "PScript5.dll Version 5.2.2",
+          "Producer": "Acrobat Distiller 11.0 (Windows)",
+          "CreationDate": "D:20260721170609+07'00'",
+          "ModDate": "D:20260721170609+07'00'"
+        },
+        "has_text_layer": false,
+        "text_chars_sampled": 0,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": null,
+      "citation_readings": [],
+      "gazette_index": null,
+      "amends": [],
+      "note": "Item 5 of https://plan4bangkok.com/process/#p90-documents, Google Drive file 1PL0Txrkn_Gx8Z0CkeUeUSqK4UoH7VeI7."
+    },
+    {
+      "id": "draft4-06",
+      "instrument": "bkk-plan-draft4",
+      "title_th": "แผนผังแสดงโครงการการคมนาคมและการขนส่ง",
+      "title_en": "Draft 4th-revision Bangkok plan, 90-day posting document 6 (DRAFT, not law)",
+      "instrument_type": "draft plan document",
+      "role": "draft",
+      "source_url": "https://drive.usercontent.google.com/download?id=1EEq2HtCx1JDmLOPrgpFK8SF8FAEIOWV-&export=download&confirm=t",
+      "route": "drive-plan4bangkok",
+      "via": "http",
+      "fetched_at": "2026-12-08T13:25:10.272Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://drive.usercontent.google.com/download?id=1EEq2HtCx1JDmLOPrgpFK8SF8FAEIOWV-&export=download&confirm=t",
+        "etag": null,
+        "last_modified": "Tue, 21 Jul 2026 10:53:06 GMT",
+        "content_length": 15748796,
+        "content_type": "application/octet-stream",
+        "content_disposition": "attachment; filename=\"6. à¹à¸à¸à¸à¸±à¸à¹à¸ªà¸à¸à¹à¸à¸£à¸à¸à¸²à¸£à¸à¸²à¸£à¸à¸¡à¸à¸²à¸à¸¡à¹à¸¥à¸°à¸à¸²à¸£à¸à¸à¸ªà¹à¸.pdf\""
+      },
+      "local_path": ".data/legal/draft4-06.pdf",
+      "format": "pdf",
+      "sha256": "427f42dc5096b104abeb890d4d38a31577914de5affc6af845a019276bb5a0f6",
+      "bytes": 15748796,
+      "pdf": {
+        "page_count": 1,
+        "info": {
+          "Title": "6. ?????????????????????????????????????.pdf",
+          "Author": "peerapong.h",
+          "Creator": "PScript5.dll Version 5.2.2",
+          "Producer": "Acrobat Distiller 11.0 (Windows)",
+          "CreationDate": "D:20260721171932+07'00'",
+          "ModDate": "D:20260721171932+07'00'"
+        },
+        "has_text_layer": false,
+        "text_chars_sampled": 0,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": null,
+      "citation_readings": [],
+      "gazette_index": null,
+      "amends": [],
+      "note": "Item 6 of https://plan4bangkok.com/process/#p90-documents, Google Drive file 1EEq2HtCx1JDmLOPrgpFK8SF8FAEIOWV-."
+    },
+    {
+      "id": "draft4-07",
+      "instrument": "bkk-plan-draft4",
+      "title_th": "แผนผังแสดงโครงการกิจการสาธารณูปโภค สาธารณูปการ และบริการสาธารณะ (แผนผังหมายเลข 1/2)",
+      "title_en": "Draft 4th-revision Bangkok plan, 90-day posting document 7 (DRAFT, not law)",
+      "instrument_type": "draft plan document",
+      "role": "draft",
+      "source_url": "https://drive.usercontent.google.com/download?id=1jjj9z31PIAI8ehckuJ8v_00HlmYn1OMh&export=download&confirm=t",
+      "route": "drive-plan4bangkok",
+      "via": "http",
+      "fetched_at": "2026-12-08T13:25:14.642Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://drive.usercontent.google.com/download?id=1jjj9z31PIAI8ehckuJ8v_00HlmYn1OMh&export=download&confirm=t",
+        "etag": null,
+        "last_modified": "Tue, 21 Jul 2026 10:53:23 GMT",
+        "content_length": 22173544,
+        "content_type": "application/octet-stream",
+        "content_disposition": "attachment; filename=\"7. à¹à¸à¸à¸à¸±à¸à¹à¸ªà¸à¸à¹à¸à¸£à¸à¸à¸²à¸£à¸à¸´à¸à¸à¸²à¸£à¸ªà¸²à¸à¸²à¸£à¸à¸¹à¸à¹à¸ à¸à¸¯ (à¸«à¸¡à¸²à¸¢à¹à¸¥à¸ 1-2).pdf\""
+      },
+      "local_path": ".data/legal/draft4-07.pdf",
+      "format": "pdf",
+      "sha256": "05b1e5d1452dd25c2dabd03cb837bb01ccc31e66c35b335b8f5f0b3770e944cc",
+      "bytes": 22173544,
+      "pdf": {
+        "page_count": 1,
+        "info": {
+          "Title": "7. ??????????????????????????????????? (??????? 1-2).pdf",
+          "Author": "peerapong.h",
+          "Creator": "PScript5.dll Version 5.2.2",
+          "Producer": "Acrobat Distiller 11.0 (Windows)",
+          "CreationDate": "D:20260721172642+07'00'",
+          "ModDate": "D:20260721172642+07'00'"
+        },
+        "has_text_layer": false,
+        "text_chars_sampled": 0,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": null,
+      "citation_readings": [],
+      "gazette_index": null,
+      "amends": [],
+      "note": "Item 7 of https://plan4bangkok.com/process/#p90-documents, Google Drive file 1jjj9z31PIAI8ehckuJ8v_00HlmYn1OMh."
+    },
+    {
+      "id": "draft4-08",
+      "instrument": "bkk-plan-draft4",
+      "title_th": "แผนผังแสดงโครงการกิจการสาธารณูปโภค สาธารณูปการ และบริการสาธารณะ (แผนผังหมายเลข 2/2)",
+      "title_en": "Draft 4th-revision Bangkok plan, 90-day posting document 8 (DRAFT, not law)",
+      "instrument_type": "draft plan document",
+      "role": "draft",
+      "source_url": "https://drive.usercontent.google.com/download?id=15lX_Y7iEFRIjXACcx8y7DYo4l2WuhfDC&export=download&confirm=t",
+      "route": "drive-plan4bangkok",
+      "via": "http",
+      "fetched_at": "2026-12-08T13:25:22.287Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://drive.usercontent.google.com/download?id=15lX_Y7iEFRIjXACcx8y7DYo4l2WuhfDC&export=download&confirm=t",
+        "etag": null,
+        "last_modified": "Tue, 21 Jul 2026 10:53:26 GMT",
+        "content_length": 12404990,
+        "content_type": "application/octet-stream",
+        "content_disposition": "attachment; filename=\"8. à¹à¸à¸à¸à¸±à¸à¹à¸ªà¸à¸à¹à¸à¸£à¸à¸à¸²à¸£à¸à¸´à¸à¸à¸²à¸£à¸ªà¸²à¸à¸²à¸£à¸à¸¹à¸à¸à¸²à¸£à¸¯ (à¸«à¸¡à¸²à¸¢à¹à¸¥à¸ 2-2).pdf\""
+      },
+      "local_path": ".data/legal/draft4-08.pdf",
+      "format": "pdf",
+      "sha256": "58ce9b2e71bfe163cd4ec4c276bd74df9ae6e3fb1dcc0c5172376b70f09526d5",
+      "bytes": 12404990,
+      "pdf": {
+        "page_count": 1,
+        "info": {
+          "Title": "8. ??????????????????????????????????? (??????? 2-2).pdf",
+          "Author": "peerapong.h",
+          "Creator": "PScript5.dll Version 5.2.2",
+          "Producer": "Acrobat Distiller 11.0 (Windows)",
+          "CreationDate": "D:20260721173051+07'00'",
+          "ModDate": "D:20260721173051+07'00'"
+        },
+        "has_text_layer": false,
+        "text_chars_sampled": 0,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": null,
+      "citation_readings": [],
+      "gazette_index": null,
+      "amends": [],
+      "note": "Item 8 of https://plan4bangkok.com/process/#p90-documents, Google Drive file 15lX_Y7iEFRIjXACcx8y7DYo4l2WuhfDC."
+    },
+    {
+      "id": "draft4-09",
+      "instrument": "bkk-plan-draft4",
+      "title_th": "แผนผังแสดงแหล่งทรัพยากรธรรมชาติและสิ่งแวดล้อม",
+      "title_en": "Draft 4th-revision Bangkok plan, 90-day posting document 9 (DRAFT, not law)",
+      "instrument_type": "draft plan document",
+      "role": "draft",
+      "source_url": "https://drive.usercontent.google.com/download?id=1u5Vgp99DSk8uSCX2X2COoYSTBmEJnPy9&export=download&confirm=t",
+      "route": "drive-plan4bangkok",
+      "via": "http",
+      "fetched_at": "2026-12-08T13:25:25.440Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://drive.usercontent.google.com/download?id=1u5Vgp99DSk8uSCX2X2COoYSTBmEJnPy9&export=download&confirm=t",
+        "etag": null,
+        "last_modified": "Tue, 21 Jul 2026 10:53:16 GMT",
+        "content_length": 15345185,
+        "content_type": "application/octet-stream",
+        "content_disposition": "attachment; filename=\"9. à¹à¸à¸à¸à¸±à¸à¹à¸ªà¸à¸à¹à¸«à¸¥à¹à¸à¸à¸£à¸±à¸à¸¢à¸²à¸à¸£à¸à¸£à¸£à¸¡à¸à¸²à¸à¸´à¹à¸¥à¸°à¸ªà¸´à¹à¸à¹à¸§à¸à¸¥à¹à¸­à¸¡.pdf\""
+      },
+      "local_path": ".data/legal/draft4-09.pdf",
+      "format": "pdf",
+      "sha256": "ea025941b7bca75a9a4d11ad177b72266bd63a73fc519150ff51ee82cb7ef0a8",
+      "bytes": 15345185,
+      "pdf": {
+        "page_count": 1,
+        "info": {
+          "Title": "9. ?????????????????????????????????????????????.pdf",
+          "Author": "peerapong.h",
+          "Creator": "PScript5.dll Version 5.2.2",
+          "Producer": "Acrobat Distiller 11.0 (Windows)",
+          "CreationDate": "D:20260721173256+07'00'",
+          "ModDate": "D:20260721173256+07'00'"
+        },
+        "has_text_layer": false,
+        "text_chars_sampled": 0,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": null,
+      "citation_readings": [],
+      "gazette_index": null,
+      "amends": [],
+      "note": "Item 9 of https://plan4bangkok.com/process/#p90-documents, Google Drive file 1u5Vgp99DSk8uSCX2X2COoYSTBmEJnPy9."
+    },
+    {
+      "id": "draft4-10",
+      "instrument": "bkk-plan-draft4",
+      "title_th": "แผนผังแสดงผังน้ำ",
+      "title_en": "Draft 4th-revision Bangkok plan, 90-day posting document 10 (DRAFT, not law)",
+      "instrument_type": "draft plan document",
+      "role": "draft",
+      "source_url": "https://drive.usercontent.google.com/download?id=1gM_I8o3RALIKKp2WDLRKobn9TM0heZYk&export=download&confirm=t",
+      "route": "drive-plan4bangkok",
+      "via": "http",
+      "fetched_at": "2026-12-08T13:25:28.916Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://drive.usercontent.google.com/download?id=1gM_I8o3RALIKKp2WDLRKobn9TM0heZYk&export=download&confirm=t",
+        "etag": null,
+        "last_modified": "Tue, 21 Jul 2026 10:53:20 GMT",
+        "content_length": 23937775,
+        "content_type": "application/octet-stream",
+        "content_disposition": "attachment; filename=\"10. à¹à¸à¸à¸à¸±à¸à¹à¸ªà¸à¸à¸à¸±à¸à¸à¹à¸³.pdf\""
+      },
+      "local_path": ".data/legal/draft4-10.pdf",
+      "format": "pdf",
+      "sha256": "1e6a1fc778b6d00546ab5a6e5737af3e115796b693f0a28d37688c5888fc9069",
+      "bytes": 23937775,
+      "pdf": {
+        "page_count": 1,
+        "info": {
+          "Title": "10. ????????????????.pdf",
+          "Author": "peerapong.h",
+          "Creator": "PScript5.dll Version 5.2.2",
+          "Producer": "Acrobat Distiller 11.0 (Windows)",
+          "CreationDate": "D:20260721173730+07'00'",
+          "ModDate": "D:20260721173730+07'00'"
+        },
+        "has_text_layer": false,
+        "text_chars_sampled": 0,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": null,
+      "citation_readings": [],
+      "gazette_index": null,
+      "amends": [],
+      "note": "Item 10 of https://plan4bangkok.com/process/#p90-documents, Google Drive file 1gM_I8o3RALIKKp2WDLRKobn9TM0heZYk."
+    },
+    {
+      "id": "draft4-11",
+      "instrument": "bkk-plan-draft4",
+      "title_th": "แผนผังแสดงเขตการอนุรักษ์ศิลปวัฒนธรรมและประวัติศาสตร์ท้องถิ่น",
+      "title_en": "Draft 4th-revision Bangkok plan, 90-day posting document 11 (DRAFT, not law)",
+      "instrument_type": "draft plan document",
+      "role": "draft",
+      "source_url": "https://drive.usercontent.google.com/download?id=1gz5T-yPvHwRquHv6ZKmUIQs6osBd7etU&export=download&confirm=t",
+      "route": "drive-plan4bangkok",
+      "via": "http",
+      "fetched_at": "2026-12-08T13:25:34.013Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://drive.usercontent.google.com/download?id=1gz5T-yPvHwRquHv6ZKmUIQs6osBd7etU&export=download&confirm=t",
+        "etag": null,
+        "last_modified": "Tue, 21 Jul 2026 10:53:09 GMT",
+        "content_length": 14613876,
+        "content_type": "application/octet-stream",
+        "content_disposition": "attachment; filename=\"11. à¹à¸à¸à¸à¸±à¸à¹à¸ªà¸à¸à¹à¸à¸à¸à¸²à¸£à¸­à¸à¸¸à¸£à¸±à¸à¸©à¹à¸¨à¸´à¸¥à¸à¸§à¸±à¸à¸à¸à¸£à¸£à¸¡à¹à¸¥à¸°à¸à¸£à¸°à¸§à¸±à¸à¸´à¸¨à¸²à¸ªà¸à¸£à¹à¸à¹à¸­à¸à¸à¸´à¹à¸.pdf\""
+      },
+      "local_path": ".data/legal/draft4-11.pdf",
+      "format": "pdf",
+      "sha256": "e99ab45daeeafcf2d8d3e31f308ce909862d5476d842e3fda32d8be103089d56",
+      "bytes": 14613876,
+      "pdf": {
+        "page_count": 1,
+        "info": {
+          "Title": "11. ????????????????????????????????????????????????????????????.pdf",
+          "Author": "peerapong.h",
+          "Creator": "PScript5.dll Version 5.2.2",
+          "Producer": "Acrobat Distiller 11.0 (Windows)",
+          "CreationDate": "D:20260721174011+07'00'",
+          "ModDate": "D:20260721174011+07'00'"
+        },
+        "has_text_layer": false,
+        "text_chars_sampled": 0,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": null,
+      "citation_readings": [],
+      "gazette_index": null,
+      "amends": [],
+      "note": "Item 11 of https://plan4bangkok.com/process/#p90-documents, Google Drive file 1gz5T-yPvHwRquHv6ZKmUIQs6osBd7etU."
+    },
+    {
+      "id": "draft4-12",
+      "instrument": "bkk-plan-draft4",
+      "title_th": "ข้อกำหนดการใช้ประโยชน์ที่ดิน",
+      "title_en": "Draft 4th-revision Bangkok plan, 90-day posting document 12 (DRAFT, not law)",
+      "instrument_type": "draft plan document",
+      "role": "draft",
+      "source_url": "https://drive.usercontent.google.com/download?id=1TUHldvRIL8-BdzsExLCSg7rRtSFopKLl&export=download&confirm=t",
+      "route": "drive-plan4bangkok",
+      "via": "http",
+      "fetched_at": "2026-12-08T13:25:39.692Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://drive.usercontent.google.com/download?id=1TUHldvRIL8-BdzsExLCSg7rRtSFopKLl&export=download&confirm=t",
+        "etag": null,
+        "last_modified": "Thu, 23 Jul 2026 03:18:47 GMT",
+        "content_length": 3341369,
+        "content_type": "application/octet-stream",
+        "content_disposition": "attachment; filename=\"12. à¸à¹à¸­à¸à¸³à¸«à¸à¸à¸à¸²à¸£à¹à¸à¹à¸à¸£à¸°à¹à¸¢à¸à¸à¹à¸à¸µà¹à¸à¸´à¸.pdf\""
+      },
+      "local_path": ".data/legal/draft4-12.pdf",
+      "format": "pdf",
+      "sha256": "89b8d920adfe747f72943aadd13bfbcb5c76104c5273716cebc64f6bc7185f27",
+      "bytes": 3341369,
+      "pdf": {
+        "page_count": 129,
+        "info": {
+          "Author": "Nopanant Tapananont",
+          "Creator": "Microsoft® Word 2019",
+          "Producer": "Microsoft® Word 2019",
+          "CreationDate": "D:20260723101307+07'00'",
+          "ModDate": "D:20260723101815+07'00'"
+        },
+        "has_text_layer": true,
+        "text_chars_sampled": 32504,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": null,
+      "citation_readings": [],
+      "gazette_index": null,
+      "amends": [],
+      "note": "Item 12 of https://plan4bangkok.com/process/#p90-documents, Google Drive file 1TUHldvRIL8-BdzsExLCSg7rRtSFopKLl."
+    },
+    {
+      "id": "draft4-13",
+      "instrument": "bkk-plan-draft4",
+      "title_th": "บัญชีแนบท้ายข้อกำหนดการใช้ประโยชน์ที่ดิน",
+      "title_en": "Draft 4th-revision Bangkok plan, 90-day posting document 13 (DRAFT, not law)",
+      "instrument_type": "draft plan document",
+      "role": "draft",
+      "source_url": "https://drive.usercontent.google.com/download?id=1IhzY0IAnkcfipZssbT9nRcw2AMti-SaI&export=download&confirm=t",
+      "route": "drive-plan4bangkok",
+      "via": "http",
+      "fetched_at": "2026-12-08T13:25:43.332Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://drive.usercontent.google.com/download?id=1IhzY0IAnkcfipZssbT9nRcw2AMti-SaI&export=download&confirm=t",
+        "etag": null,
+        "last_modified": "Tue, 21 Jul 2026 07:39:16 GMT",
+        "content_length": 5824090,
+        "content_type": "application/octet-stream",
+        "content_disposition": "attachment; filename=\"13. à¸à¸±à¸à¸à¸µà¸à¹à¸²à¸¢à¸à¹à¸­à¸à¸³à¸«à¸à¸à¸à¸²à¸£à¹à¸à¹à¸à¸£à¸°à¹à¸¢à¸à¸à¹à¸à¸µà¹à¸à¸´à¸.pdf\""
+      },
+      "local_path": ".data/legal/draft4-13.pdf",
+      "format": "pdf",
+      "sha256": "1c76aed1bbe5e24d2a25e43fcd0dddeed4081a698cfedcc56f07cdb3a90909bf",
+      "bytes": 5824090,
+      "pdf": {
+        "page_count": 34,
+        "info": {
+          "Author": "narong",
+          "Creator": "Microsoft® Word 2019",
+          "Producer": "Microsoft® Word 2019",
+          "CreationDate": "D:20260720191114+07'00'",
+          "ModDate": "D:20260721143852+07'00'"
+        },
+        "has_text_layer": true,
+        "text_chars_sampled": 21400,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": null,
+      "citation_readings": [],
+      "gazette_index": null,
+      "amends": [],
+      "note": "Item 13 of https://plan4bangkok.com/process/#p90-documents, Google Drive file 1IhzY0IAnkcfipZssbT9nRcw2AMti-SaI."
+    },
+    {
+      "id": "draft4-14",
+      "instrument": "bkk-plan-draft4",
+      "title_th": "รายการประกอบแผนผังกำหนดการใช้ประโยชน์ที่ดินฯ",
+      "title_en": "Draft 4th-revision Bangkok plan, 90-day posting document 14 (DRAFT, not law)",
+      "instrument_type": "draft plan document",
+      "role": "draft",
+      "source_url": "https://drive.usercontent.google.com/download?id=1pOxKFIDTqVuQOPRlmTOmVldwZmHLtgGc&export=download&confirm=t",
+      "route": "drive-plan4bangkok",
+      "via": "http",
+      "fetched_at": "2026-12-08T13:25:46.365Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://drive.usercontent.google.com/download?id=1pOxKFIDTqVuQOPRlmTOmVldwZmHLtgGc&export=download&confirm=t",
+        "etag": null,
+        "last_modified": "Tue, 21 Jul 2026 07:39:21 GMT",
+        "content_length": 10202948,
+        "content_type": "application/octet-stream",
+        "content_disposition": "attachment; filename=\"14. à¸£à¸²à¸¢à¸à¸²à¸£à¸à¸£à¸°à¸à¸­à¸à¹à¸à¸à¸à¸±à¸à¸à¸³à¸«à¸à¸à¸à¸²à¸£à¹à¸à¹à¸à¸£à¸°à¹à¸¢à¸à¸à¹à¸à¸µà¹à¸à¸´à¸à¸¯.pdf\""
+      },
+      "local_path": ".data/legal/draft4-14.pdf",
+      "format": "pdf",
+      "sha256": "fdb1315be1558b160b7be9c23a7eaeca549133eb70ceb1cead3ba238eb4e8984",
+      "bytes": 10202948,
+      "pdf": {
+        "page_count": 134,
+        "info": {
+          "Author": "Sky123.Org",
+          "Creator": "Microsoft® Word 2019",
+          "Producer": "Microsoft® Word 2019",
+          "CreationDate": "D:20260717143623+07'00'",
+          "ModDate": "D:20260721143620+07'00'"
+        },
+        "has_text_layer": true,
+        "text_chars_sampled": 24629,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": null,
+      "citation_readings": [],
+      "gazette_index": null,
+      "amends": [],
+      "note": "Item 14 of https://plan4bangkok.com/process/#p90-documents, Google Drive file 1pOxKFIDTqVuQOPRlmTOmVldwZmHLtgGc."
+    },
+    {
+      "id": "draft4-15",
+      "instrument": "bkk-plan-draft4",
+      "title_th": "รายการประกอบแผนผังแสดงที่โล่ง",
+      "title_en": "Draft 4th-revision Bangkok plan, 90-day posting document 15 (DRAFT, not law)",
+      "instrument_type": "draft plan document",
+      "role": "draft",
+      "source_url": "https://drive.usercontent.google.com/download?id=1ZVSboEj8pUx80ZIP9YQRrUGpqFG0G5zw&export=download&confirm=t",
+      "route": "drive-plan4bangkok",
+      "via": "http",
+      "fetched_at": "2026-12-08T13:25:48.218Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://drive.usercontent.google.com/download?id=1ZVSboEj8pUx80ZIP9YQRrUGpqFG0G5zw&export=download&confirm=t",
+        "etag": null,
+        "last_modified": "Tue, 21 Jul 2026 07:39:13 GMT",
+        "content_length": 1167694,
+        "content_type": "application/octet-stream",
+        "content_disposition": "attachment; filename=\"15. à¸£à¸²à¸¢à¸à¸²à¸£à¸à¸£à¸°à¸à¸­à¸à¹à¸à¸à¸à¸±à¸à¹à¸ªà¸à¸à¸à¸µà¹à¹à¸¥à¹à¸.pdf\""
+      },
+      "local_path": ".data/legal/draft4-15.pdf",
+      "format": "pdf",
+      "sha256": "fda026eac0b6eb1719f6319356192e96d8ef8391fa98e8e3b2e6dea3333050f8",
+      "bytes": 1167694,
+      "pdf": {
+        "page_count": 23,
+        "info": {
+          "Author": "Chotirat Sawangwong",
+          "Creator": "Microsoft® Word 2019",
+          "Producer": "Microsoft® Word 2019",
+          "CreationDate": "D:20260717140624+07'00'",
+          "ModDate": "D:20260721143644+07'00'"
+        },
+        "has_text_layer": true,
+        "text_chars_sampled": 23655,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": null,
+      "citation_readings": [],
+      "gazette_index": null,
+      "amends": [],
+      "note": "Item 15 of https://plan4bangkok.com/process/#p90-documents, Google Drive file 1ZVSboEj8pUx80ZIP9YQRrUGpqFG0G5zw."
+    },
+    {
+      "id": "draft4-16",
+      "instrument": "bkk-plan-draft4",
+      "title_th": "รายการประกอบแผนผังแสดงโครงการการคมนาคมและการขนส่ง",
+      "title_en": "Draft 4th-revision Bangkok plan, 90-day posting document 16 (DRAFT, not law)",
+      "instrument_type": "draft plan document",
+      "role": "draft",
+      "source_url": "https://drive.usercontent.google.com/download?id=1d34k9iG292420oMbrN6bBmumikZDX7et&export=download&confirm=t",
+      "route": "drive-plan4bangkok",
+      "via": "http",
+      "fetched_at": "2026-12-08T13:25:49.831Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://drive.usercontent.google.com/download?id=1d34k9iG292420oMbrN6bBmumikZDX7et&export=download&confirm=t",
+        "etag": null,
+        "last_modified": "Tue, 21 Jul 2026 07:39:10 GMT",
+        "content_length": 1061473,
+        "content_type": "application/octet-stream",
+        "content_disposition": "attachment; filename=\"16. à¸£à¸²à¸¢à¸à¸²à¸£à¸à¸£à¸°à¸à¸­à¸à¹à¸à¸à¸à¸±à¸à¹à¸ªà¸à¸à¹à¸à¸£à¸à¸à¸²à¸£à¸à¸²à¸£à¸à¸¡à¸à¸²à¸à¸¡à¹à¸¥à¸°à¸à¸²à¸£à¸à¸à¸ªà¹à¸.pdf\""
+      },
+      "local_path": ".data/legal/draft4-16.pdf",
+      "format": "pdf",
+      "sha256": "921f9742751c1c1f836a742d0d9bb1cb019297a813e15d6911d19564af762026",
+      "bytes": 1061473,
+      "pdf": {
+        "page_count": 19,
+        "info": {
+          "Author": "Virapol Toin",
+          "Creator": "Microsoft® Word 2019",
+          "Producer": "Microsoft® Word 2019",
+          "CreationDate": "D:20260717142704+07'00'",
+          "ModDate": "D:20260721143659+07'00'"
+        },
+        "has_text_layer": true,
+        "text_chars_sampled": 35043,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": null,
+      "citation_readings": [],
+      "gazette_index": null,
+      "amends": [],
+      "note": "Item 16 of https://plan4bangkok.com/process/#p90-documents, Google Drive file 1d34k9iG292420oMbrN6bBmumikZDX7et."
+    },
+    {
+      "id": "draft4-17",
+      "instrument": "bkk-plan-draft4",
+      "title_th": "รายการประกอบแผนผังแสดงโครงการกิจการสาธารณูปโภค สาธารณูปการ และบริการสาธารณะ (แผนผังหมายเลข 1/2)",
+      "title_en": "Draft 4th-revision Bangkok plan, 90-day posting document 17 (DRAFT, not law)",
+      "instrument_type": "draft plan document",
+      "role": "draft",
+      "source_url": "https://drive.usercontent.google.com/download?id=1RqiiEKhbS1kKZ9JyPI0COXVrdda7t43t&export=download&confirm=t",
+      "route": "drive-plan4bangkok",
+      "via": "http",
+      "fetched_at": "2026-12-08T13:25:51.738Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://drive.usercontent.google.com/download?id=1RqiiEKhbS1kKZ9JyPI0COXVrdda7t43t&export=download&confirm=t",
+        "etag": null,
+        "last_modified": "Tue, 21 Jul 2026 07:39:09 GMT",
+        "content_length": 194926,
+        "content_type": "application/octet-stream",
+        "content_disposition": "attachment; filename=\"17. à¸£à¸²à¸¢à¸à¸²à¸£à¸à¸£à¸°à¸à¸­à¸à¹à¸à¸à¸à¸±à¸à¹à¸ªà¸à¸à¹à¸à¸£à¸à¸à¸²à¸£à¸à¸´à¸à¸à¸²à¸£à¸ªà¸²à¸à¸²à¸£à¸à¸¹à¸à¹à¸ à¸à¸¯ (à¸«à¸¡à¸²à¸¢à¹à¸¥à¸1-2).pdf\""
+      },
+      "local_path": ".data/legal/draft4-17.pdf",
+      "format": "pdf",
+      "sha256": "35c43712aeeda296842319651f66daf136f15a93afbdde958acdf0b4a90a2bec",
+      "bytes": 194926,
+      "pdf": {
+        "page_count": 1,
+        "info": {
+          "Author": "Chatchanai Akkawattanakul",
+          "Creator": "Microsoft® Word 2019",
+          "Producer": "Microsoft® Word 2019",
+          "CreationDate": "D:20260626132004+07'00'",
+          "ModDate": "D:20260721143717+07'00'"
+        },
+        "has_text_layer": true,
+        "text_chars_sampled": 1485,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": null,
+      "citation_readings": [],
+      "gazette_index": null,
+      "amends": [],
+      "note": "Item 17 of https://plan4bangkok.com/process/#p90-documents, Google Drive file 1RqiiEKhbS1kKZ9JyPI0COXVrdda7t43t."
+    },
+    {
+      "id": "draft4-18",
+      "instrument": "bkk-plan-draft4",
+      "title_th": "รายการประกอบแผนผังแสดงโครงการกิจการสาธารณูปโภค สาธารณูปการ และบริการสาธารณะ (แผนผังหมายเลข 2/2)",
+      "title_en": "Draft 4th-revision Bangkok plan, 90-day posting document 18 (DRAFT, not law)",
+      "instrument_type": "draft plan document",
+      "role": "draft",
+      "source_url": "https://drive.usercontent.google.com/download?id=10GYo4xVzN92gR1kJ0Ygn3XomHYlnKEpk&export=download&confirm=t",
+      "route": "drive-plan4bangkok",
+      "via": "http",
+      "fetched_at": "2026-12-08T13:25:53.021Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://drive.usercontent.google.com/download?id=10GYo4xVzN92gR1kJ0Ygn3XomHYlnKEpk&export=download&confirm=t",
+        "etag": null,
+        "last_modified": "Tue, 21 Jul 2026 07:39:10 GMT",
+        "content_length": 285444,
+        "content_type": "application/octet-stream",
+        "content_disposition": "attachment; filename=\"18. à¸£à¸²à¸¢à¸à¸²à¸£à¸à¸£à¸°à¸à¸­à¸à¹à¸à¸à¸à¸±à¸à¹à¸ªà¸à¸à¹à¸à¸£à¸à¸à¸²à¸£à¸à¸´à¸à¸à¸²à¸£à¸ªà¸²à¸à¸²à¸£à¸à¸¹à¸à¸à¸²à¸£à¸¯ (à¸«à¸¡à¸²à¸¢à¹à¸¥à¸ 2-2).pdf\""
+      },
+      "local_path": ".data/legal/draft4-18.pdf",
+      "format": "pdf",
+      "sha256": "22e715c664332fa8d9fcf32fb8cc3e5d3306bdf0d5376a3b33ecc6d2a18169bc",
+      "bytes": 285444,
+      "pdf": {
+        "page_count": 2,
+        "info": {
+          "Author": "Chatchanai Akkawattanakul",
+          "Creator": "Microsoft® Word 2019",
+          "Producer": "Microsoft® Word 2019",
+          "CreationDate": "D:20260717143519+07'00'",
+          "ModDate": "D:20260721143732+07'00'"
+        },
+        "has_text_layer": true,
+        "text_chars_sampled": 3732,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": null,
+      "citation_readings": [],
+      "gazette_index": null,
+      "amends": [],
+      "note": "Item 18 of https://plan4bangkok.com/process/#p90-documents, Google Drive file 10GYo4xVzN92gR1kJ0Ygn3XomHYlnKEpk."
+    },
+    {
+      "id": "draft4-19",
+      "instrument": "bkk-plan-draft4",
+      "title_th": "รายการประกอบแผนผังแสดงแหล่งทรัพยากรธรรมชาติและสิ่งแวดล้อม",
+      "title_en": "Draft 4th-revision Bangkok plan, 90-day posting document 19 (DRAFT, not law)",
+      "instrument_type": "draft plan document",
+      "role": "draft",
+      "source_url": "https://drive.usercontent.google.com/download?id=1t8nNJwYdm6An5uhUaccoD6GmhYpjPSbo&export=download&confirm=t",
+      "route": "drive-plan4bangkok",
+      "via": "http",
+      "fetched_at": "2026-12-08T13:25:54.651Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://drive.usercontent.google.com/download?id=1t8nNJwYdm6An5uhUaccoD6GmhYpjPSbo&export=download&confirm=t",
+        "etag": null,
+        "last_modified": "Tue, 21 Jul 2026 07:39:10 GMT",
+        "content_length": 657496,
+        "content_type": "application/octet-stream",
+        "content_disposition": "attachment; filename=\"19. à¸£à¸²à¸¢à¸à¸²à¸£à¸à¸£à¸°à¸à¸­à¸à¹à¸à¸à¸à¸±à¸à¹à¸ªà¸à¸à¹à¸«à¸¥à¹à¸à¸à¸£à¸±à¸à¸¢à¸²à¸à¸£à¸à¸£à¸£à¸¡à¸à¸²à¸à¸´à¹à¸¥à¸°à¸ªà¸´à¹à¸à¹à¸§à¸à¸¥à¹à¸­à¸¡.pdf\""
+      },
+      "local_path": ".data/legal/draft4-19.pdf",
+      "format": "pdf",
+      "sha256": "6a4116d71495a4ab2c6e774c415651bb8ad5045429280fd7bdf13dd512b3b7d7",
+      "bytes": 657496,
+      "pdf": {
+        "page_count": 12,
+        "info": {
+          "Author": "Sky123.Org",
+          "Creator": "Microsoft® Word 2019",
+          "Producer": "Microsoft® Word 2019",
+          "CreationDate": "D:20260717143940+07'00'",
+          "ModDate": "D:20260721143754+07'00'"
+        },
+        "has_text_layer": true,
+        "text_chars_sampled": 14138,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": null,
+      "citation_readings": [],
+      "gazette_index": null,
+      "amends": [],
+      "note": "Item 19 of https://plan4bangkok.com/process/#p90-documents, Google Drive file 1t8nNJwYdm6An5uhUaccoD6GmhYpjPSbo."
+    },
+    {
+      "id": "draft4-20",
+      "instrument": "bkk-plan-draft4",
+      "title_th": "รายการประกอบแผนผังแสดงผังน้ำ",
+      "title_en": "Draft 4th-revision Bangkok plan, 90-day posting document 20 (DRAFT, not law)",
+      "instrument_type": "draft plan document",
+      "role": "draft",
+      "source_url": "https://drive.usercontent.google.com/download?id=1gPmuz_-8Gj2_IlxrjfMLFNEEffS35Lo8&export=download&confirm=t",
+      "route": "drive-plan4bangkok",
+      "via": "http",
+      "fetched_at": "2026-12-08T13:25:56.104Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://drive.usercontent.google.com/download?id=1gPmuz_-8Gj2_IlxrjfMLFNEEffS35Lo8&export=download&confirm=t",
+        "etag": null,
+        "last_modified": "Tue, 21 Jul 2026 07:39:09 GMT",
+        "content_length": 757824,
+        "content_type": "application/octet-stream",
+        "content_disposition": "attachment; filename=\"20. à¸£à¸²à¸¢à¸à¸²à¸£à¸à¸£à¸°à¸à¸­à¸à¹à¸à¸à¸à¸±à¸à¹à¸ªà¸à¸à¸à¸±à¸à¸à¹à¸³.pdf\""
+      },
+      "local_path": ".data/legal/draft4-20.pdf",
+      "format": "pdf",
+      "sha256": "55f626550a8635f684a8d659671ba67a0c9e9053e5cf285897ddd6048edf62f9",
+      "bytes": 757824,
+      "pdf": {
+        "page_count": 13,
+        "info": {
+          "Author": "Sky123.Org",
+          "Creator": "Microsoft® Word 2019",
+          "Producer": "Microsoft® Word 2019",
+          "CreationDate": "D:20260717160133+07'00'",
+          "ModDate": "D:20260721143809+07'00'"
+        },
+        "has_text_layer": true,
+        "text_chars_sampled": 22252,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": null,
+      "citation_readings": [],
+      "gazette_index": null,
+      "amends": [],
+      "note": "Item 20 of https://plan4bangkok.com/process/#p90-documents, Google Drive file 1gPmuz_-8Gj2_IlxrjfMLFNEEffS35Lo8."
+    },
+    {
+      "id": "draft4-21",
+      "instrument": "bkk-plan-draft4",
+      "title_th": "รายการประกอบแผนผังแสดงเขตการอนุรักษ์ศิลปวัฒนธรรมและประวัติศาสตร์ท้องถิ่น",
+      "title_en": "Draft 4th-revision Bangkok plan, 90-day posting document 21 (DRAFT, not law)",
+      "instrument_type": "draft plan document",
+      "role": "draft",
+      "source_url": "https://drive.usercontent.google.com/download?id=1O6mfu7hy0XHY_pZOlG6npB7q5jKSPCpx&export=download&confirm=t",
+      "route": "drive-plan4bangkok",
+      "via": "http",
+      "fetched_at": "2026-12-08T13:25:57.937Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://drive.usercontent.google.com/download?id=1O6mfu7hy0XHY_pZOlG6npB7q5jKSPCpx&export=download&confirm=t",
+        "etag": null,
+        "last_modified": "Tue, 21 Jul 2026 07:39:09 GMT",
+        "content_length": 296749,
+        "content_type": "application/octet-stream",
+        "content_disposition": "attachment; filename=\"21. à¸£à¸²à¸¢à¸à¸²à¸£à¸à¸£à¸°à¸à¸­à¸à¹à¸à¸à¸à¸±à¸à¹à¸ªà¸à¸à¹à¸à¸à¸à¸²à¸£à¸­à¸à¸¸à¸£à¸±à¸à¸©à¹à¸¨à¸´à¸¥à¸à¸§à¸±à¸à¸à¸à¸£à¸£à¸¡à¹à¸¥à¸°à¸à¸£à¸°à¸§à¸±à¸à¸´à¸¨à¸²à¸ªà¸à¸£à¹à¸à¹à¸­à¸à¸à¸´à¹à¸.pdf\""
+      },
+      "local_path": ".data/legal/draft4-21.pdf",
+      "format": "pdf",
+      "sha256": "20996f8749cb3ba566529898cdb4f2988e136c89cfc4689ccd5a144e9de843a8",
+      "bytes": 296749,
+      "pdf": {
+        "page_count": 3,
+        "info": {
+          "Author": "Sky123.Org",
+          "Creator": "Microsoft® Word 2019",
+          "Producer": "Microsoft® Word 2019",
+          "CreationDate": "D:20260717161527+07'00'",
+          "ModDate": "D:20260721143822+07'00'"
+        },
+        "has_text_layer": true,
+        "text_chars_sampled": 4719,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": null,
+      "citation_readings": [],
+      "gazette_index": null,
+      "amends": [],
+      "note": "Item 21 of https://plan4bangkok.com/process/#p90-documents, Google Drive file 1O6mfu7hy0XHY_pZOlG6npB7q5jKSPCpx."
+    },
+    {
+      "id": "draft4-22",
+      "instrument": "bkk-plan-draft4",
+      "title_th": "วิธีการเกี่ยวกับผู้มีส่วนได้เสียที่จะมีสิทธิยื่นคำร้องและการยื่นคำร้อง",
+      "title_en": "Draft 4th-revision Bangkok plan, 90-day posting document 22 (DRAFT, not law)",
+      "instrument_type": "draft plan document",
+      "role": "draft",
+      "source_url": "https://drive.usercontent.google.com/download?id=1k2uo0S1lIpLEmqH-JJnj_MTEQNTlN1Qz&export=download&confirm=t",
+      "route": "drive-plan4bangkok",
+      "via": "http",
+      "fetched_at": "2026-12-08T13:25:59.465Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://drive.usercontent.google.com/download?id=1k2uo0S1lIpLEmqH-JJnj_MTEQNTlN1Qz&export=download&confirm=t",
+        "etag": null,
+        "last_modified": "Thu, 16 Jul 2026 08:35:56 GMT",
+        "content_length": 74056,
+        "content_type": "application/octet-stream",
+        "content_disposition": "attachment; filename=\"22. à¸§à¸´à¸à¸µà¸à¸²à¸£à¹à¸à¸µà¹à¸¢à¸§à¸à¸±à¸à¸à¸¹à¹à¸¡à¸µà¸ªà¹à¸§à¸à¹à¸à¹à¹à¸ªà¸µà¸¢à¸à¸µà¹à¸à¸°à¸¡à¸µà¸ªà¸´à¸à¸à¸´à¸¢à¸·à¹à¸à¸à¸³à¸£à¹à¸­à¸à¹à¸¥à¸°à¸à¸²à¸£à¸¢à¸·à¹à¸à¸à¸³à¸£à¹à¸­à¸.pdf\""
+      },
+      "local_path": ".data/legal/draft4-22.pdf",
+      "format": "pdf",
+      "sha256": "e7385f2577b9957069f33330bc5b2e745c570fae5557b1faf96f62764fe67a90",
+      "bytes": 74056,
+      "pdf": {
+        "page_count": 2,
+        "info": {
+          "Author": "onchanok manil",
+          "Creator": "Microsoft® Word for Microsoft 365",
+          "Producer": "Microsoft® Word for Microsoft 365",
+          "CreationDate": "D:20260701090430+07'00'",
+          "ModDate": "D:20260701090430+07'00'"
+        },
+        "has_text_layer": true,
+        "text_chars_sampled": 2961,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": null,
+      "citation_readings": [],
+      "gazette_index": null,
+      "amends": [],
+      "note": "Item 22 of https://plan4bangkok.com/process/#p90-documents, Google Drive file 1k2uo0S1lIpLEmqH-JJnj_MTEQNTlN1Qz."
+    },
+    {
+      "id": "draft4-23",
+      "instrument": "bkk-plan-draft4",
+      "title_th": "แบบคำร้องของผู้มีส่วนได้เสีย (กรณียื่นต่อกรุงเทพมหานคร)",
+      "title_en": "Draft 4th-revision Bangkok plan, 90-day posting document 23 (DRAFT, not law)",
+      "instrument_type": "draft plan document",
+      "role": "draft",
+      "source_url": "https://drive.usercontent.google.com/download?id=1hEeTKRT-Utt71NsV5tg9h_yjRynMw_Vx&export=download&confirm=t",
+      "route": "drive-plan4bangkok",
+      "via": "http",
+      "fetched_at": "2026-12-08T13:26:00.621Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://drive.usercontent.google.com/download?id=1hEeTKRT-Utt71NsV5tg9h_yjRynMw_Vx&export=download&confirm=t",
+        "etag": null,
+        "last_modified": "Tue, 11 Aug 2026 07:23:41 GMT",
+        "content_length": 223200,
+        "content_type": "application/octet-stream",
+        "content_disposition": "attachment; filename=\"23. à¹à¸à¸à¸à¸³à¸£à¹à¸­à¸à¸à¸¹à¹à¸¡à¸µà¸ªà¹à¸§à¸à¹à¸à¹à¹à¸ªà¸µà¸¢ (à¸à¸£à¸à¸µà¸¢à¸·à¹à¸à¸à¹à¸­à¸à¸£à¸¸à¸à¹à¸à¸à¸¡à¸«à¸²à¸à¸à¸£).pdf\""
+      },
+      "local_path": ".data/legal/draft4-23.pdf",
+      "format": "pdf",
+      "sha256": "ed3aff45a78751eaf8aff1749f2aa53e3d70c54636b3d7669e544e22dd5dbeff",
+      "bytes": 223200,
+      "pdf": {
+        "page_count": 2,
+        "info": {
+          "Author": "user",
+          "Creator": "Microsoft® Word for Microsoft 365",
+          "Producer": "Microsoft® Word for Microsoft 365",
+          "CreationDate": "D:20260811135446+07'00'",
+          "ModDate": "D:20260811135446+07'00'"
+        },
+        "has_text_layer": true,
+        "text_chars_sampled": 3283,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": null,
+      "citation_readings": [],
+      "gazette_index": null,
+      "amends": [],
+      "note": "Item 23 of https://plan4bangkok.com/process/#p90-documents, Google Drive file 1hEeTKRT-Utt71NsV5tg9h_yjRynMw_Vx."
+    },
+    {
+      "id": "draft4-24",
+      "instrument": "bkk-plan-draft4",
+      "title_th": "แบบคำร้องของผู้มีส่วนได้เสีย (กรณียื่นต่อกรมโยธาธิการและผังเมือง)",
+      "title_en": "Draft 4th-revision Bangkok plan, 90-day posting document 24 (DRAFT, not law)",
+      "instrument_type": "draft plan document",
+      "role": "draft",
+      "source_url": "https://drive.usercontent.google.com/download?id=1LDBsVlIP4t9lAlAfz97_BGLSIiEpBQHB&export=download&confirm=t",
+      "route": "drive-plan4bangkok",
+      "via": "http",
+      "fetched_at": "2026-12-08T13:26:02.253Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://drive.usercontent.google.com/download?id=1LDBsVlIP4t9lAlAfz97_BGLSIiEpBQHB&export=download&confirm=t",
+        "etag": null,
+        "last_modified": "Tue, 11 Aug 2026 07:23:42 GMT",
+        "content_length": 223185,
+        "content_type": "application/octet-stream",
+        "content_disposition": "attachment; filename=\"24. à¹à¸à¸à¸à¸³à¸£à¹à¸­à¸à¸à¸¹à¹à¸¡à¸µà¸ªà¹à¸§à¸à¹à¸à¹à¹à¸ªà¸µà¸¢ (à¸à¸£à¸à¸µà¸¢à¸·à¹à¸à¸à¹à¸­à¸à¸£à¸¡à¹à¸¢à¸à¸²à¸à¸´à¸à¸²à¸£à¹à¸¥à¸°à¸à¸±à¸à¹à¸¡à¸·à¸­à¸).pdf\""
+      },
+      "local_path": ".data/legal/draft4-24.pdf",
+      "format": "pdf",
+      "sha256": "80c251b304af434db108666bef060e6aed8fd99da65f8cf05c79a2a4bff4825e",
+      "bytes": 223185,
+      "pdf": {
+        "page_count": 2,
+        "info": {
+          "Author": "user",
+          "Creator": "Microsoft® Word for Microsoft 365",
+          "Producer": "Microsoft® Word for Microsoft 365",
+          "CreationDate": "D:20260811135221+07'00'",
+          "ModDate": "D:20260811135221+07'00'"
+        },
+        "has_text_layer": true,
+        "text_chars_sampled": 3287,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": null,
+      "citation_readings": [],
+      "gazette_index": null,
+      "amends": [],
+      "note": "Item 24 of https://plan4bangkok.com/process/#p90-documents, Google Drive file 1LDBsVlIP4t9lAlAfz97_BGLSIiEpBQHB."
+    },
+    {
+      "id": "draft4-25",
+      "instrument": "bkk-plan-draft4",
+      "title_th": "แบบหนังสือมอบอำนาจ",
+      "title_en": "Draft 4th-revision Bangkok plan, 90-day posting document 25 (DRAFT, not law)",
+      "instrument_type": "draft plan document",
+      "role": "draft",
+      "source_url": "https://drive.usercontent.google.com/download?id=1sbh2BX-FBaDH2UXnUE7Zw9WzCm4CvXPX&export=download&confirm=t",
+      "route": "drive-plan4bangkok",
+      "via": "http",
+      "fetched_at": "2026-12-08T13:26:03.831Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://drive.usercontent.google.com/download?id=1sbh2BX-FBaDH2UXnUE7Zw9WzCm4CvXPX&export=download&confirm=t",
+        "etag": null,
+        "last_modified": "Thu, 16 Jul 2026 08:35:57 GMT",
+        "content_length": 59341,
+        "content_type": "application/octet-stream",
+        "content_disposition": "attachment; filename=\"25. à¹à¸à¸à¸«à¸à¸±à¸à¸ªà¸·à¸­à¸¡à¸­à¸à¸­à¸³à¸à¸²à¸.pdf\""
+      },
+      "local_path": ".data/legal/draft4-25.pdf",
+      "format": "pdf",
+      "sha256": "fcc569720806b7dcbb4cf301708e0f3c11723548378a2f3233ec7da1e18051e5",
+      "bytes": 59341,
+      "pdf": {
+        "page_count": 1,
+        "info": {
+          "Author": "wiparat.w",
+          "Creator": "Microsoft® Word 2019",
+          "Producer": "Microsoft® Word 2019",
+          "CreationDate": "D:20260625160306+07'00'",
+          "ModDate": "D:20260625160306+07'00'"
+        },
+        "has_text_layer": true,
+        "text_chars_sampled": 820,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": null,
+      "citation_readings": [],
+      "gazette_index": null,
+      "amends": [],
+      "note": "Item 25 of https://plan4bangkok.com/process/#p90-documents, Google Drive file 1sbh2BX-FBaDH2UXnUE7Zw9WzCm4CvXPX."
+    },
+    {
+      "id": "draft4-26",
+      "instrument": "bkk-plan-draft4",
+      "title_th": "โปสเตอร์ประชาสัมพันธ์",
+      "title_en": "Draft 4th-revision Bangkok plan, 90-day posting document 26 (DRAFT, not law)",
+      "instrument_type": "draft plan document",
+      "role": "draft",
+      "source_url": "https://drive.usercontent.google.com/download?id=1zqyI4wSEj2uo3dMNNr-1IIat5ZvgC7tG&export=download&confirm=t",
+      "route": "drive-plan4bangkok",
+      "via": "http",
+      "fetched_at": "2026-12-08T13:26:05.056Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://drive.usercontent.google.com/download?id=1zqyI4wSEj2uo3dMNNr-1IIat5ZvgC7tG&export=download&confirm=t",
+        "etag": null,
+        "last_modified": "Mon, 20 Jul 2026 11:27:00 GMT",
+        "content_length": 9578564,
+        "content_type": "application/octet-stream",
+        "content_disposition": "attachment; filename=\"26. à¹à¸à¸ªà¹à¸à¸­à¸£à¹à¸à¸£à¸°à¸à¸²à¸ªà¸±à¸¡à¸à¸±à¸à¸à¹.pdf\""
+      },
+      "local_path": ".data/legal/draft4-26.pdf",
+      "format": "pdf",
+      "sha256": "aff9735034bde2072ea1c0876ca64fb6ac7354f7b3e47b567c984a75b9d65683",
+      "bytes": 9578564,
+      "pdf": {
+        "page_count": 1,
+        "info": {
+          "Title": "A5_ผังเมือง_20Jul2026",
+          "Creator": "Adobe Illustrator 29.4 (Macintosh)",
+          "Producer": "Adobe PDF library 17.00",
+          "CreationDate": "D:20260720172037+07'00'",
+          "ModDate": "D:20260720181918+07'00'"
+        },
+        "has_text_layer": true,
+        "text_chars_sampled": 1601,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": null,
+      "citation_readings": [],
+      "gazette_index": null,
+      "amends": [],
+      "note": "Item 26 of https://plan4bangkok.com/process/#p90-documents, Google Drive file 1zqyI4wSEj2uo3dMNNr-1IIat5ZvgC7tG."
+    },
+    {
+      "id": "draft4-27",
+      "instrument": "bkk-plan-draft4",
+      "title_th": "ใบปลิวประชาสัมพันธ์",
+      "title_en": "Draft 4th-revision Bangkok plan, 90-day posting document 27 (DRAFT, not law)",
+      "instrument_type": "draft plan document",
+      "role": "draft",
+      "source_url": "https://drive.usercontent.google.com/download?id=17p9LoxkkJJPJvgJySKMWwBHKBeR85keR&export=download&confirm=t",
+      "route": "drive-plan4bangkok",
+      "via": "http",
+      "fetched_at": "2026-12-08T13:26:10.066Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://drive.usercontent.google.com/download?id=17p9LoxkkJJPJvgJySKMWwBHKBeR85keR&export=download&confirm=t",
+        "etag": null,
+        "last_modified": "Mon, 20 Jul 2026 11:27:03 GMT",
+        "content_length": 3539948,
+        "content_type": "application/octet-stream",
+        "content_disposition": "attachment; filename=\"27. à¹à¸à¸à¸¥à¸´à¸§à¸à¸£à¸°à¸à¸²à¸ªà¸±à¸¡à¸à¸±à¸à¸à¹.pdf\""
+      },
+      "local_path": ".data/legal/draft4-27.pdf",
+      "format": "pdf",
+      "sha256": "647770d0b9fe9e01cfee109f55e9a58ec9cc1ceeb98c698bc09386fca59f7b1f",
+      "bytes": 3539948,
+      "pdf": {
+        "page_count": 2,
+        "info": {
+          "Title": "A5_ผังเมือง_20Jul2026",
+          "Creator": "Adobe Illustrator 29.4 (Macintosh)",
+          "Producer": "Adobe PDF library 17.00",
+          "CreationDate": "D:20260720172037+07'00'",
+          "ModDate": "D:20260720181931+07'00'"
+        },
+        "has_text_layer": true,
+        "text_chars_sampled": 3105,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": null,
+      "citation_readings": [],
+      "gazette_index": null,
+      "amends": [],
+      "note": "Item 27 of https://plan4bangkok.com/process/#p90-documents, Google Drive file 17p9LoxkkJJPJvgJySKMWwBHKBeR85keR."
+    },
+    {
+      "id": "draft4-28",
+      "instrument": "bkk-plan-draft4",
+      "title_th": "ตารางสรุปข้อกำหนดการใช้ประโยชน์ที่ดิน",
+      "title_en": "Draft 4th-revision Bangkok plan, 90-day posting document 28 (DRAFT, not law)",
+      "instrument_type": "draft plan document",
+      "role": "draft",
+      "source_url": "https://drive.usercontent.google.com/download?id=1wCbTfC55N5UGtw7rnmqZboNiXMs7h7Aa&export=download&confirm=t",
+      "route": "drive-plan4bangkok",
+      "via": "http",
+      "fetched_at": "2026-12-08T13:26:14.922Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://drive.usercontent.google.com/download?id=1wCbTfC55N5UGtw7rnmqZboNiXMs7h7Aa&export=download&confirm=t",
+        "etag": null,
+        "last_modified": "Tue, 21 Jul 2026 07:39:18 GMT",
+        "content_length": 1086734,
+        "content_type": "application/octet-stream",
+        "content_disposition": "attachment; filename=\"28. à¸à¸²à¸£à¸²à¸à¸ªà¸£à¸¸à¸à¸à¹à¸­à¸à¸³à¸«à¸à¸à¸à¸²à¸£à¹à¸à¹à¸à¸£à¸°à¹à¸¢à¸à¸à¹à¸à¸µà¹à¸à¸´à¸.pdf\""
+      },
+      "local_path": ".data/legal/draft4-28.pdf",
+      "format": "pdf",
+      "sha256": "ff8df25c2d11906f77723a239e61d40a5a65cf4967887963bbc0d2706477daf0",
+      "bytes": 1086734,
+      "pdf": {
+        "page_count": 1,
+        "info": {
+          "Author": "Windows User",
+          "Creator": "Microsoft® Word 2019",
+          "Producer": "Microsoft® Word 2019",
+          "CreationDate": "D:20260716151928+07'00'",
+          "ModDate": "D:20260721142044+07'00'"
+        },
+        "has_text_layer": true,
+        "text_chars_sampled": 7781,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": null,
+      "citation_readings": [],
+      "gazette_index": null,
+      "amends": [],
+      "note": "Item 28 of https://plan4bangkok.com/process/#p90-documents, Google Drive file 1wCbTfC55N5UGtw7rnmqZboNiXMs7h7Aa."
+    },
+    {
+      "id": "draft4-29",
+      "instrument": "bkk-plan-draft4",
+      "title_th": "ตัวอย่างการเขียนคำร้อง 90 วัน",
+      "title_en": "Draft 4th-revision Bangkok plan, 90-day posting document 29 (DRAFT, not law)",
+      "instrument_type": "draft plan document",
+      "role": "draft",
+      "source_url": "https://drive.usercontent.google.com/download?id=1pzUXT1qCmO96ltAakZs7weeFIsTIVj1K&export=download&confirm=t",
+      "route": "drive-plan4bangkok",
+      "via": "http",
+      "fetched_at": "2026-12-08T13:26:16.701Z",
+      "http": {
+        "status": 200,
+        "final_url": "https://drive.usercontent.google.com/download?id=1pzUXT1qCmO96ltAakZs7weeFIsTIVj1K&export=download&confirm=t",
+        "etag": null,
+        "last_modified": "Fri, 28 Aug 2026 05:24:57 GMT",
+        "content_length": 590387,
+        "content_type": "application/octet-stream",
+        "content_disposition": "attachment; filename=\"29. à¸à¸±à¸§à¸­à¸¢à¹à¸²à¸à¸à¸²à¸£à¹à¸à¸µà¸¢à¸à¸à¸³à¸£à¹à¸­à¸ 90 à¸§à¸±à¸.pdf\""
+      },
+      "local_path": ".data/legal/draft4-29.pdf",
+      "format": "pdf",
+      "sha256": "f7240590153dd74033ebc79d6660221605e2ae3247c3145ef7cfff9f60e5f783",
+      "bytes": 590387,
+      "pdf": {
+        "page_count": 2,
+        "info": {
+          "Author": "Tanadon",
+          "Creator": "Microsoft® PowerPoint® for Microsoft 365",
+          "Producer": "Microsoft® PowerPoint® for Microsoft 365",
+          "CreationDate": "D:20260807084428+07'00'",
+          "ModDate": "D:20260807084428+07'00'"
+        },
+        "has_text_layer": true,
+        "text_chars_sampled": 1612,
+        "reader": "pdf.js"
+      },
+      "gazette_citation": null,
+      "citation_readings": [],
+      "gazette_index": null,
+      "amends": [],
+      "note": "Item 29 of https://plan4bangkok.com/process/#p90-documents, Google Drive file 1pzUXT1qCmO96ltAakZs7weeFIsTIVj1K."
+    }
+  ],
+  "problems": []
+}

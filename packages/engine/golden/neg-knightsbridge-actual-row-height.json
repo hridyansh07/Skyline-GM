@@ -1,0 +1,19 @@
+{
+ "id": "neg-knightsbridge-actual-row-height",
+ "kind": "negative",
+ "extends": "knightsbridge-prime-onnut",
+ "failsOn": "mr55.cl44",
+ "description": "A point 124.55 m high at the 40.80 m building line: under the plane at the GIS ROW of 23 m (limit 127.60) but above it at the actual 21.47 m (limit 124.54). Paired with control-knightsbridge-gis-row23-height.",
+ "plot": {},
+ "building": {
+  "heightPoints": [
+   {
+    "label": "124.55 m at the nearest building line",
+    "distances": {
+     "Sukhumvit 77 (On Nut)": 40.8
+    },
+    "height": 124.55
+   }
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "@gm-bangkok/engine",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "golden": "tsx src/golden.ts",
+    "height-roads": "tsx src/height-roads.ts"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

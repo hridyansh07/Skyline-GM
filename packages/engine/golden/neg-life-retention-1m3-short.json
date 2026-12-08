@@ -1,0 +1,28 @@
+{
+ "id": "neg-life-retention-1m3-short",
+ "kind": "negative",
+ "extends": "life-rama4-asoke",
+ "failsOn": "plan2556.cl55",
+ "description": "Life at the full-bonus floor area 74,172 m² with 705.4 m³ retention (1 m³ short of 706.4): the bonus falls proportionally to 19.9717%, so the cap is 61,810 + 3,090.5 × 705.4/176.6 = 74,154.5 m².",
+ "plot": {},
+ "building": {
+  "floorArea": 74172,
+  "retentionM3": 705.4
+ },
+ "expect": [
+  {
+   "quantity": "maxFloorAreaProvidedBonus",
+   "rule": "plan2556.cl55",
+   "expected": 74154.5,
+   "tol": 0.005,
+   "derived": "61,810 × (1 + 0.05 × 705.4 / 176.6) = 61,810 + 17.5 × 705.4",
+   "cite": [
+    {
+     "file": "eia-10223-report",
+     "page": 328,
+     "quote": "(8,830/50) = 176.6"
+    }
+   ]
+  }
+ ]
+}

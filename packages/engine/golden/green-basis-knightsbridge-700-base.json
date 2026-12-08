@@ -1,0 +1,12 @@
+{
+ "id": "green-basis-knightsbridge-700-base",
+ "kind": "positive",
+ "extends": "knightsbridge-prime-onnut",
+ "description": "Knightsbridge with 700 m² of green area, between the two minimums: 612.36 m² on base floor area and 730.43 m² on actual floor area. On base it passes. Paired with neg-knightsbridge-green-700-actual.",
+ "options": { "greenAreaBasis": "base-floor-area" },
+ "plot": {},
+ "building": { "greenArea": 700 },
+ "expect": [
+  { "quantity": "minGreenArea", "rule": "plan2556.cl20.p3.2.green", "expected": 612.36, "tol": 0.005, "derived": "50% × 4.5% × base floor area 27,216", "cite": [{ "file": "eia-8058-report", "page": 202, "quote": "27,216.00 ตารางเมตร" }] }
+ ]
+}

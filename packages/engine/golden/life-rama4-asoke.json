@@ -1,0 +1,70 @@
+{
+ "id": "life-rama4-asoke",
+ "kind": "positive",
+ "description": "Life Rama 4–Asoke (AP), ONEP EIA 10223, approved 2021-07-08; BMA letter กท 1706/2753 confirms land use and FAR bonus. Zone พ.3-27.",
+ "options": { "greenAreaBasis": "base-floor-area" },
+ "plot": {
+  "zone": "พ.3-27",
+  "landArea": 8830,
+  "roads": [
+   { "name": "Rama 4", "row": 30, "public": "public", "frontage": 12.19, "connectsToRow": 30, "buildingSetback": 60.59 },
+   { "name": "Soi Charoen Suk", "row": 3.5, "public": "unknown", "frontage": 0, "connectsToRow": null, "buildingSetback": 6.33 }
+  ],
+  "cornerRoads": { "narrower": "Soi Charoen Suk", "wider": "Rama 4", "buildingLengthAlongNarrower": 55.32 },
+  "stationDistanceM": 500
+ },
+ "building": {
+  "use": "condominium",
+  "floorArea": 73721.5,
+  "height": 136.35,
+  "floors": 39,
+  "footprint": 2648,
+  "openSpace": 6182,
+  "greenArea": 3068.54,
+  "retentionM3": 714,
+  "minBoundarySetback": 6.33,
+  "fireAccessWidth": 12,
+  "frontOpenSpace": { "width": 12, "length": 57.0, "perimeter": 334.32 },
+  "heightPoints": [{ "label": "heli-deck level, wall nearest Rama 4", "distances": { "Rama 4": 60.59, "Soi Charoen Suk": 6.33 }, "height": 136.35 }]
+ },
+ "inputs": [
+  { "field": "plot.roads[0].public (Rama 4: listed under building height and public roads)", "cite": [{ "file": "eia-10223-report", "page": 336, "quote": "ความสูงอาคารกับถนน สาธารณะ" }] },
+  { "field": "plot.roads[1].public = unknown (the EIA never calls Soi Charoen Suk public or private; the district office certified its width)", "cite": [{ "file": "eia-10223-report", "page": 354, "quote": "เจริญสุข มีความกว้างเขตทาง 3.50 - 4.70 เมตร ตามเอกสารเลขที่ กท 7203/2062" }] },
+  { "field": "plot.cornerRoads (corner of Rama 4 and Soi Charoen Suk: the 12 m entrance strip on Rama 4 has the soi along one side)", "cite": [{ "file": "eia-10223-report", "page": 342, "quote": "ด้านที่ติดกับถนนซอยเจริญสุข จัดทํารั้วโปร่ง" }] },
+  { "field": "plot.cornerRoads.buildingLengthAlongNarrower = 55.32: the overall grid dimension T–A on the setback elevation (fig. 2.3-3), cut perpendicular to Rama 4. This is the grid length, an inference and not a consultant statement; faces beyond the end grid lines may add about 2–3 m", "cite": [{ "file": "eia-10223-report", "page": 337, "quote": "55.32" }, { "file": "eia-10223-report", "page": 337, "quote": "ภาพที่ 2.3-3 รูปด้านแสดงระยะถอยร่นของอาคาร" }] },
+  { "field": "heightPoints[0].distances['Soi Charoen Suk'] = 6.33: the east-wall setback, taken as the roof edge's distance to the soi (the soi forms only part of the east boundary, so this is a lower bound)", "cite": [{ "file": "eia-10223-report", "page": 338, "quote": "6.33 - 11.37 เมตร" }] },
+  { "field": "plot.landArea", "cite": [{ "file": "eia-10223-report", "page": 328, "quote": "8,830.00 ตารางเมตร" }] },
+  { "field": "plot.roads[0].row (Rama 4, district letter กท 7203/2062)", "cite": [{ "file": "eia-10223-report", "page": 342, "quote": "ประมาณ 30.00 เมตร" }] },
+  { "field": "plot.roads[0].frontage", "cite": [{ "file": "eia-10223-report", "page": 342, "quote": "ติดถนนพระรามที่ 4 ยาว 12.19 เมตร" }] },
+  { "field": "plot.roads[0].connectsToRow (Ratchadaphisek, wider than 30 m; entered as 30)", "cite": [{ "file": "eia-10223-report", "page": 342, "quote": "ไปเชื่อมถนนรัชดาภิเษก ซึ่งมีความกว้างมากกว่า 30.00 เมตร" }] },
+  { "field": "plot.roads[0].buildingSetback / heightPoints[0].distance", "cite": [{ "file": "eia-10223-report", "page": 336, "quote": "ด้านที่ติดกับถนนพระรามที่ 4 เท่ากับ 60.59" }] },
+  { "field": "plot.roads[1] (Soi Charoen Suk ROW 3.50–4.70 m, narrowest entered; east wall 6.33–11.37 m)", "cite": [{ "file": "eia-10223-report", "page": 338, "quote": "ประมาณ 3.50-4.70 เมตร" }, { "file": "eia-10223-report", "page": 338, "quote": "6.33 - 11.37 เมตร" }] },
+  { "field": "plot.stationDistanceM (EIA says within 500 m of MRT QSNCC; distance not stated, entered at the limit)", "cite": [{ "file": "eia-10223-report", "page": 332, "quote": "ระยะ 500 เมตร จากบริเวณโดยรอบ สถานีรถไฟฟ้า" }] },
+  { "field": "building.floorArea", "cite": [{ "file": "eia-10223-report", "page": 328, "quote": "73,721.50 ตารางเมตร" }] },
+  { "field": "building.height / heightPoints[0].height", "cite": [{ "file": "eia-10223-report", "page": 336, "quote": "+136.35 เมตร" }] },
+  { "field": "building.floors", "cite": [{ "file": "eia-10223-report", "page": 338, "quote": "สูง 39 ชั้น" }] },
+  { "field": "building.footprint / openSpace", "cite": [{ "file": "eia-10223-report", "page": 329, "quote": "2,648.00 ตารางเมตร" }, { "file": "eia-10223-report", "page": 329, "quote": "6,182.00 ตารางเมตร" }] },
+  { "field": "building.greenArea", "cite": [{ "file": "eia-10223-report", "page": 329, "quote": "3,068.54 ตารางเมตร" }] },
+  { "field": "building.retentionM3", "cite": [{ "file": "eia-10223-report", "page": 328, "quote": "พื้นที่รับนํ้า 714 ลูกบาศก์เมตร" }] },
+  { "field": "building.minBoundarySetback (smallest of N 7.69, E 6.33, W 20.95, S 12.40)", "cite": [{ "file": "eia-10223-report", "page": 338, "quote": "7.69 - 9.73 เมตร" }] },
+  { "field": "building.fireAccessWidth", "cite": [{ "file": "eia-10223-report", "page": 342, "quote": "กว้าง 12.0 เมตร" }] },
+  { "field": "building.frontOpenSpace", "cite": [{ "file": "eia-10223-report", "page": 343, "quote": "334.32 เมตร" }, { "file": "eia-10223-report", "page": 343, "quote": "ต่อเนื่องยาว 57.0 เมตร" }] }
+ ],
+ "expect": [
+  { "quantity": "baseFloorArea", "rule": "plan2556.cl20.p3.1", "expected": 61810, "tol": 0.005, "cite": [{ "file": "eia-10223-report", "page": 328, "quote": "61,810" }] },
+  { "quantity": "maxFloorAreaFullBonus", "rule": "plan2556.cl57", "expected": 74172, "tol": 0.005, "derived": "8.4 × 8,830", "cite": [{ "file": "eia-10223-report", "page": 328, "quote": "สูงสุด 8.4 :1" }] },
+  { "quantity": "retentionForFullBonusM3", "rule": "plan2556.cl55", "expected": 706.4, "tol": 0.005, "cite": [{ "file": "eia-10223-report", "page": 328, "quote": "706.4 ลูกบาศก์เมตร" }] },
+  { "quantity": "bonusPercentNeeded", "rule": "plan2556.cl55", "expected": 19.27, "tol": 0.005, "cite": [{ "file": "eia-10223-report", "page": 328, "quote": "ร้อยละ\n19.27" }] },
+  { "quantity": "retentionForDesignM3", "rule": "plan2556.cl55", "expected": 680.66, "tol": 0.005, "cite": [{ "file": "eia-10223-report", "page": 328, "quote": "680.66 ลูกบาศก์เมตร" }] },
+  { "quantity": "minGreenArea", "rule": "plan2556.cl20.p3.2.green", "expected": 1390.725, "tol": 0.0005, "cite": [{ "file": "eia-10223-report", "page": 329, "quote": "1,390.725" }] },
+  { "quantity": "minOpenSpaceOsr", "rule": "plan2556.cl20.p3.2.osr", "expected": 3317.4675, "tol": 0.00005, "derived": "4.5% × 73,721.50 (the EIA gives the ratio, 8.39%, not the minimum)", "cite": [{ "file": "eia-10223-report", "page": 329, "quote": "(6,182.00 X 100)/73,721.50" }] },
+  { "quantity": "minOpenSpaceLand", "rule": "bma2544.cl52.1", "expected": 2649, "tol": 0.005, "cite": [{ "file": "eia-10223-report", "page": 335, "quote": "2,649.00 ตารางเมตร" }] },
+  { "quantity": "governing:mr55.cl44", "rule": "mr55.cl46", "expected": "unknown roads as public: Rama 4 (cl.46 corner); unknown roads as not public: Rama 4 (cl.44 nearest public road)", "tol": 0, "cite": [], "derived": "engine-derived; the consultant cites only cl.44 and measures from Rama 4 (pdf 336)" },
+  { "quantity": "governing:bma2544.cl49", "rule": "bma2544.cl49", "expected": "unknown roads as public: Rama 4 (cl.46 corner); unknown roads as not public: Rama 4 (cl.44 nearest public road)", "tol": 0, "cite": [] },
+  { "quantity": "heightLimitAt:60.59", "rule": "mr55.cl44", "expected": 181.18, "tol": 0.005, "cite": [{ "file": "eia-10223-report", "page": 336, "quote": "181.18 เมตร (90.59 เมตร X 2)" }] },
+  { "quantity": "minBoundarySetback", "rule": "mr33.cl4", "expected": 6, "tol": 0, "cite": [{ "file": "eia-10223-report", "page": 338, "quote": "6.00 เมตร" }] },
+  { "quantity": "frontage.minSide", "rule": "mr33.cl2", "expected": 12, "tol": 0, "cite": [{ "file": "eia-10223-report", "page": 342, "quote": "ยาวไม่น้อยกว่า 12.00 เมตร" }] },
+  { "quantity": "frontage.minRow", "rule": "mr33.cl2", "expected": 18, "tol": 0, "cite": [{ "file": "eia-10223-report", "page": 342, "quote": "ไม่น้อยกว่า 18.00 เมตร" }] },
+  { "quantity": "frontOpenSpace.minLength", "rule": "bma2544.cl52.6", "expected": 55.72, "tol": 0.005, "cite": [{ "file": "eia-10223-report", "page": 343, "quote": "55.72 เมตร (334.32/6)" }] }
+ ]
+}
