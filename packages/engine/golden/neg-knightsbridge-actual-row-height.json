@@ -9,7 +9,9 @@
   "heightPoints": [
    {
     "label": "124.55 m at the nearest building line",
-    "distance": 40.8,
+    "distances": {
+     "Sukhumvit 77 (On Nut)": 40.8
+    },
     "height": 124.55
    }
   ]

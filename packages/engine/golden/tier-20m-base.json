@@ -9,12 +9,12 @@
    {
     "name": "road",
     "row": 20,
+    "public": true,
     "frontage": 20,
     "connectsToRow": 20,
     "buildingSetback": 10
    }
   ],
-  "heightRoad": 0,
   "stationDistanceM": null
  },
  "building": {

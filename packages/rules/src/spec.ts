@@ -94,7 +94,7 @@ const prohibitions: RuleSpec[] = items.map(([n, th, page, en]) => ({
 
 export const BUNDLE_META = {
   id: "bkk-2556-bma2569-p3",
-  version: "1.1.1",
+  version: "1.2.0",
   zone: "พ.3",
   title: "Bangkok Comprehensive Plan 2556 as amended by BMA Ordinance 2569, zone พ.3 (commercial), with the building-control layers MR 33/50, MR 55/68 and BMA Building Control Ordinance 2544",
   inForceFrom: "2026-03-14",
@@ -391,7 +391,7 @@ export const RULES: RuleSpec[] = [
     excerpts: [{ file: "mr55", page: 13, from: "ข้อ ๔๔", before: "ข้อ ๔๕", read: "ocr" }],
     gloss: "The height of a building at any point may not exceed twice the horizontal distance from that point, measured perpendicular to the opposite boundary of the public road nearest the building. Height is measured vertically from road or ground level to the highest part (for gable or hip roofs, to the top of the top-storey wall).",
     notes: [
-      "OPEN QUESTION: 'the public road nearest the building'. The engine measures from the road the caller names (all three EIAs use the frontage road) and warns when another road's plane would be lower.",
+      "'The public road nearest the building' (decided 2026-12-08): the engine takes the public road with the smallest building setback; non-public roads are ignored; cl.46 (corner) and cl.45 (flanking roads) hand a narrower nearest road over to the wider one when their conditions hold. Each road's public status is a required input (true, false or unknown); unknown roads are evaluated both ways and a disagreement is a warning. The same derivation applies to BMA 2544 cl.49.",
     ],
   },
   {

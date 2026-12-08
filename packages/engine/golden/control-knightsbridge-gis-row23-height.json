@@ -2,12 +2,13 @@
  "id": "control-knightsbridge-gis-row23-height",
  "kind": "positive",
  "extends": "knightsbridge-prime-onnut",
- "description": "Control for neg-knightsbridge-actual-row-height: the same point checked against the GIS ROW of 23 m passes (limit 127.60), which is why the GIS width must not be trusted.",
+ "description": "Control for neg-knightsbridge-actual-row-height: the same point checked against the GIS ROW of 23 m passes (limit 127.60), which is why the GIS width must not be trusted. The road keeps its name so the inherited corner pair still refers to it; only its ROW is the GIS value.",
  "plot": {
   "roads": [
    {
-    "name": "Sukhumvit 77 (GIS ROW)",
+    "name": "Sukhumvit 77 (On Nut)",
     "row": 23,
+    "public": true,
     "frontage": 12,
     "connectsToRow": 18,
     "buildingSetback": 40.8
@@ -15,6 +16,7 @@
    {
     "name": "Soi Mae Thongkham",
     "row": 1.96,
+    "public": true,
     "frontage": 0,
     "buildingSetback": 6.1
    }
@@ -24,7 +26,9 @@
   "heightPoints": [
    {
     "label": "same point",
-    "distance": 40.8,
+    "distances": {
+     "Sukhumvit 77 (On Nut)": 40.8
+    },
     "height": 124.55
    }
   ]

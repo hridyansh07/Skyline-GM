@@ -10,8 +10,9 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { REPO_ROOT } from "../../rules/src/text.ts";
-import { heightLimit } from "./evaluate.ts";
+import { evaluate, heightLimit } from "./evaluate.ts";
 import { type Cite, findQuote } from "./sources.ts";
+import type { Bundle } from "./types.ts";
 
 interface RoadRow {
   name: string;
@@ -36,6 +37,16 @@ interface Data {
 
 const DIR = path.join(REPO_ROOT, "packages/engine/diagnostics");
 const data = JSON.parse(readFileSync(path.join(DIR, "height-roads.json"), "utf8")) as Data;
+const bundle = JSON.parse(readFileSync(path.join(REPO_ROOT, "packages/rules/bundle/bkk-2556-bma2569-p3.json"), "utf8")) as Bundle;
+
+// The governing road the engine derives for the building's golden fixture.
+function engineGoverning(id: string): string[] {
+  const fx = JSON.parse(readFileSync(path.join(REPO_ROOT, "packages/engine/golden", `${id}.json`), "utf8"));
+  const res = evaluate(fx.plot, fx.building, bundle, fx.options);
+  return res.limits.heightPlane.map(
+    (h) => `- ${h.rule}${h.case ? `, ${h.case}` : ""}: **${h.road}** (${h.reason}; nearest public road ${h.nearest}${h.ignoredNonPublic.length ? `; ignored as not public: ${h.ignoredNonPublic.join(", ")}` : ""})`,
+  );
+}
 
 let quotes = 0;
 let missing = 0;
@@ -86,6 +97,7 @@ for (const b of data.buildings) {
     );
   }
   out.push("", `Literally nearest road that is public or may be: ${nearest!.name}, ${n(nearest!.d)} m from the building.`);
+  out.push("", `Governing road derived by the engine (golden fixture \`${b.id}\`):`, "", ...engineGoverning(b.id));
   const notes = b.roads.filter((r) => r.note).map((r) => `- ${r.name}, ${r.point}: ${r.note}`);
   if (notes.length) out.push("", ...notes);
 }

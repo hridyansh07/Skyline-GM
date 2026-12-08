@@ -1,5 +1,5 @@
 {
- "about": "Q3 diagnostic: every road or road-like strip next to each reference tower, with the 2:1 height-plane limit each would give (MR 55 cl.44 / BMA 2544 cl.49: height ≤ 2 × horizontal distance to the opposite boundary of the nearest public road). Run by `pnpm height-roads`, which checks every quote on its cited page and writes packages/engine/diagnostics/height-roads.md. It does not change the engine.",
+ "about": "Q3 diagnostic: every road or road-like strip next to each reference tower, with the 2:1 height-plane limit each would give (MR 55 cl.44 / BMA 2544 cl.49: height ≤ 2 × horizontal distance to the opposite boundary of the nearest public road). Run by `pnpm height-roads`, which checks every quote on its cited page and writes packages/engine/diagnostics/height-roads.md. The engine derives the governing road itself (nearest public road, then MR 55 cl.45/46); each table ends with what it derives for the building's golden fixture.",
  "tolerance": 0.005,
  "buildings": [
   {
@@ -36,7 +36,7 @@
       { "file": "eia-10223-report", "page": 338, "quote": "6.33 - 11.37 เมตร" },
       { "file": "eia-10223-report", "page": 354, "quote": "เจริญสุข มีความกว้างเขตทาง 3.50 - 4.70 เมตร ตามเอกสารเลขที่ กท 7203/2062" }
      ],
-     "note": "Literally nearer than Rama 4. The east-wall distance is to the plot boundary; where the soi meets that boundary is not given, so 6.33 is a lower bound."
+     "note": "Literally nearer than Rama 4. The east-wall distance is to the plot boundary; where the soi meets that boundary is not given, so 6.33 is a lower bound. The plot is on the Rama 4 / Soi Charoen Suk corner (pdf 342), and the building's grid length along the soi is 55.32 m (fig. 2.3-3, pdf 337; an inference, not a consultant statement), so if the soi is public, cl.46 hands it over to Rama 4."
     },
     {
      "name": "Khlong Toei strip (คลองเตย, no longer a canal)",
@@ -111,7 +111,7 @@
       { "file": "eia-8058-report", "page": 220, "quote": "ทางกว้าง 1.96-2.21 เมตร" },
       { "file": "eia-8058-report", "page": 220, "quote": "ไม่น้อยกว่า 6.10 เมตร" }
      ],
-     "note": "Literally the nearest public road. The consultant measures from Sukhumvit 77 instead; MR 55 cl.46 (corner of unequal roads, building ≤ 60 m along the narrower: 59.90 m, pdf 221) would allow that."
+     "note": "Literally the nearest public road. MR 55 cl.46 (corner of unequal roads, building ≤ 60 m along the narrower: 59.90 m, pdf 221) hands it over to Sukhumvit 77, which the consultant uses."
     }
    ]
   },

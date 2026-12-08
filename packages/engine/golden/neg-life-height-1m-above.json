@@ -9,7 +9,9 @@
   "heightPoints": [
    {
     "label": "1 m above the plane",
-    "distance": 60.59,
+    "distances": {
+     "Rama 4": 60.59
+    },
     "height": 182.18
    }
   ]

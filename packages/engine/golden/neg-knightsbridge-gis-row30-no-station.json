@@ -3,13 +3,14 @@
  "kind": "negative",
  "extends": "knightsbridge-prime-onnut",
  "failsOn": "plan2556.cl36",
- "description": "Knightsbridge at the GIS ROW of 30 m with no station: the road is wide enough for tier ข, but cl.36(4) requires a 30 m plot side on it (the plot has 12 m), so the exception still fails.",
+ "description": "Knightsbridge at the GIS ROW of 30 m with no station: the road is wide enough for tier ข, but cl.36(4) requires a 30 m plot side on it (the plot has 12 m), so the exception still fails. The road keeps its name so the inherited corner pair still refers to it; only its ROW is the GIS value.",
  "plot": {
   "stationDistanceM": null,
   "roads": [
    {
-    "name": "Sukhumvit 77 (GIS ROW)",
+    "name": "Sukhumvit 77 (On Nut)",
     "row": 30,
+    "public": true,
     "frontage": 12,
     "connectsToRow": 18,
     "buildingSetback": 40.8
@@ -17,6 +18,7 @@
    {
     "name": "Soi Mae Thongkham",
     "row": 1.96,
+    "public": true,
     "frontage": 0,
     "buildingSetback": 6.1
    }

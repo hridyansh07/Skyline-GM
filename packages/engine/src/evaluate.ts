@@ -1,7 +1,7 @@
 // Evaluates one plot and one building against a rule bundle. Pure and
 // deterministic: no I/O, no dependencies, no LLM. Every layer applies and the
 // strictest binds; each check names the rule it comes from.
-import type { Building, Bundle, Check, Constraint, Limits, Options, Plot, Result, Road, Rule } from "./types.ts";
+import type { Building, Bundle, Check, Constraint, GoverningReason, HeightPlaneCase, Limits, Options, Plot, Result, Road, Rule, Status } from "./types.ts";
 
 type Kind = Constraint["kind"];
 type Of<K extends Kind> = Extract<Constraint, { kind: K }>;
@@ -301,89 +301,124 @@ export function evaluate(plot: Plot, b: Building, bundle: Bundle, options: Optio
   }
 
   // ---- Height plane (MR 55 cl.44–46 as amended by MR 68; BMA 2544 cl.49) ----
-  const hRoad = plot.roads[plot.heightRoad];
+  // The engine derives the governing road: the public road nearest the
+  // building (smallest building setback), handed to the wider road by cl.46
+  // (corner) or cl.45 (flanking roads) when their conditions hold. Roads of
+  // unknown public status are evaluated both ways; agreeing cases give pass or
+  // fail, disagreeing ones a warning.
   const planes = find(rules, "height-plane");
+  const heightPlane: HeightPlaneCase[] = [];
   const heightLimitAt: Limits["heightLimitAt"] = [];
-  const slope = planes[0]?.c.slope ?? 2;
   const points = b.heightPoints ?? [];
+  const byName = new Map(plot.roads.map((r) => [r.name, r]));
+  if (byName.size !== plot.roads.length) throw new Error("road names must be unique");
+  const road = (name: string) => {
+    const r = byName.get(name);
+    if (!r) throw new Error(`no road named ${name}`);
+    return r;
+  };
+  for (const pt of points) for (const n of Object.keys(pt.distances)) road(n);
   const flank = one(rules, "height-plane-flanking-roads");
   const corner = one(rules, "height-plane-corner");
-  // cl.45/46 move the plane to the wider road; the caller then measures
-  // distances to that road and names it as the height road.
-  const fl = plot.flankingRoads;
-  const flankApplies = !!flank && !!fl && le(fl.spacing, flank.c.maxRoadSpacing) && le(fl.buildingWidthAlongWider, flank.c.maxWidthAlongWider) && plot.roads[fl.wider].row > plot.roads[fl.narrower].row;
-  const cn = plot.cornerRoads;
-  const cornerApplies = !!corner && !!cn && plot.roads[cn.wider].row > plot.roads[cn.narrower].row;
-  if (flank && fl) {
-    add({
-      ruleId: flank.rule.id,
-      status: !flankApplies || plot.heightRoad === fl.wider ? (flankApplies ? "pass" : "not-evaluated") : "fail",
-      requirement: "between two unequal roads ≤ 60 m apart (building ≤ 60 m wide along the wider): measure from the wider road",
-      detail: flankApplies ? `height road ${hRoad.name}` : "conditions not met; cl.44 governs",
-    });
-  }
-  if (corner && cn) {
-    add({ ruleId: corner.rule.id, status: plot.heightRoad === cn.wider ? "pass" : "fail", requirement: "corner of unequal roads: measure from the wider road", detail: `height road ${hRoad.name}` });
-    add({
-      ruleId: corner.rule.id,
-      status: le(cn.buildingLengthAlongNarrower, corner.c.maxLengthAlongNarrower) ? "pass" : "fail",
-      requirement: `building length along the narrower road ≤ ${corner.c.maxLengthAlongNarrower} m`,
-      required: corner.c.maxLengthAlongNarrower,
-      actual: cn.buildingLengthAlongNarrower,
-      sense: "max",
-    });
-  }
   const wide = one(rules, "height-plane-wide-road");
-  for (const p of planes) {
-    let row = hRoad.row;
-    let basis = hRoad.name;
-    // BMA 2544 cl.49 para 2: within 100 m of a road ≥ 80 m wide with a ≥ 12 m
-    // access to it, the height is computed from that road's width.
-    if (p.rule.id === "bma2544.cl49" && wide && plot.wideRoad && le(wide.c.minRoadWidth, plot.wideRoad.row) && le(plot.wideRoad.distanceM, wide.c.withinM) && le(wide.c.minAccessWidth, plot.wideRoad.accessWidth)) {
-      row = plot.wideRoad.row;
-      basis = `road ≥ ${wide.c.minRoadWidth} m (cl.49 para 2)`;
+  const unknown = plot.roads.filter((r) => r.public === "unknown");
+  const cases = unknown.length ? [{ label: "unknown roads as public", assume: true }, { label: "unknown roads as not public", assume: false }] : [{ label: "", assume: false }];
+  const isPublic = (r: Road, assume: boolean) => r.public === true || (r.public === "unknown" && assume);
+  type Gov = { road: Road; reason: GoverningReason; nearest: Road; ignored: string[]; notes: string[] } | { error: string };
+  const govern = (assume: boolean): Gov => {
+    const pub = plot.roads.filter((r) => isPublic(r, assume));
+    const ignored = plot.roads.filter((r) => !isPublic(r, assume)).map((r) => r.name);
+    if (!pub.length) return { error: "no public road" };
+    const unranked = pub.filter((r) => r.buildingSetback === undefined);
+    if (unranked.length) return { error: `no building setback for ${unranked.map((r) => r.name).join(", ")}; the nearest public road cannot be found` };
+    // Nearest by building setback; on a tie the narrower road (stricter plane).
+    const nearest = [...pub].sort((x, y) => x.buildingSetback! - y.buildingSetback! || x.row - y.row)[0];
+    const notes: string[] = [];
+    const cn = plot.cornerRoads;
+    if (corner && cn && cn.narrower === nearest.name) {
+      const w = road(cn.wider);
+      const why = !isPublic(w, assume) ? `${w.name} is not public` : !(w.row > nearest.row) ? `${w.name} is not wider` : !le(cn.buildingLengthAlongNarrower, corner.c.maxLengthAlongNarrower) ? `length along ${nearest.name} ${cn.buildingLengthAlongNarrower} m > ${corner.c.maxLengthAlongNarrower} m` : "";
+      if (!why) return { road: w, reason: "cl.46 corner", nearest, ignored, notes };
+      notes.push(`cl.46 not applied: ${why}`);
     }
-    if (!points.some((x) => x.height !== undefined)) add({ ruleId: p.rule.id, status: "not-evaluated", requirement: "no building height at a known distance", detail: points.length ? "limits only" : undefined });
-    for (const pt of points) {
-      const limit = heightLimit(row, pt.distance, p.c.slope);
-      if (p.rule.id === planes[0].rule.id) heightLimitAt.push({ distance: pt.distance, limit });
-      if (pt.height === undefined) continue;
-      if (pt.rooftopStructure && p.c.rooftopStructuresExcluded) {
-        add({ ruleId: p.rule.id, status: "not-evaluated", requirement: "rooftop structure excluded from building height (MR 68 cl.3)", detail: pt.label });
-        continue;
+    const fl = plot.flankingRoads;
+    if (flank && fl && fl.narrower === nearest.name) {
+      const w = road(fl.wider);
+      const why = !isPublic(w, assume) ? `${w.name} is not public` : !(w.row > nearest.row) ? `${w.name} is not wider` : !le(fl.spacing, flank.c.maxRoadSpacing) ? `roads ${fl.spacing} m apart > ${flank.c.maxRoadSpacing} m` : !le(fl.buildingWidthAlongWider, flank.c.maxWidthAlongWider) ? `width along ${w.name} ${fl.buildingWidthAlongWider} m > ${flank.c.maxWidthAlongWider} m` : "";
+      if (!why) return { road: w, reason: "cl.45 flanking roads", nearest, ignored, notes };
+      notes.push(`cl.45 not applied: ${why}`);
+    }
+    return { road: nearest, reason: "cl.44 nearest public road", nearest, ignored, notes };
+  };
+  const govs = cases.map((c) => ({ ...c, gov: govern(c.assume) }));
+  // Checklist entries for the declared road pairs: did they hand the plane over?
+  for (const [rule, pair, reason] of [[corner, plot.cornerRoads, "cl.46 corner"], [flank, plot.flankingRoads, "cl.45 flanking roads"]] as const) {
+    if (!rule || !pair || !planes.length) continue;
+    const lines = govs.map(({ label, gov }) => {
+      const pre = label ? `${label}: ` : "";
+      if ("error" in gov) return { applied: false, text: `${pre}${gov.error}` };
+      if (gov.reason === reason) return { applied: true, text: `${pre}${gov.nearest.name} is nearest; ${gov.road.name} governs` };
+      const note = gov.notes.find((n) => n.startsWith(reason.slice(0, 5)));
+      return { applied: false, text: `${pre}${note ?? `${pair.narrower} is not the nearest public road`}` };
+    });
+    add({
+      ruleId: rule.rule.id,
+      status: lines.some((l) => l.applied) ? "pass" : "not-evaluated",
+      requirement: `${pair.narrower} → ${pair.wider}: measure from the wider road when the conditions hold`,
+      detail: lines.map((l) => l.text).join(" | "),
+    });
+  }
+  for (const p of planes) {
+    // Per case: the governing road, the ROW used and the check for each point.
+    type PointCheck = { status: Status; limit?: number; text: string };
+    const perCase = govs.map(({ label, gov }) => {
+      if ("error" in gov) return { label, error: gov.error, checks: [] as PointCheck[] };
+      let row = gov.road.row;
+      let reason = gov.reason;
+      // BMA 2544 cl.49 para 2: within 100 m of a road ≥ 80 m wide with a
+      // ≥ 12 m access to it, the height is computed from that road's width.
+      if (p.rule.id === "bma2544.cl49" && wide && plot.wideRoad && le(wide.c.minRoadWidth, plot.wideRoad.row) && le(plot.wideRoad.distanceM, wide.c.withinM) && le(wide.c.minAccessWidth, plot.wideRoad.accessWidth)) {
+        row = plot.wideRoad.row;
+        reason = "BMA cl.49 para 2";
       }
+      heightPlane.push({ rule: p.rule.id, case: label, road: gov.road.name, row, reason, nearest: gov.nearest.name, ignoredNonPublic: gov.ignored });
+      const basis = `${gov.road.name} (ROW ${row} m; ${reason}${gov.notes.length ? `; ${gov.notes.join("; ")}` : ""})`;
+      const checks = points.map((pt): PointCheck => {
+        const d = pt.distances[gov.road.name];
+        if (d === undefined) return { status: "not-evaluated", text: `no distance from this point to ${gov.road.name}` };
+        const limit = heightLimit(row, d, p.c.slope);
+        if (p.rule.id === planes[0].rule.id) heightLimitAt.push({ case: label, road: gov.road.name, distance: d, limit, label: pt.label });
+        if (pt.height === undefined) return { status: "not-evaluated", limit, text: "limit only" };
+        if (pt.rooftopStructure && p.c.rooftopStructuresExcluded) return { status: "not-evaluated", limit, text: "rooftop structure excluded from building height (MR 68 cl.3)" };
+        return { status: le(pt.height, limit) ? "pass" : "fail", limit, text: `${p.c.slope} × (${row} + ${d}) from the opposite boundary of ${basis}` };
+      });
+      return { label, error: undefined, checks };
+    });
+    if (!points.some((x) => x.height !== undefined)) {
+      add({ ruleId: p.rule.id, status: "not-evaluated", requirement: "no building height at a known distance", detail: points.length ? "limits only" : undefined });
+      continue;
+    }
+    const errors = perCase.filter((c) => c.error);
+    if (errors.length) {
+      add({ ruleId: p.rule.id, status: "not-evaluated", requirement: "governing road", detail: errors.map((c) => `${c.label ? `${c.label}: ` : ""}${c.error}`).join("; ") });
+      continue;
+    }
+    points.forEach((pt, i) => {
+      if (pt.height === undefined) return;
+      const cs = perCase.map((c) => ({ label: c.label, ...c.checks[i] }));
+      const statuses = new Set(cs.map((c) => c.status));
+      const status: Status = statuses.size === 1 ? cs[0].status : statuses.has("not-evaluated") ? "not-evaluated" : "warning";
+      const limits = cs.map((c) => c.limit).filter((x): x is number => x !== undefined);
       add({
         ruleId: p.rule.id,
-        status: le(pt.height, limit) ? "pass" : "fail",
-        requirement: `height ≤ ${p.c.slope} × (ROW ${row} + ${pt.distance}) from the opposite boundary of ${basis}`,
-        required: limit,
+        status,
+        requirement: cs.map((c) => `${c.label ? `${c.label}: ` : ""}height ≤ ${c.limit ?? "?"} = ${c.text}${cs.length > 1 ? ` [${c.status}]` : ""}`).join(" | "),
+        required: limits.length ? Math.min(...limits) : undefined,
         actual: pt.height,
         sense: "max",
         detail: pt.label,
       });
-    }
-  }
-  // The literal "nearest public road" can be a narrow lane the consultants did
-  // not use; report its plane against the building height as a warning,
-  // unless cl.45 or cl.46 hands that lane over to the wider road.
-  const handedOver = new Set<number>();
-  if (flankApplies) handedOver.add(fl!.narrower);
-  if (cornerApplies) handedOver.add(cn!.narrower);
-  if (planes.length) {
-    for (const [i, r] of plot.roads.entries()) {
-      if (i === plot.heightRoad || handedOver.has(i) || r.buildingSetback === undefined) continue;
-      const limit = heightLimit(r.row, r.buildingSetback, slope);
-      if (limit + EPS < b.height) {
-        add({
-          ruleId: planes[0].rule.id,
-          status: "warning",
-          requirement: `plane from ${r.name} (ROW ${r.row} m, building ${r.buildingSetback} m back) would allow ${limit} m`,
-          required: limit,
-          actual: b.height,
-          detail: `governing road taken as ${hRoad.name}; see open ambiguity on "nearest road"`,
-        });
-      }
-    }
+    });
   }
 
   // ---- Binding constraint: the evaluated numeric check with the least slack ----
@@ -410,7 +445,7 @@ export function evaluate(plot: Plot, b: Building, bundle: Bundle, options: Optio
       minOpenSpace: Math.max(minOsr, minLand),
       minGreenArea: minGreen,
       greenAreaBasis,
-      heightPlane: { road: hRoad.name, row: hRoad.row, slope },
+      heightPlane,
       heightLimitAt,
       minBoundarySetback: setback?.c.min ?? 0,
       roadSetbacks,

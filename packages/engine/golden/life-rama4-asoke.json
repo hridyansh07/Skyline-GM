@@ -7,10 +7,10 @@
   "zone": "พ.3-27",
   "landArea": 8830,
   "roads": [
-   { "name": "Rama 4", "row": 30, "frontage": 12.19, "connectsToRow": 30, "buildingSetback": 60.59 },
-   { "name": "Soi Charoen Suk", "row": 3.5, "frontage": 0, "buildingSetback": 6.33 }
+   { "name": "Rama 4", "row": 30, "public": true, "frontage": 12.19, "connectsToRow": 30, "buildingSetback": 60.59 },
+   { "name": "Soi Charoen Suk", "row": 3.5, "public": "unknown", "frontage": 0, "buildingSetback": 6.33 }
   ],
-  "heightRoad": 0,
+  "cornerRoads": { "narrower": "Soi Charoen Suk", "wider": "Rama 4", "buildingLengthAlongNarrower": 55.32 },
   "stationDistanceM": 500
  },
  "building": {
@@ -25,9 +25,14 @@
   "minBoundarySetback": 6.33,
   "fireAccessWidth": 12,
   "frontOpenSpace": { "width": 12, "length": 57.0, "perimeter": 334.32 },
-  "heightPoints": [{ "label": "heli-deck level, wall nearest Rama 4", "distance": 60.59, "height": 136.35 }]
+  "heightPoints": [{ "label": "heli-deck level, wall nearest Rama 4", "distances": { "Rama 4": 60.59, "Soi Charoen Suk": 6.33 }, "height": 136.35 }]
  },
  "inputs": [
+  { "field": "plot.roads[0].public (Rama 4: listed under building height and public roads)", "cite": [{ "file": "eia-10223-report", "page": 336, "quote": "ความสูงอาคารกับถนน สาธารณะ" }] },
+  { "field": "plot.roads[1].public = unknown (the EIA never calls Soi Charoen Suk public or private; the district office certified its width)", "cite": [{ "file": "eia-10223-report", "page": 354, "quote": "เจริญสุข มีความกว้างเขตทาง 3.50 - 4.70 เมตร ตามเอกสารเลขที่ กท 7203/2062" }] },
+  { "field": "plot.cornerRoads (corner of Rama 4 and Soi Charoen Suk: the 12 m entrance strip on Rama 4 has the soi along one side)", "cite": [{ "file": "eia-10223-report", "page": 342, "quote": "ด้านที่ติดกับถนนซอยเจริญสุข จัดทํารั้วโปร่ง" }] },
+  { "field": "plot.cornerRoads.buildingLengthAlongNarrower = 55.32: the overall grid dimension T–A on the setback elevation (fig. 2.3-3), cut perpendicular to Rama 4. This is the grid length, an inference and not a consultant statement; faces beyond the end grid lines may add about 2–3 m", "cite": [{ "file": "eia-10223-report", "page": 337, "quote": "55.32" }, { "file": "eia-10223-report", "page": 337, "quote": "ภาพที่ 2.3-3 รูปด้านแสดงระยะถอยร่นของอาคาร" }] },
+  { "field": "heightPoints[0].distances['Soi Charoen Suk'] = 6.33: the east-wall setback, taken as the roof edge's distance to the soi (the soi forms only part of the east boundary, so this is a lower bound)", "cite": [{ "file": "eia-10223-report", "page": 338, "quote": "6.33 - 11.37 เมตร" }] },
   { "field": "plot.landArea", "cite": [{ "file": "eia-10223-report", "page": 328, "quote": "8,830.00 ตารางเมตร" }] },
   { "field": "plot.roads[0].row (Rama 4, district letter กท 7203/2062)", "cite": [{ "file": "eia-10223-report", "page": 342, "quote": "ประมาณ 30.00 เมตร" }] },
   { "field": "plot.roads[0].frontage", "cite": [{ "file": "eia-10223-report", "page": 342, "quote": "ติดถนนพระรามที่ 4 ยาว 12.19 เมตร" }] },
@@ -54,6 +59,8 @@
   { "quantity": "minGreenArea", "rule": "plan2556.cl20.p3.2.green", "expected": 1390.725, "tol": 0.0005, "cite": [{ "file": "eia-10223-report", "page": 329, "quote": "1,390.725" }] },
   { "quantity": "minOpenSpaceOsr", "rule": "plan2556.cl20.p3.2.osr", "expected": 3317.4675, "tol": 0.00005, "derived": "4.5% × 73,721.50 (the EIA gives the ratio, 8.39%, not the minimum)", "cite": [{ "file": "eia-10223-report", "page": 329, "quote": "(6,182.00 X 100)/73,721.50" }] },
   { "quantity": "minOpenSpaceLand", "rule": "bma2544.cl52.1", "expected": 2649, "tol": 0.005, "cite": [{ "file": "eia-10223-report", "page": 335, "quote": "2,649.00 ตารางเมตร" }] },
+  { "quantity": "governing:mr55.cl44", "rule": "mr55.cl46", "expected": "unknown roads as public: Rama 4 (cl.46 corner); unknown roads as not public: Rama 4 (cl.44 nearest public road)", "tol": 0, "cite": [], "derived": "engine-derived; the consultant cites only cl.44 and measures from Rama 4 (pdf 336)" },
+  { "quantity": "governing:bma2544.cl49", "rule": "bma2544.cl49", "expected": "unknown roads as public: Rama 4 (cl.46 corner); unknown roads as not public: Rama 4 (cl.44 nearest public road)", "tol": 0, "cite": [] },
   { "quantity": "heightLimitAt:60.59", "rule": "mr55.cl44", "expected": 181.18, "tol": 0.005, "cite": [{ "file": "eia-10223-report", "page": 336, "quote": "181.18 เมตร (90.59 เมตร X 2)" }] },
   { "quantity": "minBoundarySetback", "rule": "mr33.cl4", "expected": 6, "tol": 0, "cite": [{ "file": "eia-10223-report", "page": 338, "quote": "6.00 เมตร" }] },
   { "quantity": "frontage.minSide", "rule": "mr33.cl2", "expected": 12, "tol": 0, "cite": [{ "file": "eia-10223-report", "page": 342, "quote": "ยาวไม่น้อยกว่า 12.00 เมตร" }] },

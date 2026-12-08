@@ -19,9 +19,9 @@ import { evaluate } from "./evaluate.ts";
 import type { Building, Bundle, Limits, Options, Plot, Result } from "./types.ts";
 
 interface Expect {
-  quantity: string; // a Limits key, "heightLimitAt:<distance>", or "check:<ruleId>:<field>"
+  quantity: string; // a Limits key, "heightLimitAt:<distance>", "check:<ruleId>:<field>", or "governing:<ruleId>" (text)
   rule: string;
-  expected: number;
+  expected: number | string;
   tol: number;
   cite: Cite[];
   derived?: string; // how the expected value follows from the quoted figures, when not printed as such
@@ -38,6 +38,8 @@ interface Fixture {
   inputs?: { field: string; cite: Cite[]; note?: string }[];
   expect?: Expect[];
   failsOn?: string; // negative: the rule that must fail
+  warnsOn?: string; // negative: the rule that must give a warning and no fail
+  allowWarnings?: boolean; // positive: warnings do not fail the fixture
 }
 
 const GOLDEN_DIR = path.join(REPO_ROOT, "packages/engine/golden");
@@ -88,8 +90,16 @@ if (checkSources) {
 }
 
 // ---- 2/3. engine runs ----
-function quantity(res: Result, q: string): number | undefined {
-  if (q.startsWith("heightLimitAt:")) return res.limits.heightLimitAt.find((h) => h.distance === Number(q.split(":")[1]))?.limit;
+function quantity(res: Result, q: string): number | string | undefined {
+  if (q.startsWith("heightLimitAt:")) {
+    // Every public-status case must give the same limit at that distance.
+    const ls = [...new Set(res.limits.heightLimitAt.filter((h) => h.distance === Number(q.split(":")[1])).map((h) => h.limit))];
+    return ls.length === 1 ? ls[0] : undefined;
+  }
+  if (q.startsWith("governing:")) {
+    const rule = q.slice("governing:".length);
+    return res.limits.heightPlane.filter((h) => h.rule === rule).map((h) => `${h.case ? `${h.case}: ` : ""}${h.road} (${h.reason})`).join("; ");
+  }
   if (q.startsWith("check:")) {
     const [, rule, field] = q.split(":");
     const c = res.checks.find((x) => x.ruleId === rule && x[field as "required"] !== undefined);
@@ -105,14 +115,21 @@ const rows: string[][] = [];
 let pass = 0;
 let fail = 0;
 let gaps = 0;
-const fmt = (x: number | undefined) => (x === undefined ? "—" : Number.isInteger(x) ? String(x) : String(Math.round(x * 10000) / 10000));
+const fmt = (x: number | string | undefined) => (x === undefined ? "—" : typeof x === "string" ? x : Number.isInteger(x) ? String(x) : String(Math.round(x * 10000) / 10000));
 for (const fx of fixtures) {
   const res = evaluate(fx.plot, fx.building, bundle, fx.options);
   const fails = res.checks.filter((c) => c.status === "fail");
   if (fx.kind === "positive") {
-    const ok = fails.length === 0;
+    const warns = res.checks.filter((c) => c.status === "warning");
+    const ok = fails.length === 0 && (fx.allowWarnings || warns.length === 0);
     ok ? pass++ : fail++;
-    rows.push([fx.id, "all checks", "no fail", fails.length ? `fails: ${[...new Set(fails.map((c) => c.ruleId))].join(", ")}` : `0 fail, ${res.checks.filter((c) => c.status === "warning").length} warning`, ok ? "PASS" : "FAIL"]);
+    const got = fails.length ? `fails: ${[...new Set(fails.map((c) => c.ruleId))].join(", ")}` : warns.length ? `warnings: ${[...new Set(warns.map((c) => c.ruleId))].join(", ")}` : "0 fail, 0 warning";
+    rows.push([fx.id, "all checks", fx.allowWarnings ? "no fail" : "no fail, no warning", got, ok ? "PASS" : "FAIL"]);
+  } else if (fx.warnsOn) {
+    const onRule = res.checks.filter((c) => c.ruleId === fx.warnsOn);
+    const hit = onRule.some((c) => c.status === "warning") && !onRule.some((c) => c.status === "fail");
+    hit ? pass++ : fail++;
+    rows.push([fx.id, fx.warnsOn, "warning, no fail", onRule.map((c) => c.status).filter((x) => x !== "not-evaluated").join(", ") || "none", hit ? "PASS" : "FAIL"]);
   } else {
     const hit = fails.some((c) => c.ruleId === fx.failsOn);
     hit ? pass++ : fail++;
@@ -121,7 +138,7 @@ for (const fx of fixtures) {
   }
   for (const e of fx.expect ?? []) {
     const actual = quantity(res, e.quantity);
-    const within = actual !== undefined && Math.abs(actual - e.expected) <= e.tol + 1e-9;
+    const within = typeof e.expected === "string" ? actual === e.expected : typeof actual === "number" && Math.abs(actual - e.expected) <= e.tol + 1e-9;
     let result: string;
     if (e.gap) {
       gaps++;
@@ -132,7 +149,7 @@ for (const fx of fixtures) {
     }
     const src = e.cite.map((c) => `pdf ${c.page}`).join(", ");
     const basis = e.quantity === "minGreenArea" ? ` (${res.limits.greenAreaBasis})` : "";
-    rows.push([fx.id, e.rule, `${e.quantity} = ${fmt(e.expected)} ±${e.tol} (${src})`, fmt(actual) + basis, result]);
+    rows.push([fx.id, e.rule, `${e.quantity} = ${fmt(e.expected)}${typeof e.expected === "number" ? ` ±${e.tol}` : ""}${src ? ` (${src})` : ""}`, fmt(actual) + basis, result]);
   }
 }
 

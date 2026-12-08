@@ -96,28 +96,37 @@ export interface Bundle {
 
 // ---- Inputs ----
 
+// Whether a road is a public road (ถนนสาธารณะ). Only public roads set the
+// height plane; "unknown" roads are evaluated both ways.
+export type PublicStatus = true | false | "unknown";
+
 export interface Road {
-  name: string;
+  name: string; // unique within the plot; height points and road pairs refer to it
   row: number; // right-of-way width, m (law text governs; GIS can be wrong)
+  public: PublicStatus; // required, no default
   frontage: number; // length of the plot side on this road, m (0 if the plot does not touch it)
   connectsToRow?: number; // ROW of the other public road this one runs on to without a break
-  buildingSetback?: number; // building line to this road's boundary, m
+  buildingSetback?: number; // nearest building line to this road's near boundary, m; ranks roads for the height plane
 }
 
 export interface Plot {
   zone: string; // e.g. "พ.3-27"
   landArea: number; // m²
   roads: Road[];
-  heightRoad: number; // index into roads of the road the height plane is measured from
   stationDistanceM: number | null; // from the station platform edge (plan cl.37); null = no station
-  flankingRoads?: { narrower: number; wider: number; spacing: number; buildingWidthAlongWider: number };
-  cornerRoads?: { narrower: number; wider: number; buildingLengthAlongNarrower: number };
+  // MR 55 cl.45: the building stands between two unequal public roads.
+  flankingRoads?: { narrower: string; wider: string; spacing: number; buildingWidthAlongWider: number };
+  // MR 55 cl.46: the building stands at the corner of two unequal public roads.
+  cornerRoads?: { narrower: string; wider: string; buildingLengthAlongNarrower: number };
   wideRoad?: { row: number; distanceM: number; accessWidth: number }; // BMA 2544 cl.49 para 2
 }
 
 export interface HeightPoint {
   label?: string;
-  distance: number; // horizontal distance from the point to the height road's near boundary, m
+  // Horizontal distance from the point to each road's near boundary, m, keyed
+  // by road name. The engine picks the governing road; a point without a
+  // distance to it is reported as not evaluated, never guessed.
+  distances: Record<string, number>;
   height?: number; // above road or ground level, m; omit to get the limit only
   rooftopStructure?: boolean; // a separate structure on the roof (MR 68 cl.3)
 }
@@ -173,12 +182,25 @@ export interface Limits {
   minOpenSpace: number;
   minGreenArea: number; // on the floor area `greenAreaBasis` names
   greenAreaBasis: GreenAreaBasis;
-  heightPlane: { road: string; row: number; slope: number };
-  heightLimitAt: { distance: number; limit: number }[];
+  heightPlane: HeightPlaneCase[]; // one per plane rule and public-status case
+  heightLimitAt: { case: string; road: string; distance: number; limit: number; label?: string }[]; // MR 55 cl.44 plane at each height point
   minBoundarySetback: number;
   roadSetbacks: { road: string; required: number; measuredFrom: "boundary" | "centre" }[];
   frontage: { minSide: number; minRow: number; connectMinRow: number; accessStrip: number } | null;
   frontOpenSpace: { minWidth: number; minLength: number } | null;
+}
+
+export type GoverningReason = "cl.44 nearest public road" | "cl.45 flanking roads" | "cl.46 corner" | "BMA cl.49 para 2";
+
+// The road a plane rule measures from, as the engine derives it.
+export interface HeightPlaneCase {
+  rule: string; // mr55.cl44 or bma2544.cl49
+  case: string; // "" without unknown roads; else "unknown roads as public" / "unknown roads as not public"
+  road: string; // governing road (its opposite boundary is the baseline)
+  row: number; // ROW used (cl.49 para 2 substitutes the wide road's)
+  reason: GoverningReason;
+  nearest: string; // nearest public road, before cl.45/46
+  ignoredNonPublic: string[];
 }
 
 export interface Result {

@@ -16,8 +16,15 @@ Targets: 181.18 (consultant's stated limit; eia-10223 p.336).
 
 Literally nearest road that is public or may be: Soi Charoen Suk (ซอยเจริญสุข) (public status unclear), 6.33 m from the building.
 
+Governing road derived by the engine (golden fixture `life-rama4-asoke`):
+
+- mr55.cl44, unknown roads as public: **Rama 4** (cl.46 corner; nearest public road Soi Charoen Suk)
+- mr55.cl44, unknown roads as not public: **Rama 4** (cl.44 nearest public road; nearest public road Rama 4; ignored as not public: Soi Charoen Suk)
+- bma2544.cl49, unknown roads as public: **Rama 4** (cl.46 corner; nearest public road Soi Charoen Suk)
+- bma2544.cl49, unknown roads as not public: **Rama 4** (cl.44 nearest public road; nearest public road Rama 4; ignored as not public: Soi Charoen Suk)
+
 - Rama 4 (ถนนพระรามที่ 4), wall nearest Rama 4: The plot touches Rama 4 only along a 12.19 m access strip (pdf 342), so the tower is 60.59 m back.
-- Soi Charoen Suk (ซอยเจริญสุข), east wall (6.33–11.37 m from the east boundary, which the soi forms only in part): Literally nearer than Rama 4. The east-wall distance is to the plot boundary; where the soi meets that boundary is not given, so 6.33 is a lower bound.
+- Soi Charoen Suk (ซอยเจริญสุข), east wall (6.33–11.37 m from the east boundary, which the soi forms only in part): Literally nearer than Rama 4. The east-wall distance is to the plot boundary; where the soi meets that boundary is not given, so 6.33 is a lower bound. The plot is on the Rama 4 / Soi Charoen Suk corner (pdf 342), and the building's grid length along the soi is 55.32 m (fig. 2.3-3, pdf 337; an inference, not a consultant statement), so if the soi is public, cl.46 hands it over to Rama 4.
 - Khlong Toei strip (คลองเตย, no longer a canal), west wall: 23–24 m wide on the land map. Recorded because it is nearer than Rama 4; it gives no plane.
 
 ## Knightsbridge Prime Onnut (EIA 8058)
@@ -33,9 +40,14 @@ Targets: 124.54 (fixture value 2 × (21.47 + 40.80); the EIA prints no numeric l
 
 Literally nearest road that is public or may be: Soi Mae Thongkham (ซอยแม่ทองคำ, dead end) (public), 6.1 m from the building.
 
+Governing road derived by the engine (golden fixture `knightsbridge-prime-onnut`):
+
+- mr55.cl44: **Sukhumvit 77 (On Nut)** (cl.46 corner; nearest public road Soi Mae Thongkham)
+- bma2544.cl49: **Sukhumvit 77 (On Nut)** (cl.46 corner; nearest public road Soi Mae Thongkham)
+
 - Sukhumvit 77 / On Nut (ซอยสุขุมวิท 77), setback at section A on the site plan (fig. 2.5-4): Drawing dimension 'ระยะ SETBACK = 43.04' from the Sukhumvit 77 boundary; both OCR scales read '= 43.04' (the label itself OCRs differently at each scale, so only the number is quoted). The section (fig. 2.5-3, pdf 211) shows the 1:2 line but no numeric limit.
 - Sukhumvit 77 at the GIS ROW, building line, narrowest point: ROW 23 m is the BMA ROAD_BMA GIS value (research/reference-buildings.md), not an EIA figure; the EIA measures 21.47–21.60 m.
-- Soi Mae Thongkham (ซอยแม่ทองคำ, dead end), east building line: Literally the nearest public road. The consultant measures from Sukhumvit 77 instead; MR 55 cl.46 (corner of unequal roads, building ≤ 60 m along the narrower: 59.90 m, pdf 221) would allow that.
+- Soi Mae Thongkham (ซอยแม่ทองคำ, dead end), east building line: Literally the nearest public road. MR 55 cl.46 (corner of unequal roads, building ≤ 60 m along the narrower: 59.90 m, pdf 221) hands it over to Sukhumvit 77, which the consultant uses.
 
 ## Niche Pride Taopoon-Interchange (EIA 8134, scanned: OCR at 2x and 3x)
 
@@ -48,6 +60,11 @@ Targets: 87.24 (consultant's stated limit at floor 24; eia-8134 p.300).
 | MRT Purple Line, Tao Poon station land | no: railway/station land on the west and part of the north side; not a road | not a road | west side | not given | — | — | — | eia-8134 p.246, eia-8134 p.300 |
 
 Literally nearest road that is public or may be: Pracharat Sai 2 (ถนนประชาราษฎร์สาย 2) (public), 12.51 m from the building.
+
+Governing road derived by the engine (golden fixture `niche-pride-taopoon`):
+
+- mr55.cl44: **Pracharat Sai 2** (cl.44 nearest public road; nearest public road Pracharat Sai 2)
+- bma2544.cl49: **Pracharat Sai 2** (cl.44 nearest public road; nearest public road Pracharat Sai 2)
 
 - Pracharat Sai 2 (ถนนประชาราษฎร์สาย 2), 38-storey tower at floor 24 (+77.40), where it steps back: The EIA gives the distance to the opposite boundary (43.62 m) directly. It applies the plane only to the part of the plot that fronts the road (north side, east part).
 - Pracharat Sai 2 (ถนนประชาราษฎร์สาย 2), 38-storey building, nearest point to the road boundary: Same road, nearer point of the same building (its height there is not stated); shows that the governing point matters as much as the road.
