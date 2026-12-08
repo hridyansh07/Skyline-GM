@@ -15,8 +15,8 @@ import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { REPO_ROOT } from "../../rules/src/text.ts";
 import { type Cite, findQuote } from "./sources.ts";
-import { evaluate } from "./evaluate.ts";
-import type { Building, Bundle, Limits, Options, Plot, Result } from "./types.ts";
+import { evaluate } from "../../sdk/src/evaluate.ts";
+import type { Building, Bundle, Limits, Options, Plot, Result } from "../../sdk/src/types.ts";
 
 interface Expect {
   quantity: string; // a Limits key, "heightLimitAt:<distance>", "check:<ruleId>:<field>", or "governing:<ruleId>" (text)

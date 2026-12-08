@@ -10,9 +10,9 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { REPO_ROOT } from "../../rules/src/text.ts";
-import { evaluate, heightLimit } from "./evaluate.ts";
+import { evaluate, heightLimit } from "../../sdk/src/evaluate.ts";
 import { type Cite, findQuote } from "./sources.ts";
-import type { Bundle } from "./types.ts";
+import type { Bundle } from "../../sdk/src/types.ts";
 
 interface RoadRow {
   name: string;
