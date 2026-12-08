@@ -1,6 +1,6 @@
 {
  "id": "bkk-2556-bma2569-p3",
- "version": "1.2.0",
+ "version": "1.2.1",
  "zone": "พ.3",
  "title": "Bangkok Comprehensive Plan 2556 as amended by BMA Ordinance 2569, zone พ.3 (commercial), with the building-control layers MR 33/50, MR 55/68 and BMA Building Control Ordinance 2544",
  "inForceFrom": "2026-03-14",
@@ -1874,7 +1874,8 @@
     "authoritative": false
    },
    "notes": [
-    "OPEN QUESTION: BMA 2544 cl.49 has no such paragraph; the engine applies the exclusion to MR 55 cl.44 only."
+    "OPEN QUESTION (Q1, default kept): BMA 2544 cl.49 has no such paragraph; the engine applies the exclusion to MR 55 cl.44 only, so BMA cl.49 still checks rooftop structures and the stricter result binds.",
+    "The s.10(1) reasoning recorded on bma2544.cl49 (BMA 2544 adds detail to MR 55 and cannot conflict with it) bears on this question: on that reading cl.49 would also honour the MR 68 exclusion. Left for the user to decide; the behaviour is unchanged."
    ]
   },
   {
@@ -1978,7 +1979,12 @@
    "gloss": {
     "en": "The height of a building at any point may not exceed twice the horizontal distance from that point, measured perpendicular to the opposite side of the public road nearest the building.",
     "authoritative": false
-   }
+   },
+   "notes": [
+    "Read subject to MR 55 cl.45 and cl.46 (decided 2026-12-08). BCA s.10, as rewritten by BCA (No. 2) 2535 s.3 (bca2535, OCR at 2x and 3x, pdf 2): once a Ministerial Regulation covers a matter, a local ordinance may only '(๑) … กำหนดรายละเอียดในเรื่องนั้นเพิ่มเติมจากที่กำหนดไว้ในกฎกระทรวงโดยไม่ขัดหรือแย้งกับกฎกระทรวงดังกล่าว', or '(๒) … ขัดหรือแย้งกับกฎกระทรวง' with effect only 'เมื่อได้รับความเห็นชอบจากคณะกรรมการควบคุมอาคารและได้รับอนุมัติจากรัฐมนตรี'.",
+    "BMA 2544 is a s.10(1) ordinance. Its preamble (bma-bco-2544 pdf 1, printed ๑๘) cites ss.9 and 10 of the Act and 'โดยความเห็นชอบของสภากรุงเทพมหานคร' only, with no Building Control Committee consent or Minister approval; its explanatory note (pdf 82, printed ๙๙) names 'มาตรา ๑๐ (๑)' explicitly (both OCR scales). It therefore adds detail to MR 55 and cannot displace it.",
+    "Consequence: cl.49 has no corner or flanking clause of its own, so where MR 55 cl.45/46 hands the plane to the wider road, the wider road governs for cl.49 too. The engine derives one governing road for both rules. The Knightsbridge (cl.46, 59.90 m) and Life (cl.46, 55.32 m if Soi Charoen Suk is public) approvals are consistent with this."
+   ]
   },
   {
    "id": "bma2544.cl49.p2",
