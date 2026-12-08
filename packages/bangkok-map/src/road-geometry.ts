@@ -1,3 +1,5 @@
+import type Feature from "ol/Feature.js";
+import type LineString from "ol/geom/LineString.js";
 import type Polygon from "ol/geom/Polygon.js";
 import { point, type EN } from "./context";
 
@@ -29,6 +31,36 @@ export function distanceToSegment(p: EN, s: Segment) {
   const t = clamp(dot(delta(p, s.a), s.direction), s.length);
   return Math.hypot(...delta(p, add(s.a, s.direction, t)));
 }
+
+export function centerline({ feature }: { feature: Feature }) {
+  const id = String(feature.getId());
+  const name = (feature.get("name") as string | null)?.trim();
+  const geometry = feature.getGeometry() as LineString;
+  const pieces = segments(geometry.getCoordinates());
+  const width = feature.get("width_m") as number | null;
+  const rowEdges = feature.get("row_edges") as [EN, EN] | null;
+  let offsets: EN | null = null;
+  if (rowEdges && width !== null) {
+    const [a, b] = rowEdges;
+    const mid: EN = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    const s = pieces.reduce((x, y) => (distanceToSegment(mid, x) < distanceToSegment(mid, y) ? x : y));
+    const n = left(s.direction);
+    const spans = [dot(delta(a, s.a), n), dot(delta(b, s.a), n)];
+    offsets = [Math.max(0, ...spans), Math.max(0, ...spans.map((v) => -v))];
+  }
+  return {
+    id,
+    key: name || id.slice(0, id.lastIndexOf("-")),
+    name: name || id,
+    geometry,
+    segments: pieces,
+    width,
+    bmaWidth: feature.get("bma_width_m") as number | null,
+    offsets,
+  };
+}
+
+export type Centerline = ReturnType<typeof centerline>;
 
 export function segmentDistance(a: Segment, b: Segment) {
   const perpendicular = left(b.direction);
@@ -104,6 +136,26 @@ export function frontageContact(plot: PlotEdge, centre: Segment, offsets: EN, to
   if (dot(delta(centreAt, at), plot.outward) < -0.05) return;
   const onRoad = (t: number) => add(near.a, near.direction, clamp(along[0] + along[1] * t, near.length));
   return { plot, road: segment(onRoad(lo), onRoad(hi)), start: plot.start + lo, end: plot.start + hi };
+}
+
+export function roadContacts({ edges, line, offsets = line.offsets }: { edges: PlotEdge[]; line: Centerline; offsets?: EN | null }) {
+  const searchHalf = (line.bmaWidth ?? 0) / 2;
+  const contacts: Contact[] = [];
+  for (const edge of edges)
+    for (const s of line.segments) {
+      const contact = frontageContact(edge, s, offsets ?? [searchHalf, searchHalf], offsets || searchHalf ? edgeTolerance : edgeTolerance + 1);
+      if (contact) contacts.push(contact);
+    }
+  return contacts;
+}
+
+export function cornerContact({ a, b, perimeter }: { a: Contact; b: Contact; perimeter: number }) {
+  const endpointGaps = [Math.abs(a.start - b.end), Math.abs(a.end - b.start)];
+  return (
+    Math.abs(dot(a.plot.outward, b.plot.outward)) <= alignment &&
+    endpointGaps.some((gap) => Math.min(gap, perimeter - gap) <= edgeTolerance * 2) &&
+    segmentDistance(a.road, b.road) <= edgeTolerance * 2
+  );
 }
 
 export function continuousFrontage(contacts: Contact[], perimeter: number) {

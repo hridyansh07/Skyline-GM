@@ -4,7 +4,8 @@ import type Feature from "ol/Feature.js";
 import type { Evaluation } from "@gm-bangkok/sdk";
 import clip, { type Polygon as Rings } from "polygon-clipping";
 import { point, vertex, type EN } from "./context";
-import type { BuildingType, FarBonus, PlanRevision, RowSource, ZoneCode } from "./enums";
+import type { BuildingType, FarBonus, MapMode, PlanRevision, RowSource, ZoneCode } from "./enums";
+import type { FootprintDefinition } from "./plot-selection";
 import type { Design, PlotOverrides, PlotSdkAdapter } from "./plot-sdk";
 
 export interface RoadReference {
@@ -13,10 +14,12 @@ export interface RoadReference {
   direction: EN;
 }
 
+export type PlotDefinition = FootprintDefinition | { method: MapMode.Grid; precisionM: number };
+
 export interface PlotInput {
   plan_revision: PlanRevision;
   zone_code: ZoneCode | null;
-  building_type: BuildingType;
+  building_type: BuildingType | null;
   bonus_flags: FarBonus[];
   plot_utm: EN[];
   plot_area_m2: number;
@@ -26,6 +29,7 @@ export interface PlotInput {
   road_reference: RoadReference | null;
   transit_dist_m: number | null;
   canal_dist_m: number | null;
+  definition?: PlotDefinition;
   sdk: {
     preview: ReturnType<PlotSdkAdapter["derive"]>;
     evaluate(options: { design: Design; overrides?: PlotOverrides }): Promise<ReturnType<PlotSdkAdapter["build"]> & { evaluation: Evaluation }>;

@@ -375,6 +375,7 @@ h1 span {
 }
 .tools {
   display: flex;
+  flex-wrap: wrap;
   gap: 5px;
 }
 .hint {
@@ -382,6 +383,31 @@ h1 span {
   margin: 8px 0;
   color: #485c55;
   font-size: 12px;
+}
+.hint[data-error] {
+  color: #8c3024;
+  background: #f8e6db;
+  border-left: 3px solid #ae3027;
+  padding: 6px 8px;
+}
+#grid-spacing {
+  margin: 0 0 8px;
+}
+#adjacent-road-count {
+  font-size: 15px;
+  margin: 4px 0 0;
+}
+#adjacent-road-list {
+  font-size: 13px;
+  margin: 4px 0 8px;
+  padding-left: 18px;
+}
+#adjacent-road-list li::marker {
+  color: #b34e28;
+}
+#corner-roads {
+  color: #7f3e24;
+  font-weight: 650;
 }
 .metrics {
   display: grid;

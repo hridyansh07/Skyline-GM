@@ -80,6 +80,8 @@ export enum RowSource {
 }
 
 export enum MapMode {
+  Chain = "chain",
+  Grid = "grid",
   Draw = "draw",
   Edit = "edit",
   Road = "road",

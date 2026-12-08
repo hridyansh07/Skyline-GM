@@ -7,6 +7,7 @@ import View from "ol/View.js";
 import { defaults as controls, ScaleLine } from "ol/control.js";
 import { platformModifierKeyOnly } from "ol/events/condition.js";
 import { extend } from "ol/extent.js";
+import LineString from "ol/geom/LineString.js";
 import Polygon from "ol/geom/Polygon.js";
 import type MultiPolygon from "ol/geom/MultiPolygon.js";
 import type Point from "ol/geom/Point.js";
@@ -19,10 +20,12 @@ import { Fill, Stroke, Style } from "ol/style.js";
 import { point, projection, readContext, type EN } from "./context";
 import { BuildingType, CanalUse, FarBonus, FeatureKind, HeightSource, MapMode, Overlay, RowSource, enumValues } from "./enums";
 import { mapOverlays } from "./layers";
-import { inZone, isValid, roadReference, waterDistance, type PlotInput } from "./plot";
+import { inZone, isValid, roadReference, waterDistance, type PlotDefinition, type PlotInput } from "./plot";
+import { gridMinResolution, gridPrecisionM, gridStep, PlotGrid } from "./plot-grid";
+import { FootprintChain } from "./plot-selection";
 import { PlotSdkAdapter } from "./plot-sdk";
 import { loadRules } from "./rules";
-import { parseChoice, parseContext, parseManifest } from "./validate";
+import { parseChoice, parseContext, parseManifest, ValidationError } from "./validate";
 import bundle from "virtual:rule-bundle";
 
 const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -35,8 +38,12 @@ const shadowTime = el<HTMLInputElement>("shadow-time");
 const shadowClock = el("shadow-clock");
 const hint = el("hint");
 const clear = el<HTMLButtonElement>("clear");
+const undo = el<HTMLButtonElement>("undo-plot");
+const gridSpacing = el("grid-spacing");
 const override = el<HTMLInputElement>("row-override");
 const modes: { [M in MapMode]: HTMLButtonElement } = {
+  [MapMode.Chain]: el<HTMLButtonElement>("chain"),
+  [MapMode.Grid]: el<HTMLButtonElement>("grid"),
   [MapMode.Draw]: el<HTMLButtonElement>("draw"),
   [MapMode.Edit]: el<HTMLButtonElement>("edit"),
   [MapMode.Road]: el<HTMLButtonElement>("road"),
@@ -72,6 +79,7 @@ const palette = {
   water: paint("#9dbfc5", "#83aab1", 1),
   selected: paint("#0f706d35", "#07615c", 3),
   invalid: paint("#cc593b38", "#ae3027", 3),
+  rejected: new Style({ fill: new Fill({ color: "#cc593b38" }), stroke: new Stroke({ color: "#ae3027", width: 2.5, lineDash: [6, 4] }) }),
   road: paint("transparent", "#a6ada26b", 1),
   facing: paint("transparent", "#d85e30", 5),
 };
@@ -136,18 +144,25 @@ async function start() {
   }
   el("back-to-study").onclick = closeLandmark;
   const plotStore = new VectorSource<Feature<Polygon>>({ wrapX: false });
+  const frontage = new VectorSource<Feature<LineString>>({ wrapX: false });
+  const rejected = new Feature<Polygon>();
+  const grid = new PlotGrid();
+  const chain = new FootprintChain({ roads, surfaces });
+  let definition: PlotDefinition | undefined;
   let selectedRoad: Feature | undefined;
   let mode: MapMode | undefined;
   let payload: PlotInput | null = null;
   const plotLayer = new VectorLayer({ source: plotStore, style: (f) => (f.get("invalid") ? palette.invalid : palette.selected) });
   const roadLayer = new VectorLayer({ source: roads, style: (f) => (f === selectedRoad ? palette.facing : mode === MapMode.Road ? palette.road : undefined) });
   const coverage = extend(extend(buildings.getExtent()!, surfaces.getExtent()!), water.getExtent()!);
+  const mapMaxResolution = 18;
+  const normalMaxZoom = Math.log2(mapMaxResolution / 0.08);
   const view = new View({
     projection: projection(),
     center: context.anchors[0].en,
     resolution: 2,
-    minResolution: 0.08,
-    maxResolution: 18,
+    maxZoom: normalMaxZoom,
+    maxResolution: mapMaxResolution,
     extent: coverage,
     smoothExtentConstraint: false,
     smoothResolutionConstraint: false,
@@ -164,7 +179,11 @@ async function start() {
       new VectorLayer({ source: buildings, style: palette.building }),
       overlays.radius,
       roadLayer,
+      grid.dots,
+      new VectorLayer({ source: new VectorSource({ features: [rejected], wrapX: false }), style: palette.rejected }),
       plotLayer,
+      new VectorLayer({ source: frontage, style: palette.facing }),
+      grid.sketch,
       overlays.roadNames,
       overlays.landmarks,
       overlays.mrt,
@@ -182,27 +201,64 @@ async function start() {
   const snap = new Snap({ source: trace, pixelTolerance: 9, edge: true, vertex: true });
   map.addInteraction(snap);
 
+  function say(text: string, error = false) {
+    hint.toggleAttribute("data-error", error);
+    hint.textContent = text;
+  }
+
+  function syncTools() {
+    const mapHidden = Boolean(mapElement.hidden);
+    const plot = plotStore.getFeatures()[0]?.getGeometry();
+    const drafting = mode === MapMode.Grid && grid.size > 0;
+    modes[MapMode.Chain].disabled = modes[MapMode.Grid].disabled = modes[MapMode.Draw].disabled = mapHidden;
+    modes[MapMode.Edit].disabled = mapHidden || !plot || !!definition;
+    modes[MapMode.Road].disabled = mapHidden || !plot || !!definition || !isValid(plot);
+    clear.disabled = mapHidden || (!plot && !drafting);
+    undo.hidden = mapHidden || (mode !== MapMode.Chain && mode !== MapMode.Grid);
+    undo.disabled = !(drafting || (mode === MapMode.Chain && chain.current));
+    gridSpacing.hidden = mapHidden || mode !== MapMode.Grid;
+    if (!gridSpacing.hidden) {
+      const step = gridStep({ resolution: view.getResolution()! });
+      gridSpacing.textContent = `${step} m between dots${grid.size ? ` · ${grid.size} vertices` : ""} · Zoom in for finer spacing (down to 1 mm).`;
+    }
+  }
+
   function setMode(next?: typeof mode) {
+    if (mode === MapMode.Grid && next !== mode) {
+      grid.reset();
+      view.setMaxZoom(normalMaxZoom);
+    } else if (mode !== MapMode.Grid && next === MapMode.Grid) {
+      view.setMaxZoom(Math.ceil(Math.log2(mapMaxResolution / gridMinResolution)));
+    }
     mode = next;
+    rejected.setGeometry(undefined);
     draw.setActive(mode === MapMode.Draw);
     modify.setActive(mode === MapMode.Edit);
     snap.setActive(mode === MapMode.Draw || mode === MapMode.Edit);
+    grid.dots.setVisible(mode === MapMode.Grid);
+    grid.sketch.setVisible(mode === MapMode.Grid);
     roadLayer.changed();
     for (const name of enumValues(MapMode)) modes[name].setAttribute("aria-pressed", String(mode === name));
-    hint.textContent =
+    say(
       mode === MapMode.Draw
         ? "Click vertices; click the first point to close. Ctrl/⌘-click to trace an outline."
         : mode === MapMode.Edit
           ? "Drag an edge or vertex to edit. Alt-click a vertex to remove it."
           : mode === MapMode.Road
             ? "Click the road centreline your plot faces."
-            : "Draw a plot inside the orange zone to begin.";
+            : mode === MapMode.Chain
+              ? "Click adjoining building footprints. The map has no legal parcel boundaries."
+              : mode === MapMode.Grid
+                ? "Click dots in order, then click the first dot to close. The grid ignores mapped features."
+                : "Choose a map tool to define a plot.",
+    );
+    syncTools();
   }
 
   function update() {
     const plotFeature = plotStore.getFeatures()[0];
     const plot = plotFeature?.getGeometry();
-    const valid = !!plot && isValid(plot);
+    const valid = !!plot && (!!definition || isValid(plot));
     plotFeature?.set("invalid", !valid);
     const scoped = valid && inZone({ plot, zone: zoneGeometry! });
     const measured = selectedRoad?.get("width_m") as number | null | undefined;
@@ -234,20 +290,22 @@ async function start() {
         canal = canal === null ? distance : Math.min(canal, distance);
       }
     }
-    el("area").textContent = valid ? `${display.format(plot.getArea())} m²` : plot ? "Invalid plot" : "—";
+    el("area").textContent = valid
+      ? `${plot.getArea() < 0.1 ? plot.getArea().toPrecision(3) : display.format(plot.getArea())} m²`
+      : plot
+        ? "Invalid plot"
+        : "—";
     el("zone").textContent = scoped ? context.zoneCode : valid ? "Outside / crosses boundary" : "—";
     el("transit").textContent = transit === null ? "—" : `${display.format(transit)} m`;
     el("canal").textContent = canal === null ? "—" : `${display.format(canal)} m`;
-    const mapHidden = Boolean(mapElement.hidden); // boolean | "until-found" in the DOM types
-    modes[MapMode.Draw].disabled = mapHidden;
-    modes[MapMode.Edit].disabled = mapHidden || !plot;
-    modes[MapMode.Road].disabled = mapHidden || !valid;
-    clear.disabled = mapHidden || !plot;
+    syncTools();
 
-    const buildingType = parseChoice({ path: "#building", value: el<HTMLSelectElement>("building").value, values: enumValues(BuildingType) });
+    const buildingType = definition
+      ? null
+      : parseChoice({ path: "#building", value: el<HTMLSelectElement>("building").value, values: enumValues(BuildingType) });
     const roadId = selectedRoad ? String(selectedRoad.getId()) : null;
     let sdk: PlotInput["sdk"] = null;
-    if (scoped) {
+    if (scoped && buildingType !== null) {
       // Capture this draw/edit so a later design request cannot evaluate a different plot.
       const polygon = plot.clone();
       const roadOverrides = roadId ? { [roadId]: hasOverride ? { row: manual } : { include: true } } : {};
@@ -267,9 +325,9 @@ async function start() {
           plan_revision: context.planRevision,
           zone_code: scoped ? context.zoneCode : null,
           building_type: buildingType,
-          bonus_flags: [...bonusInputs]
-            .filter((i) => i.checked)
-            .map((i) => parseChoice({ path: "#far-bonuses", value: i.value, values: enumValues(FarBonus) })),
+          bonus_flags: definition
+            ? []
+            : [...bonusInputs].filter((i) => i.checked).map((i) => parseChoice({ path: "#far-bonuses", value: i.value, values: enumValues(FarBonus) })),
           plot_utm: plot.getCoordinates()[0] as EN[],
           plot_area_m2: plot.getArea(),
           facing_road_id: roadId,
@@ -278,17 +336,57 @@ async function start() {
           road_reference: selectedRoad && row !== null ? roadReference({ road: selectedRoad, plot, width: row }) : null,
           transit_dist_m: transit,
           canal_dist_m: canal,
+          ...(definition && { definition: structuredClone(definition) }),
           sdk,
         }
       : null;
     mapElement.dispatchEvent(new CustomEvent<PlotInput | null>("plot-input", { detail: payload }));
   }
 
+  function describePlot() {
+    el("definition-details").hidden = !definition;
+    el("legacy-plot-fields").hidden = !!definition;
+    el("adjacent-roads").hidden = definition?.method !== MapMode.Chain;
+    frontage.clear();
+    if (definition?.method === MapMode.Chain) {
+      const { footprintIds, roads, cornerPairs } = definition;
+      el("definition-summary").textContent = `${footprintIds.length} ${footprintIds.length === 1 ? "footprint" : "footprints"} selected`;
+      el("adjacent-road-count").textContent = roads.length ? `Adjacent roads · ${roads.length}` : "No mapped frontage found";
+      const items = roads.map(({ name, frontageM, nearEdges }) => {
+        const item = document.createElement("li");
+        item.textContent = `${name} · ${measurement.format(frontageM)} m frontage`;
+        frontage.addFeatures(nearEdges.map((line) => new Feature(new LineString(line))));
+        return item;
+      });
+      el("adjacent-road-list").replaceChildren(...items);
+      const names = new globalThis.Map(roads.map(({ id, name }) => [id, name]));
+      el("corner-roads").textContent = cornerPairs.length ? `Corner: ${cornerPairs.map(([a, b]) => `${names.get(a)} + ${names.get(b)}`).join("; ")}` : "";
+    } else if (definition?.method === MapMode.Grid) {
+      el("definition-summary").textContent = "Dot-grid plot · geometry only";
+    }
+  }
+
+  function replacePlot({ polygon, source }: { polygon?: Polygon; source?: PlotDefinition }) {
+    definition = source;
+    selectedRoad = undefined;
+    override.value = "";
+    roadLayer.changed();
+    plotStore.clear();
+    if (polygon) plotStore.addFeature(new Feature(polygon));
+    describePlot();
+    update();
+  }
+
   setMode();
-  modes[MapMode.Draw].disabled = false;
   skylineButton.disabled = false;
   for (const name of enumValues(MapMode)) modes[name].onclick = () => setMode(name);
+  draw.on("drawend", () => {
+    chain.clear();
+    definition = undefined;
+    describePlot();
+  });
   plotStore.on("addfeature", (e) => {
+    if (definition) return;
     for (const old of plotStore.getFeatures()) if (old !== e.feature) plotStore.removeFeature(old);
     selectedRoad = undefined;
     override.value = "";
@@ -300,6 +398,56 @@ async function start() {
     override.value = "";
     roadLayer.changed();
     update();
+  });
+  map.on("pointermove", (e) => {
+    if (mode === MapMode.Grid && !e.dragging) grid.preview({ coordinate: point(e.coordinate), resolution: view.getResolution()! });
+  });
+  mapElement.addEventListener("pointerleave", () => {
+    if (mode === MapMode.Grid) grid.clearPreview();
+  });
+  // A rapid second click is another vertex/footprint in these tools, not a zoom.
+  map.on("dblclick", () => mode !== MapMode.Chain && mode !== MapMode.Grid);
+  map.on("click", (e) => {
+    if (mode === MapMode.Chain || mode === MapMode.Grid) {
+      let attempted: Polygon | undefined;
+      try {
+        const coordinate = point(e.coordinate);
+        if (mode === MapMode.Chain) {
+          rejected.setGeometry(undefined);
+          const area = (f: Feature) => (f.getGeometry() as Polygon).getArea();
+          const footprint = buildings
+            .getFeaturesAtCoordinate(coordinate)
+            .sort((a, b) => area(a) - area(b) || String(a.getId()).localeCompare(String(b.getId())))[0];
+          if (!footprint) {
+            say("No footprint here. Click inside a grey building outline.", true);
+            return;
+          }
+          attempted = footprint.getGeometry() as Polygon;
+          const previous = chain.current;
+          const selection = chain.add({ feature: footprint });
+          if (selection !== previous) replacePlot({ polygon: selection.polygon, source: selection.definition });
+          say(
+            selection === previous
+              ? "That footprint is already selected. Click a touching footprint or undo the last addition."
+              : "Click a touching footprint to extend the outline, or undo the last addition.",
+          );
+        } else {
+          const polygon = grid.add({ coordinate, resolution: view.getResolution()! });
+          if (polygon) {
+            chain.clear();
+            replacePlot({ polygon, source: { method: MapMode.Grid, precisionM: gridPrecisionM } });
+            say("Plot closed. Start another outline or clear this plot.");
+          } else {
+            say("Click the next dot, or click the first dot to close.");
+            syncTools();
+          }
+        }
+      } catch (error) {
+        if (!(error instanceof ValidationError)) throw error;
+        if (attempted) rejected.setGeometry(attempted);
+        say(error.issues[0]!.message, true);
+      }
+    }
   });
   map.on("singleclick", (e) => {
     if (!mode && overlays.landmarks.getVisible()) {
@@ -323,11 +471,18 @@ async function start() {
     update();
   });
   clear.onclick = () => {
-    plotStore.clear();
-    selectedRoad = undefined;
-    override.value = "";
-    setMode();
-    update();
+    chain.clear();
+    grid.reset();
+    replacePlot({});
+    setMode(mode === MapMode.Grid || mode === MapMode.Chain ? mode : undefined);
+  };
+  undo.onclick = () => {
+    if (mode === MapMode.Grid) grid.undo();
+    else if (mode === MapMode.Chain) {
+      const selection = chain.undo();
+      replacePlot({ polygon: selection?.polygon, source: selection?.definition });
+    }
+    setMode(mode);
   };
   override.oninput = update;
   el("building").onchange = update;
@@ -369,6 +524,7 @@ async function start() {
   };
   view.on("change:resolution", () => {
     if (!mapElement.hidden) syncScale(view.getResolution()!);
+    if (mode === MapMode.Grid) syncTools();
   });
   function updateShadowTime() {
     if (!skyline) return;
@@ -395,7 +551,7 @@ async function start() {
     setMapScale(resolution);
     scaleLabel.textContent = "Zoom scale";
     scale.disabled = false;
-    hint.textContent = "Choose a map tool to continue.";
+    setMode(mode);
     update();
   };
   skylineButton.onclick = async () => {
@@ -409,7 +565,7 @@ async function start() {
     skylineButton.setAttribute("aria-pressed", "true");
     scaleLabel.textContent = "Scale at orbit focus";
     scale.disabled = true;
-    hint.textContent = "Switch to the 2D map to edit your plot or pick a road.";
+    say("Switch to the 2D map to define or edit a plot.");
     update();
     try {
       const [module, result] = await Promise.all([import("./skyline"), fetch(new URL("3d/manifest.json", assetURL))]);
