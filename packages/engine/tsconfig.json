@@ -11,5 +11,5 @@
     "types": []
   },
   "include": ["src/**/*.ts"],
-  "exclude": ["src/golden.ts"]
+  "exclude": ["src/golden.ts", "src/sources.ts", "src/height-roads.ts"]
 }

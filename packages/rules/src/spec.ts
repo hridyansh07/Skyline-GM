@@ -94,7 +94,7 @@ const prohibitions: RuleSpec[] = items.map(([n, th, page, en]) => ({
 
 export const BUNDLE_META = {
   id: "bkk-2556-bma2569-p3",
-  version: "1.1.0",
+  version: "1.1.1",
   zone: "พ.3",
   title: "Bangkok Comprehensive Plan 2556 as amended by BMA Ordinance 2569, zone พ.3 (commercial), with the building-control layers MR 33/50, MR 55/68 and BMA Building Control Ordinance 2544",
   inForceFrom: "2026-03-14",
@@ -223,7 +223,8 @@ export const RULES: RuleSpec[] = [
     gloss: "A use allowed by an exception in cl.8–33 because it is on a public road with ROW of at least 10, 12, 16 or 30 m (or on a road listed in the annex) must stand on a plot with one side of at least 12, 12, 16 or 30 m fronting that road, used as its access, the road continuing at that width to connect with another public road whose other end is at least 8, 8, 12 or 16 m wide, and the plot within 200, 200, 300 or 500 m of the road edge. Planned widenings (roads ก and ข) count at their planned line.",
     notes: [
       "The 2556 correction notice inserts 'ที่มีขนาดเขตทางตาม (๑) (๒) (๓) และ (๔) หรือริมถนนสาธารณะ' after 'ริมถนนสาธารณะ' in para 1 line 2, so the clause covers roads by measured ROW as well as the annex lists.",
-      "OPEN QUESTION: whether the annex ROW class (e.g. Rama 4 listed at 16–29.99 m, Sukhumvit 77 listed at ≥ 30 m) or the measured ROW governs. The engine uses the ROW the caller gives.",
+      "OPEN QUESTION (on hold): whether the annex ROW class or the measured ROW governs. The annex lists road segments, not whole roads: list 13 (16.00–29.99 m, heading pdf 225) item (๗๑) is Rama 4 from Charoen Krung Rd to Saphan Charoen Sawat (pdf 227); list 14 (≥ 30.00 m, pdf 230) item (๑) is Soi Sukhumvit 77 (On Nut) from Khlong Nong Bon to Khlong Takhe Khob. Whether the Life and Knightsbridge frontages lie in those segments needs a map. The engine uses the ROW the caller gives.",
+      "The last paragraph applies the planned ROW line only to widened roads of types ก and ข. Pracharat Sai 2 (Niche Pride) is widened road ง 7 in the transport annex (pdf 271; type ง = 30.00 m, pdf 269), so the paragraph does not move its boundary; the engine and the Niche EIA use the current 25 m.",
       "The 'plot within N m of the road edge' condition is met by any plot that fronts the road and is not checked.",
     ],
   },

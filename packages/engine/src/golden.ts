@@ -11,19 +11,13 @@
 // Expectations marked `gap` are consultant figures the engine does not
 // reproduce; they are reported, never tuned, and do not count as passes.
 // This is a dev script (Node, reads .data); the engine itself stays pure.
-import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, readdirSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
-import { readOcrPage } from "../../rules/src/ocr.ts";
-import { REPO_ROOT, manifestFiles, normalize } from "../../rules/src/text.ts";
+import { REPO_ROOT } from "../../rules/src/text.ts";
+import { type Cite, findQuote } from "./sources.ts";
 import { evaluate } from "./evaluate.ts";
 import type { Building, Bundle, Limits, Options, Plot, Result } from "./types.ts";
 
-interface Cite {
-  file: string; // manifest file id of the EIA report
-  page: number; // PDF page
-  quote: string; // text that must appear on that page
-}
 interface Expect {
   quantity: string; // a Limits key, "heightLimitAt:<distance>", or "check:<ruleId>:<field>"
   rule: string;
@@ -72,25 +66,6 @@ function resolve(id: string): Fixture {
 const fixtures = [...raw.keys()].map(resolve).sort((a, b) => (a.kind === b.kind ? 0 : a.kind === "positive" ? -1 : 1));
 
 // ---- 1. source quotes ----
-const files = manifestFiles();
-const PDFPAGE = path.join(REPO_ROOT, ".data/rules/.bin/pdfpage");
-if (checkSources && !existsSync(PDFPAGE)) {
-  mkdirSync(path.dirname(PDFPAGE), { recursive: true });
-  execFileSync("swiftc", ["-O", path.join(REPO_ROOT, "packages/rules/src/pdfpage.swift"), "-o", PDFPAGE], { stdio: "inherit" });
-}
-const pageCache = new Map<string, string[]>();
-function readings(file: string, page: number): { how: string; texts: string[] } {
-  const key = `${file}#${page}`;
-  const f = files.get(file);
-  if (!f) throw new Error(`no manifest file ${file}`);
-  if (!pageCache.has(key)) {
-    const o = readOcrPage(f, page);
-    if (o) pageCache.set(key, o.readings.map((r) => r.text));
-    else pageCache.set(key, [execFileSync(PDFPAGE, ["text", path.join(REPO_ROOT, f.local_path), String(page)], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 1 << 26 })]);
-  }
-  const texts = pageCache.get(key)!;
-  return { how: readOcrPage(f, page) ? "OCR 2x+3x" : "text layer", texts };
-}
 let quoteFails = 0;
 let quotes = 0;
 const seen = new Set<string>();
@@ -102,9 +77,8 @@ if (checkSources) {
       if (seen.has(key)) continue;
       seen.add(key);
       quotes++;
-      const r = readings(c.file, c.page);
-      const ok = r.texts.every((t) => normalize(t).includes(normalize(c.quote)));
-      if (!ok) {
+      const r = findQuote(c);
+      if (!r.ok) {
         quoteFails++;
         process.stdout.write(`SOURCE MISSING  ${c.file} pdf ${c.page} (${r.how}): "${c.quote}"\n`);
       }

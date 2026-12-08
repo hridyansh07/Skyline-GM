@@ -1,0 +1,165 @@
+{
+ "about": "Q3 diagnostic: every road or road-like strip next to each reference tower, with the 2:1 height-plane limit each would give (MR 55 cl.44 / BMA 2544 cl.49: height ≤ 2 × horizontal distance to the opposite boundary of the nearest public road). Run by `pnpm height-roads`, which checks every quote on its cited page and writes packages/engine/diagnostics/height-roads.md. It does not change the engine.",
+ "tolerance": 0.005,
+ "buildings": [
+  {
+   "id": "life-rama4-asoke",
+   "name": "Life Rama 4–Asoke (EIA 10223)",
+   "targets": [
+    { "value": 181.18, "label": "consultant's stated limit", "cite": [{ "file": "eia-10223-report", "page": 336, "quote": "181.18 เมตร (90.59 เมตร X 2)" }] }
+   ],
+   "roads": [
+    {
+     "name": "Rama 4 (ถนนพระรามที่ 4)",
+     "public": "yes",
+     "publicNote": "listed under 'building height and public roads'",
+     "row": [30, 30],
+     "point": "wall nearest Rama 4",
+     "toNear": 60.59,
+     "cite": [
+      { "file": "eia-10223-report", "page": 336, "quote": "ความสูงอาคารกับถนน สาธารณะ" },
+      { "file": "eia-10223-report", "page": 336, "quote": "ถนนพระรามที่ 4 ด้านหน้าโครงการ มีความกว้างเขตทาง 30.00 เมตร" },
+      { "file": "eia-10223-report", "page": 336, "quote": "ด้านที่ติดกับถนนพระรามที่ 4 เท่ากับ 60.59" }
+     ],
+     "note": "The plot touches Rama 4 only along a 12.19 m access strip (pdf 342), so the tower is 60.59 m back."
+    },
+    {
+     "name": "Soi Charoen Suk (ซอยเจริญสุข)",
+     "public": "unclear",
+     "publicNote": "the EIA never calls it public; its ROW was certified by the Khlong Toei district office (letters กท 7203/2062 and 7203/2972), which suggests a public lane",
+     "row": [3.5, 4.7],
+     "point": "east wall (6.33–11.37 m from the east boundary, which the soi forms only in part)",
+     "toNear": 6.33,
+     "cite": [
+      { "file": "eia-10223-report", "page": 338, "quote": "ถนนซอยเจริญสุข มีความกว้างเขตทาง" },
+      { "file": "eia-10223-report", "page": 338, "quote": "ประมาณ 3.50-4.70 เมตร" },
+      { "file": "eia-10223-report", "page": 338, "quote": "6.33 - 11.37 เมตร" },
+      { "file": "eia-10223-report", "page": 354, "quote": "เจริญสุข มีความกว้างเขตทาง 3.50 - 4.70 เมตร ตามเอกสารเลขที่ กท 7203/2062" }
+     ],
+     "note": "Literally nearer than Rama 4. The east-wall distance is to the plot boundary; where the soi meets that boundary is not given, so 6.33 is a lower bound."
+    },
+    {
+     "name": "Khlong Toei strip (คลองเตย, no longer a canal)",
+     "public": "no",
+     "publicNote": "a canal reserve on the land map, now covered by a temporary fence; not a road",
+     "row": null,
+     "point": "west wall",
+     "toNear": 20.95,
+     "cite": [
+      { "file": "eia-10223-report", "page": 338, "quote": "ติดกับ คลองเตย มีความกว้างปรากฏตามระวางที่ดิน ประมาณ 23.00-24.00 เมตร" },
+      { "file": "eia-10223-report", "page": 338, "quote": "(ปัจจุบันไม่มีสภาพคลอง)" },
+      { "file": "eia-10223-report", "page": 338, "quote": "20.95 - 21.52 เมตร" }
+     ],
+     "note": "23–24 m wide on the land map. Recorded because it is nearer than Rama 4; it gives no plane."
+    }
+   ]
+  },
+  {
+   "id": "knightsbridge-prime-onnut",
+   "name": "Knightsbridge Prime Onnut (EIA 8058)",
+   "targets": [
+    { "value": 124.54, "label": "fixture value 2 × (21.47 + 40.80); the EIA prints no numeric limit, only that the plane is taken from Sukhumvit 77", "cite": [{ "file": "eia-8058-report", "page": 208, "quote": "2 เท่าของระยะราบ เทียบกับซอยสุขุมวิท 77" }] },
+    { "value": 127.6, "label": "control fixture at the GIS ROW of 23 m (not an EIA figure)", "cite": [] }
+   ],
+   "roads": [
+    {
+     "name": "Sukhumvit 77 / On Nut (ซอยสุขุมวิท 77)",
+     "public": "yes",
+     "publicNote": "'ถนนสาธารณะ' in the site description",
+     "row": [21.47, 21.6],
+     "point": "building line, narrowest point",
+     "toNear": 40.8,
+     "cite": [
+      { "file": "eia-8058-report", "page": 184, "quote": "ถนนสาธารณะซอยสุขุมวิท 77 (ถนนอ่อนนุช)" },
+      { "file": "eia-8058-report", "page": 208, "quote": "21.47-21.60 เมตร" },
+      { "file": "eia-8058-report", "page": 220, "quote": "แนวเขตที่ดินน้อยที่สุด 40.80 เมตร" }
+     ]
+    },
+    {
+     "name": "Sukhumvit 77 / On Nut (ซอยสุขุมวิท 77)",
+     "public": "yes",
+     "publicNote": "as above",
+     "row": [21.47, 21.6],
+     "point": "setback at section A on the site plan (fig. 2.5-4)",
+     "toNear": 43.04,
+     "cite": [
+      { "file": "eia-8058-report", "page": 212, "quote": "= 43.04" },
+      { "file": "eia-8058-report", "page": 212, "quote": "ถนนกว้าง 21.47-21" }
+     ],
+     "note": "Drawing dimension 'ระยะ SETBACK = 43.04' from the Sukhumvit 77 boundary; both OCR scales read '= 43.04' (the label itself OCRs differently at each scale, so only the number is quoted). The section (fig. 2.5-3, pdf 211) shows the 1:2 line but no numeric limit."
+    },
+    {
+     "name": "Sukhumvit 77 at the GIS ROW",
+     "public": "yes",
+     "publicNote": "as above",
+     "row": [23, 23],
+     "point": "building line, narrowest point",
+     "toNear": 40.8,
+     "cite": [{ "file": "eia-8058-report", "page": 220, "quote": "แนวเขตที่ดินน้อยที่สุด 40.80 เมตร" }],
+     "note": "ROW 23 m is the BMA ROAD_BMA GIS value (research/reference-buildings.md), not an EIA figure; the EIA measures 21.47–21.60 m."
+    },
+    {
+     "name": "Soi Mae Thongkham (ซอยแม่ทองคำ, dead end)",
+     "public": "yes",
+     "publicNote": "'ถนนสาธารณะ' in the site description and the cl.52 table",
+     "row": [1.96, 2.21],
+     "point": "east building line",
+     "toNear": 6.1,
+     "cite": [
+      { "file": "eia-8058-report", "page": 184, "quote": "ถนนสาธารณะซอยแม่ทอง" },
+      { "file": "eia-8058-report", "page": 209, "quote": "เป็นถนนสาธารณะ แต่มีเขตทางกว้าง" },
+      { "file": "eia-8058-report", "page": 220, "quote": "ทางกว้าง 1.96-2.21 เมตร" },
+      { "file": "eia-8058-report", "page": 220, "quote": "ไม่น้อยกว่า 6.10 เมตร" }
+     ],
+     "note": "Literally the nearest public road. The consultant measures from Sukhumvit 77 instead; MR 55 cl.46 (corner of unequal roads, building ≤ 60 m along the narrower: 59.90 m, pdf 221) would allow that."
+    }
+   ]
+  },
+  {
+   "id": "niche-pride-taopoon",
+   "name": "Niche Pride Taopoon-Interchange (EIA 8134, scanned: OCR at 2x and 3x)",
+   "targets": [
+    { "value": 87.24, "label": "consultant's stated limit at floor 24", "cite": [{ "file": "eia-8134-report", "page": 300, "quote": "87.24 ม. (43.62 x 2 =" }] }
+   ],
+   "roads": [
+    {
+     "name": "Pracharat Sai 2 (ถนนประชาราษฎร์สาย 2)",
+     "public": "yes",
+     "publicNote": "'ซึ่งเป็นถนนสาธารณะ' in the cl.50 table",
+     "row": [25, 25],
+     "point": "38-storey tower at floor 24 (+77.40), where it steps back",
+     "toOpposite": 43.62,
+     "cite": [
+      { "file": "eia-8134-report", "page": 246, "quote": "ถนนประชาราษฎร์สาย 2 ความกว้าง 25 ม." },
+      { "file": "eia-8134-report", "page": 303, "quote": "ซึ่งเป็นถนนสาธารณะที่มี" },
+      { "file": "eia-8134-report", "page": 300, "quote": "ของถนนประชาราษฎร์สาย 2 เป็นระยะ 43.62 ม." }
+     ],
+     "note": "The EIA gives the distance to the opposite boundary (43.62 m) directly. It applies the plane only to the part of the plot that fronts the road (north side, east part)."
+    },
+    {
+     "name": "Pracharat Sai 2 (ถนนประชาราษฎร์สาย 2)",
+     "public": "yes",
+     "publicNote": "as above",
+     "row": [25, 25],
+     "point": "38-storey building, nearest point to the road boundary",
+     "toNear": 12.51,
+     "cite": [{ "file": "eia-8134-report", "page": 303, "quote": "12.51 ม." }],
+     "note": "Same road, nearer point of the same building (its height there is not stated); shows that the governing point matters as much as the road."
+    },
+    {
+     "name": "MRT Purple Line, Tao Poon station land",
+     "public": "no",
+     "publicNote": "railway/station land on the west and part of the north side; not a road",
+     "row": null,
+     "point": "west side",
+     "toNear": null,
+     "cite": [
+      { "file": "eia-8134-report", "page": 246, "quote": "รถไฟฟ้ามหานคร (MRT)" },
+      { "file": "eia-8134-report", "page": 300, "quote": "ถนนประชาราษฎร์สาย 2 (ที่ดินด้านทิศเหนือฝั่งทิศตะวันออก) เท่านั้น" }
+     ],
+     "note": "The EIA excludes the tower part facing the station from the plane check. Distance to it is not given."
+    }
+   ]
+  }
+ ]
+}
