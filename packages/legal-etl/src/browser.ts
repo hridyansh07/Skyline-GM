@@ -75,7 +75,7 @@ export class BrowserSession {
   // Cloudflare sometimes escalates to a "Verify you are human" checkbox: a
   // person ticks it; the ETL only shows the window and waits.
   private async waitClear(page: Page, origin: string, titleOptional = false) {
-    let title = "";
+    let title: string;
     let asked = false;
     const start = Date.now();
     for (;;) {

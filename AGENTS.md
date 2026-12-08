@@ -20,7 +20,7 @@ A browser tool for a Bangkok developer. Input: a plot drawn on a map, its zone, 
 - Prefer classes whose constructor and methods take one options object, e.g. `new RuleEngine({ bundleJson })` and `engine.evaluate({ plot, building, options })`.
 - Validate inputs strictly at the boundary: no silent defaults; every problem is a typed `ValidationError` issue.
 - The browser SDK (`packages/sdk`) has no runtime dependencies and no `node:` imports outside `examples/`.
-- `pnpm lint` (ESLint flat config, typescript-eslint recommended) and `pnpm format:check` (Prettier) must pass.
+- `pnpm lint` (ESLint flat config, typescript-eslint recommended) and `pnpm format:check` (Prettier) cover the whole repository and must pass.
 - The no-unit-tests rule above applies: golden fixtures, run through the SDK by `pnpm golden`, are the only tests.
 
 ## Ground truth

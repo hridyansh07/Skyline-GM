@@ -79,7 +79,7 @@ function variants(e: Excerpt): string[] {
 // Coarse fold for comparing with ASA copies, whose fonts lose some marks.
 const TH = "๐๑๒๓๔๕๖๗๘๙";
 const fold = (s: string) =>
-  normalize(s.replace(/\u0000/g, ""))
+  normalize(s.split("\u0000").join(""))
     .replace(/[๐-๙]/g, (d) => String(TH.indexOf(d)))
     .replace(/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E"]/g, "");
 
@@ -96,8 +96,8 @@ for (const r of bundle.rules) {
       continue;
     }
     const vs = variants(e);
-    let ok = false;
-    let how = "";
+    let ok: boolean;
+    let how: string;
     if (e.read === "text-layer") {
       const page = normalize((await layer(f))[e.page - 1] ?? "");
       ok = vs.some((v) => page.includes(v));

@@ -49,7 +49,7 @@ export function parseCitation(text: string): Citation {
   let t = toArabic(text);
   ABBR.forEach((a, i) => (t = t.split(a).join(` ${MONTHS[i]} `)));
   t = strip(t)
-    .replace(/[|_()\[\]{}]/g, " ")
+    .replace(/[|_()[\]{}]/g, " ")
     .replace(/\s+/g, " ")
     .trim();
   const page = RE.page.exec(t);

@@ -1,5 +1,5 @@
 // ESLint flat config: JavaScript and typescript-eslint recommended rules for
-// TypeScript. `pnpm lint` runs it on packages/sdk.
+// TypeScript. `pnpm lint` runs it on the whole repository.
 import js from "@eslint/js";
 import { defineConfig } from "eslint/config";
 import tseslint from "typescript-eslint";

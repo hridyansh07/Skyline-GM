@@ -17,7 +17,7 @@ import path from "node:path";
 import { REPO_ROOT } from "../../rules/src/text.ts";
 import { type Cite, findQuote } from "./sources.ts";
 import { GoldenFixture, RuleEngine } from "../../sdk/src/index.ts";
-import type { Building, Limits, Options, Plot, Result } from "../../sdk/src/index.ts";
+import type { Building, Options, Plot, Result } from "../../sdk/src/index.ts";
 
 interface Expect {
   quantity: string; // a Limits key, "heightLimitAt:<distance>", "check:<ruleId>:<field>", or "governing:<ruleId>" (text)
@@ -144,7 +144,8 @@ for (const fx of fixtures) {
   if (fx.kind === "positive") {
     const warns = res.checks.filter((c) => c.status === "warning");
     const ok = fails.length === 0 && (fx.allowWarnings || warns.length === 0);
-    ok ? pass++ : fail++;
+    if (ok) pass++;
+    else fail++;
     const got = fails.length
       ? `fails: ${[...new Set(fails.map((c) => c.ruleId))].join(", ")}`
       : warns.length
@@ -154,7 +155,8 @@ for (const fx of fixtures) {
   } else if (fx.warnsOn) {
     const onRule = res.checks.filter((c) => c.ruleId === fx.warnsOn);
     const hit = onRule.some((c) => c.status === "warning") && !onRule.some((c) => c.status === "fail");
-    hit ? pass++ : fail++;
+    if (hit) pass++;
+    else fail++;
     rows.push([
       fx.id,
       fx.warnsOn,
@@ -167,7 +169,8 @@ for (const fx of fixtures) {
     ]);
   } else {
     const hit = fails.some((c) => c.ruleId === fx.failsOn);
-    hit ? pass++ : fail++;
+    if (hit) pass++;
+    else fail++;
     const others = [...new Set(fails.map((c) => c.ruleId))].filter((r) => r !== fx.failsOn);
     rows.push([
       fx.id,
@@ -185,7 +188,8 @@ for (const fx of fixtures) {
       gaps++;
       result = within ? "PASS (gap closed?)" : "GAP";
     } else {
-      within ? pass++ : fail++;
+      if (within) pass++;
+      else fail++;
       result = within ? "PASS" : "FAIL";
     }
     const src = e.cite.map((c) => `pdf ${c.page}`).join(", ");
