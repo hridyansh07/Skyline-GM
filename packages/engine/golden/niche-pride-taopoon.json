@@ -1,54 +1,146 @@
 {
- "id": "niche-pride-taopoon",
- "kind": "positive",
- "description": "Niche Pride Taopoon-Interchange (Sena), ONEP EIA 8134, approved 2018-04-10. Zone พ.3-6. Scanned report: values read by Vision OCR at two scales. Two buildings (38 and 2 storeys) entered as one development; the height plane applies only to the part of the tower facing Pracharat Sai 2 (the west side fronts MRT station land).",
- "options": { "greenAreaBasis": "base-floor-area" },
- "plot": {
-  "zone": "พ.3-6",
-  "landArea": 5456.4,
-  "roads": [{ "name": "Pracharat Sai 2", "row": 25, "public": "public", "frontage": 16.46, "connectsToRow": 18, "buildingSetback": 12.51 }],
-  "stationDistanceM": 500
- },
- "building": {
-  "use": "condominium",
-  "floorArea": 45795,
-  "height": 134.2,
-  "floors": 38,
-  "footprint": 1916,
-  "openSpace": 3540.4,
-  "greenArea": 1616,
-  "retentionM3": 453,
-  "minBoundarySetback": 6,
-  "fireAccessWidth": 12,
-  "frontOpenSpace": { "width": 12, "length": 39.72, "perimeter": 238 },
-  "heightPoints": [{ "label": "38-storey tower at floor 24 (+77.40), 43.62 m from the opposite boundary", "distances": { "Pracharat Sai 2": 18.62 }, "height": 77.4 }]
- },
- "inputs": [
-  { "field": "plot.roads[0].public", "cite": [{ "file": "eia-8134-report", "page": 303, "quote": "ซึ่งเป็นถนนสาธารณะที่มี" }] },
-  { "field": "plot.landArea", "cite": [{ "file": "eia-8134-report", "page": 282, "quote": "5,456.4 ตร.ม." }] },
-  { "field": "plot.roads[0].row", "cite": [{ "file": "eia-8134-report", "page": 300, "quote": "ความกว้างเขตทาง 25 ม." }] },
-  { "field": "plot.roads[0].frontage / connectsToRow (Krungthep–Nonthaburi, at least 18 m)", "cite": [{ "file": "eia-8134-report", "page": 295, "quote": "16.46 ม." }, { "file": "eia-8134-report", "page": 295, "quote": "ซึ่งมีเขตทางกว้างไม่น้อยกว่า 18 ม." }] },
-  { "field": "plot.roads[0].buildingSetback (38-storey building to the road boundary)", "cite": [{ "file": "eia-8134-report", "page": 303, "quote": "12.51 ม." }] },
-  { "field": "plot.stationDistanceM (within 500 m of MRT Tao Poon; distance not stated, entered at the limit)", "cite": [{ "file": "eia-8134-report", "page": 292, "quote": "ในระยะ 500 ม. จาก" }] },
-  { "field": "building.floorArea", "cite": [{ "file": "eia-8134-report", "page": 283, "quote": "45,795 ตร.ม." }] },
-  { "field": "building.height / floors", "cite": [{ "file": "eia-8134-report", "page": 294, "quote": "ประมาณ 134.20 ม." }, { "file": "eia-8134-report", "page": 254, "quote": "สูง 38 ชั้น" }] },
-  { "field": "building.footprint / openSpace", "cite": [{ "file": "eia-8134-report", "page": 282, "quote": "ปกคลุมดิน 1,916 ตร.ม." }, { "file": "eia-8134-report", "page": 282, "quote": "3,540.4 ตร.ม." }] },
-  { "field": "building.greenArea (calculation pages; table on pdf 293 says 1,670)", "cite": [{ "file": "eia-8134-report", "page": 287, "quote": "1,616 ตร.ม. (มากกว่า 859.39 ตร.ม.)" }] },
-  { "field": "building.retentionM3", "cite": [{ "file": "eia-8134-report", "page": 283, "quote": "บ่อหน่วงน้ำขนาด 453 ลบ.ม." }] },
-  { "field": "building.minBoundarySetback (6.00–12.51 m)", "cite": [{ "file": "eia-8134-report", "page": 296, "quote": "ประมาณ 6.00 -" }] },
-  { "field": "building.fireAccessWidth", "cite": [{ "file": "eia-8134-report", "page": 295, "quote": "จัดให้มีที่ว่างความกว้าง 12 ม." }] },
-  { "field": "building.frontOpenSpace", "cite": [{ "file": "eia-8134-report", "page": 304, "quote": "238.00/6 = 39.67 ม.)" }, { "file": "eia-8134-report", "page": 304, "quote": "39.72 ม." }] },
-  { "field": "heightPoints[0] (43.62 m from the opposite boundary − 25 m road = 18.62 m; floor 24 at +77.40)", "cite": [{ "file": "eia-8134-report", "page": 300, "quote": "เป็นระยะ 43.62 ม." }, { "file": "eia-8134-report", "page": 300, "quote": "มีความสูงประมาณ 77.40 ม." }] }
- ],
- "expect": [
-  { "quantity": "baseFloorArea", "rule": "plan2556.cl20.p3.1", "expected": 38194.8, "tol": 0.005, "cite": [{ "file": "eia-8134-report", "page": 282, "quote": "= 38,194.8 ตร.ม." }] },
-  { "quantity": "maxFloorAreaFullBonus", "rule": "plan2556.cl57", "expected": 45833.76, "tol": 0.005, "cite": [{ "file": "eia-8134-report", "page": 283, "quote": "= 45,833.76" }] },
-  { "quantity": "retentionForFullBonusM3", "rule": "plan2556.cl55", "expected": 436.512, "tol": 0.0005, "cite": [{ "file": "eia-8134-report", "page": 282, "quote": "5,456.4/50x4"}, { "file": "eia-8134-report", "page": 282, "quote": "436.512" }] },
-  { "quantity": "minGreenArea", "rule": "plan2556.cl20.p3.2.green", "expected": 859.39, "tol": 0.01, "cite": [{ "file": "eia-8134-report", "page": 287, "quote": "859.39" }] },
-  { "quantity": "minOpenSpaceLand", "rule": "mr33.cl6", "expected": 1636.92, "tol": 0.005, "cite": [{ "file": "eia-8134-report", "page": 288, "quote": "1,636.92 ตร.ม." }] },
-  { "quantity": "governing:mr55.cl44", "rule": "mr55.cl44", "expected": "Pracharat Sai 2 (cl.44 nearest public road)", "tol": 0, "cite": [] },
-  { "quantity": "heightLimitAt:18.62", "rule": "mr55.cl44", "expected": 87.24, "tol": 0.005, "cite": [{ "file": "eia-8134-report", "page": 300, "quote": "87.24 ม. (43.62 x 2 =" }] },
-  { "quantity": "frontOpenSpace.minLength", "rule": "bma2544.cl52.6", "expected": 39.67, "tol": 0.005, "cite": [{ "file": "eia-8134-report", "page": 304, "quote": "238.00/6 = 39.67 ม.)" }] },
-  { "quantity": "roadSetbacks.0.required", "rule": "bma2544.cl50", "expected": 2, "tol": 0, "cite": [{ "file": "eia-8134-report", "page": 303, "quote": "ไม่น้อยกว่า 2 ม." }] }
- ]
+  "id": "niche-pride-taopoon",
+  "kind": "positive",
+  "description": "Niche Pride Taopoon-Interchange (Sena), ONEP EIA 8134, approved 2018-04-10. Zone พ.3-6. Scanned report: values read by Vision OCR at two scales. Two buildings (38 and 2 storeys) entered as one development; the height plane applies only to the part of the tower facing Pracharat Sai 2 (the west side fronts MRT station land).",
+  "options": { "greenAreaBasis": "base-floor-area" },
+  "plot": {
+    "zone": "พ.3-6",
+    "landArea": 5456.4,
+    "roads": [{ "name": "Pracharat Sai 2", "row": 25, "public": "public", "frontage": 16.46, "connectsToRow": 18, "buildingSetback": 12.51 }],
+    "stationDistanceM": 500
+  },
+  "building": {
+    "use": "condominium",
+    "floorArea": 45795,
+    "height": 134.2,
+    "floors": 38,
+    "footprint": 1916,
+    "openSpace": 3540.4,
+    "greenArea": 1616,
+    "retentionM3": 453,
+    "minBoundarySetback": 6,
+    "fireAccessWidth": 12,
+    "frontOpenSpace": { "width": 12, "length": 39.72, "perimeter": 238 },
+    "heightPoints": [
+      { "label": "38-storey tower at floor 24 (+77.40), 43.62 m from the opposite boundary", "distances": { "Pracharat Sai 2": 18.62 }, "height": 77.4 }
+    ]
+  },
+  "inputs": [
+    { "field": "plot.roads[0].public", "cite": [{ "file": "eia-8134-report", "page": 303, "quote": "ซึ่งเป็นถนนสาธารณะที่มี" }] },
+    { "field": "plot.landArea", "cite": [{ "file": "eia-8134-report", "page": 282, "quote": "5,456.4 ตร.ม." }] },
+    { "field": "plot.roads[0].row", "cite": [{ "file": "eia-8134-report", "page": 300, "quote": "ความกว้างเขตทาง 25 ม." }] },
+    {
+      "field": "plot.roads[0].frontage / connectsToRow (Krungthep–Nonthaburi, at least 18 m)",
+      "cite": [
+        { "file": "eia-8134-report", "page": 295, "quote": "16.46 ม." },
+        { "file": "eia-8134-report", "page": 295, "quote": "ซึ่งมีเขตทางกว้างไม่น้อยกว่า 18 ม." }
+      ]
+    },
+    {
+      "field": "plot.roads[0].buildingSetback (38-storey building to the road boundary)",
+      "cite": [{ "file": "eia-8134-report", "page": 303, "quote": "12.51 ม." }]
+    },
+    {
+      "field": "plot.stationDistanceM (within 500 m of MRT Tao Poon; distance not stated, entered at the limit)",
+      "cite": [{ "file": "eia-8134-report", "page": 292, "quote": "ในระยะ 500 ม. จาก" }]
+    },
+    { "field": "building.floorArea", "cite": [{ "file": "eia-8134-report", "page": 283, "quote": "45,795 ตร.ม." }] },
+    {
+      "field": "building.height / floors",
+      "cite": [
+        { "file": "eia-8134-report", "page": 294, "quote": "ประมาณ 134.20 ม." },
+        { "file": "eia-8134-report", "page": 254, "quote": "สูง 38 ชั้น" }
+      ]
+    },
+    {
+      "field": "building.footprint / openSpace",
+      "cite": [
+        { "file": "eia-8134-report", "page": 282, "quote": "ปกคลุมดิน 1,916 ตร.ม." },
+        { "file": "eia-8134-report", "page": 282, "quote": "3,540.4 ตร.ม." }
+      ]
+    },
+    {
+      "field": "building.greenArea (calculation pages; table on pdf 293 says 1,670)",
+      "cite": [{ "file": "eia-8134-report", "page": 287, "quote": "1,616 ตร.ม. (มากกว่า 859.39 ตร.ม.)" }]
+    },
+    { "field": "building.retentionM3", "cite": [{ "file": "eia-8134-report", "page": 283, "quote": "บ่อหน่วงน้ำขนาด 453 ลบ.ม." }] },
+    { "field": "building.minBoundarySetback (6.00–12.51 m)", "cite": [{ "file": "eia-8134-report", "page": 296, "quote": "ประมาณ 6.00 -" }] },
+    { "field": "building.fireAccessWidth", "cite": [{ "file": "eia-8134-report", "page": 295, "quote": "จัดให้มีที่ว่างความกว้าง 12 ม." }] },
+    {
+      "field": "building.frontOpenSpace",
+      "cite": [
+        { "file": "eia-8134-report", "page": 304, "quote": "238.00/6 = 39.67 ม.)" },
+        { "file": "eia-8134-report", "page": 304, "quote": "39.72 ม." }
+      ]
+    },
+    {
+      "field": "heightPoints[0] (43.62 m from the opposite boundary − 25 m road = 18.62 m; floor 24 at +77.40)",
+      "cite": [
+        { "file": "eia-8134-report", "page": 300, "quote": "เป็นระยะ 43.62 ม." },
+        { "file": "eia-8134-report", "page": 300, "quote": "มีความสูงประมาณ 77.40 ม." }
+      ]
+    }
+  ],
+  "expect": [
+    {
+      "quantity": "baseFloorArea",
+      "rule": "plan2556.cl20.p3.1",
+      "expected": 38194.8,
+      "tol": 0.005,
+      "cite": [{ "file": "eia-8134-report", "page": 282, "quote": "= 38,194.8 ตร.ม." }]
+    },
+    {
+      "quantity": "maxFloorAreaFullBonus",
+      "rule": "plan2556.cl57",
+      "expected": 45833.76,
+      "tol": 0.005,
+      "cite": [{ "file": "eia-8134-report", "page": 283, "quote": "= 45,833.76" }]
+    },
+    {
+      "quantity": "retentionForFullBonusM3",
+      "rule": "plan2556.cl55",
+      "expected": 436.512,
+      "tol": 0.0005,
+      "cite": [
+        { "file": "eia-8134-report", "page": 282, "quote": "5,456.4/50x4" },
+        { "file": "eia-8134-report", "page": 282, "quote": "436.512" }
+      ]
+    },
+    {
+      "quantity": "minGreenArea",
+      "rule": "plan2556.cl20.p3.2.green",
+      "expected": 859.39,
+      "tol": 0.01,
+      "cite": [{ "file": "eia-8134-report", "page": 287, "quote": "859.39" }]
+    },
+    {
+      "quantity": "minOpenSpaceLand",
+      "rule": "mr33.cl6",
+      "expected": 1636.92,
+      "tol": 0.005,
+      "cite": [{ "file": "eia-8134-report", "page": 288, "quote": "1,636.92 ตร.ม." }]
+    },
+    { "quantity": "governing:mr55.cl44", "rule": "mr55.cl44", "expected": "Pracharat Sai 2 (cl.44 nearest public road)", "tol": 0, "cite": [] },
+    {
+      "quantity": "heightLimitAt:18.62",
+      "rule": "mr55.cl44",
+      "expected": 87.24,
+      "tol": 0.005,
+      "cite": [{ "file": "eia-8134-report", "page": 300, "quote": "87.24 ม. (43.62 x 2 =" }]
+    },
+    {
+      "quantity": "frontOpenSpace.minLength",
+      "rule": "bma2544.cl52.6",
+      "expected": 39.67,
+      "tol": 0.005,
+      "cite": [{ "file": "eia-8134-report", "page": 304, "quote": "238.00/6 = 39.67 ม.)" }]
+    },
+    {
+      "quantity": "roadSetbacks.0.required",
+      "rule": "bma2544.cl50",
+      "expected": 2,
+      "tol": 0,
+      "cite": [{ "file": "eia-8134-report", "page": 303, "quote": "ไม่น้อยกว่า 2 ม." }]
+    }
+  ]
 }

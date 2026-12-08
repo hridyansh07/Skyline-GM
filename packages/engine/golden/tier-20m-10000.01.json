@@ -1,11 +1,11 @@
 {
- "id": "tier-20m-10000.01",
- "kind": "negative",
- "extends": "tier-20m-base",
- "description": "10000.01 m² on the 20 m road, no station: tier ข needs ROW ≥ 30 m or a station.",
- "plot": {},
- "building": {
-  "floorArea": 10000.01
- },
- "failsOn": "plan2556.cl20.p2.9"
+  "id": "tier-20m-10000.01",
+  "kind": "negative",
+  "extends": "tier-20m-base",
+  "description": "10000.01 m² on the 20 m road, no station: tier ข needs ROW ≥ 30 m or a station.",
+  "plot": {},
+  "building": {
+    "floorArea": 10000.01
+  },
+  "failsOn": "plan2556.cl20.p2.9"
 }

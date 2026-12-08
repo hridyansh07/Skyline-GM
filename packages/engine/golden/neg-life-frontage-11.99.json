@@ -1,28 +1,28 @@
 {
- "id": "neg-life-frontage-11.99",
- "kind": "negative",
- "extends": "life-rama4-asoke",
- "failsOn": "mr33.cl2",
- "description": "Life with 11.99 m of frontage on Rama 4 instead of 12.19 m.",
- "plot": {
-  "roads": [
-   {
-    "name": "Rama 4",
-    "row": 30,
-    "public": "public",
-    "frontage": 11.99,
-    "connectsToRow": 30,
-    "buildingSetback": 60.59
-   },
-   {
-    "name": "Soi Charoen Suk",
-    "row": 3.5,
-    "public": "unknown",
-    "frontage": 0,
-    "connectsToRow": null,
-    "buildingSetback": 6.33
-   }
-  ]
- },
- "building": {}
+  "id": "neg-life-frontage-11.99",
+  "kind": "negative",
+  "extends": "life-rama4-asoke",
+  "failsOn": "mr33.cl2",
+  "description": "Life with 11.99 m of frontage on Rama 4 instead of 12.19 m.",
+  "plot": {
+    "roads": [
+      {
+        "name": "Rama 4",
+        "row": 30,
+        "public": "public",
+        "frontage": 11.99,
+        "connectsToRow": 30,
+        "buildingSetback": 60.59
+      },
+      {
+        "name": "Soi Charoen Suk",
+        "row": 3.5,
+        "public": "unknown",
+        "frontage": 0,
+        "connectsToRow": null,
+        "buildingSetback": 6.33
+      }
+    ]
+  },
+  "building": {}
 }

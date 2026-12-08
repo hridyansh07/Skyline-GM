@@ -29,7 +29,8 @@ export function manifestFiles(): Map<string, ManifestFile> {
 // one form, and all whitespace removed (PDF text layers and OCR both break
 // Thai lines and words arbitrarily).
 // U+F700–U+F71A: positional variants of Thai marks in old PDF fonts.
-const PUA_STANDARD = "\u0E10\u0E34\u0E35\u0E36\u0E37\u0E48\u0E49\u0E4A\u0E4B\u0E4C\u0E48\u0E49\u0E4A\u0E4B\u0E4C\u0E0D\u0E31\u0E4D\u0E47\u0E48\u0E49\u0E4A\u0E4B\u0E4C\u0E38\u0E39\u0E3A";
+const PUA_STANDARD =
+  "\u0E10\u0E34\u0E35\u0E36\u0E37\u0E48\u0E49\u0E4A\u0E4B\u0E4C\u0E48\u0E49\u0E4A\u0E4B\u0E4C\u0E0D\u0E31\u0E4D\u0E47\u0E48\u0E49\u0E4A\u0E4B\u0E4C\u0E38\u0E39\u0E3A";
 const QUOTES = /[\u201C\u201D\u201E\u2018\u2019'"]/;
 
 // Folds one raw string to the compared form and returns, for each output

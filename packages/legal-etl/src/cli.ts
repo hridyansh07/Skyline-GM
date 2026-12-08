@@ -93,7 +93,16 @@ async function retrieve(f: { via: string; url: string }, browser: BrowserSession
   }
   const tmp = saveBase ? saveBase + ".download" : undefined;
   const r = await download(f.url, tmp, { keepFree });
-  const out: Retrieved = { status: r.status, final_url: r.finalUrl, headers: r.headers, error: r.error, sha256: r.sha256, bytes: r.bytes, magic: r.magic, skipped: r.skipped };
+  const out: Retrieved = {
+    status: r.status,
+    final_url: r.finalUrl,
+    headers: r.headers,
+    error: r.error,
+    sha256: r.sha256,
+    bytes: r.bytes,
+    magic: r.magic,
+    skipped: r.skipped,
+  };
   if (tmp && r.ok) await rename(tmp, (out.file = saveBase + extOf(r.magic)));
   return out;
 }
@@ -102,12 +111,18 @@ async function retrieve(f: { via: string; url: string }, browser: BrowserSession
 async function listDraft(): Promise<{ files: SourceFile[]; listing: Manifest["draft_listing"] }> {
   const page = path.join(DATA_DIR, "draft4-posting-page.html");
   const r = await download(DRAFT_PAGE, page);
-  const listing = { url: `${DRAFT_PAGE}#${DRAFT_ANCHOR}`, http: httpFacts({ status: r.status, final_url: r.finalUrl, headers: r.headers, error: r.error }), sha256: r.sha256 ?? null, documents: 0 };
+  const listing = {
+    url: `${DRAFT_PAGE}#${DRAFT_ANCHOR}`,
+    http: httpFacts({ status: r.status, final_url: r.finalUrl, headers: r.headers, error: r.error }),
+    sha256: r.sha256 ?? null,
+    documents: 0,
+  };
   if (!r.ok) throw Object.assign(new Error(`draft listing unreachable: ${r.status ?? r.error}`), { listing });
   const html = await readFile(page, "utf8");
   const start = html.indexOf(`class="${DRAFT_ANCHOR}"`);
   if (start < 0) throw Object.assign(new Error(`draft listing: no ${DRAFT_ANCHOR} block on the page`), { listing });
-  const re = /<a class="p90-item[^"]*"\s+href="https:\/\/drive\.google\.com\/file\/d\/([\w-]+)\/[^"]*"[\s\S]*?<span class="p90-number">(\d+)<\/span>\s*<span class="p90-title">([\s\S]*?)<\/span>/g;
+  const re =
+    /<a class="p90-item[^"]*"\s+href="https:\/\/drive\.google\.com\/file\/d\/([\w-]+)\/[^"]*"[\s\S]*?<span class="p90-number">(\d+)<\/span>\s*<span class="p90-title">([\s\S]*?)<\/span>/g;
   const files: SourceFile[] = [...html.slice(start).matchAll(re)].map(([, drive, n, title]) => ({
     id: `draft4-${n.padStart(2, "0")}`,
     instrument: "bkk-plan-draft4",
@@ -144,7 +159,13 @@ async function fetchOne(f: SourceFile, browser: BrowserSession, problems: string
   await mkdir(dir, { recursive: true });
   const fetched_at = new Date().toISOString();
   // EIA reports are 0.4–2 GB: a copy already on disk is hashed, and the URL is only asked for headers.
-  const existing = f.dir === "eia" ? [f.local_copy, `${f.id}.pdf`, `${f.id}.zip`].filter((n): n is string => !!n).map((n) => path.join(dir, n)).find((p) => existsSync(p)) : undefined;
+  const existing =
+    f.dir === "eia"
+      ? [f.local_copy, `${f.id}.pdf`, `${f.id}.zip`]
+          .filter((n): n is string => !!n)
+          .map((n) => path.join(dir, n))
+          .find((p) => existsSync(p))
+      : undefined;
   let got: Retrieved;
   if (existing) {
     const h = await peek(f.url);
@@ -351,8 +372,9 @@ async function verify(withEia: boolean) {
       }
       process.stderr.write(`checking ${f.id}\n`);
       const got = await retrieve({ via: f.via, url: f.source_url }, browser);
-      if (!got.sha256) rows.push(["unreachable", f.id, got.status !== null ? `HTTP ${got.status}` : got.error ?? "no response"]);
-      else if (got.sha256 !== f.sha256) rows.push(["changed", f.id, `sha256 ${f.sha256?.slice(0, 12)} -> ${got.sha256.slice(0, 12)}, ${f.bytes} -> ${got.bytes} bytes`]);
+      if (!got.sha256) rows.push(["unreachable", f.id, got.status !== null ? `HTTP ${got.status}` : (got.error ?? "no response")]);
+      else if (got.sha256 !== f.sha256)
+        rows.push(["changed", f.id, `sha256 ${f.sha256?.slice(0, 12)} -> ${got.sha256.slice(0, 12)}, ${f.bytes} -> ${got.bytes} bytes`]);
       else rows.push(["unchanged", f.id, `sha256 ${got.sha256.slice(0, 12)}, ${got.bytes} bytes`]);
     }
     for (const d of listed ?? []) {

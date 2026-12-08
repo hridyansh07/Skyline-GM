@@ -4,16 +4,16 @@
 
 ## Rule record
 
-| field | meaning |
-|---|---|
-| `id` | stable id, `<instrument>.<clause>[.<para/item>]`, e.g. `plan2556.cl20.p2.9`, `mr55.cl44` |
-| `layer` | `zone`, `road`, `transit`, `use-size`, `bonus` or `building-control` |
-| `applies` | applicability, e.g. building type, floor-area tier, high-rise / extra-large |
-| `constraint` | `kind` plus numeric parameters; the engine switches on `kind` |
-| `citation` | instrument, clause in English and Thai, and `amendedBy` when an amendment replaced the text |
-| `thai[]` | verbatim excerpts: manifest file id, sha256, pdf page, printed page, text, `read` (`text-layer` or `ocr`), and `adjudications` for OCR misreadings fixed from the page image |
-| `gloss` | English summary, always `authoritative: false` |
-| `notes` | interpretation, open questions, consultant comparisons |
+| field        | meaning                                                                                                                                                                      |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`         | stable id, `<instrument>.<clause>[.<para/item>]`, e.g. `plan2556.cl20.p2.9`, `mr55.cl44`                                                                                     |
+| `layer`      | `zone`, `road`, `transit`, `use-size`, `bonus` or `building-control`                                                                                                         |
+| `applies`    | applicability, e.g. building type, floor-area tier, high-rise / extra-large                                                                                                  |
+| `constraint` | `kind` plus numeric parameters; the engine switches on `kind`                                                                                                                |
+| `citation`   | instrument, clause in English and Thai, and `amendedBy` when an amendment replaced the text                                                                                  |
+| `thai[]`     | verbatim excerpts: manifest file id, sha256, pdf page, printed page, text, `read` (`text-layer` or `ocr`), and `adjudications` for OCR misreadings fixed from the page image |
+| `gloss`      | English summary, always `authoritative: false`                                                                                                                               |
+| `notes`      | interpretation, open questions, consultant comparisons                                                                                                                       |
 
 The bundle header also records `version`, `inForceFrom`, `sources` (manifest file id, sha256 and role of every file read), `amendmentReview` (the plan correction notice, Ordinance 2569, MR 42, 50, 58, 61, 66, 68 and 69, and whether each touches a clause used) and `subZoneCheck`.
 

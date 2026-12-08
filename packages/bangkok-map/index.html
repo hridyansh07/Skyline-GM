@@ -1,14 +1,16 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#132e2e">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#132e2e" />
     <title>Skyline GM | Bangkok site study</title>
   </head>
   <body>
     <header>
-      <div class="brand"><span class="mark" aria-hidden="true">▥</span><span>Skyline <strong>GM</strong></span></div>
+      <div class="brand">
+        <span class="mark" aria-hidden="true">▥</span><span>Skyline <strong>GM</strong></span>
+      </div>
       <span class="header-detail">Bangkok site study</span>
       <span class="plan">2013 enacted plan</span>
     </header>
@@ -21,9 +23,9 @@
         <details id="map-layers" hidden>
           <summary>Layers</summary>
           <div class="layer-options">
-            <label><input id="layer-mrt" type="checkbox" checked> MRT stations</label>
-            <label><input id="layer-landmarks" type="checkbox" checked> Landmark buildings</label>
-            <label><input id="layer-radius" type="checkbox" aria-describedby="radius-note"> 500 m MRT radius</label>
+            <label><input id="layer-mrt" type="checkbox" checked /> MRT stations</label>
+            <label><input id="layer-landmarks" type="checkbox" checked /> Landmark buildings</label>
+            <label><input id="layer-radius" type="checkbox" aria-describedby="radius-note" /> 500 m MRT radius</label>
             <p id="radius-note">Straight-line distance from mapped station points. Reference only; FAR eligibility is not evaluated.</p>
           </div>
         </details>
@@ -33,7 +35,10 @@
         <div class="map-footer">
           <div class="map-overlays">
             <div id="map-key">
-              <div class="legend" aria-label="Map legend"><span class="zone">พ.3-27</span><span class="buildings">Buildings</span><span class="water">Waterways</span><span id="mrt-key" class="station">MRT</span><span id="radius-key" class="radius-key" hidden>500 m MRT reference</span></div>
+              <div class="legend" aria-label="Map legend">
+                <span class="zone">พ.3-27</span><span class="buildings">Buildings</span><span class="water">Waterways</span
+                ><span id="mrt-key" class="station">MRT</span><span id="radius-key" class="radius-key" hidden>500 m MRT reference</span>
+              </div>
               <div id="map-scale-bar"></div>
             </div>
             <div id="skyline-tools" hidden>
@@ -42,14 +47,17 @@
                   <label for="shadow-time">Building shadows</label>
                   <span id="shadow-clock" aria-hidden="true"></span>
                 </div>
-                <input id="shadow-time" type="range" min="360" max="1140" step="5" value="720" aria-describedby="shadow-note">
-                <p id="shadow-note">20 Mar · Bangkok time (UTC+7)<br>Estimated from modeled buildings</p>
+                <input id="shadow-time" type="range" min="360" max="1140" step="5" value="720" aria-describedby="shadow-note" />
+                <p id="shadow-note">20 Mar · Bangkok time (UTC+7)<br />Estimated from modeled buildings</p>
               </div>
               <div class="skyline-note">Estimated buildings · Drag to orbit · Scroll to zoom · Orange: พ.3-27</div>
             </div>
             <div class="scale-control">
               <label for="view-scale">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <circle cx="10.5" cy="10.5" r="6.5" />
+                  <path d="m16 16 4.5 4.5" />
+                </svg>
                 <span id="scale-label">Zoom scale</span>
               </label>
               <select id="view-scale" disabled>
@@ -65,38 +73,57 @@
       </section>
       <aside aria-label="Site details">
         <section id="site-study" aria-label="Plot inputs">
-        <p class="eyebrow">Khlong Toei · Bangkok</p>
-        <h1>Site study <span lang="th">พ.3-27</span></h1>
-        <p class="intro">Draw a plot and confirm the road it faces. Distances and areas use local ground metres.</p>
-        <div class="tools" role="group" aria-label="Map mode">
-          <button id="draw" type="button" aria-pressed="false" disabled>Draw plot</button>
-          <button id="edit" type="button" aria-pressed="false" disabled>Edit</button>
-          <button id="road" type="button" aria-pressed="false" disabled>Pick road</button>
-        </div>
-        <p class="hint" id="hint" role="status">Loading the surveyed map…</p>
-        <dl class="metrics">
-          <div><dt>Plot area</dt><dd id="area">—</dd></div>
-          <div><dt>Enacted zone</dt><dd id="zone">—</dd></div>
-          <div><dt>Nearest MRT</dt><dd id="transit">—</dd></div>
-          <div><dt>Canal edge</dt><dd id="canal">—</dd></div>
-        </dl>
-        <section class="road-details" aria-label="Facing road">
-          <span class="eyebrow">Facing road</span>
-          <p id="road-name">None selected</p>
-          <label for="row-override">Road ROW override (m)</label>
-          <input id="row-override" type="number" inputmode="decimal" min="0.01" step="any" placeholder="Choose a road first" disabled>
-          <p id="row-source" class="small">ROW is the full width between road boundaries.</p>
-        </section>
-        <label for="building">Building use</label>
-        <select id="building"><option value="condo">Condominium</option><option value="office">Commercial / Office</option><option value="hotel">Hotel</option></select>
-        <details id="far-bonuses">
-          <summary>Potential FAR bonuses</summary>
-          <label><input type="checkbox" value="public_open_space"> Public open space</label>
-          <label><input type="checkbox" value="stormwater_detention"> Stormwater detention</label>
-          <label><input type="checkbox" value="green_building"> Green building</label>
-          <label><input type="checkbox" value="public_parking"> Public parking</label>
-        </details>
-        <div class="footer"><p>Map inputs only. No legal envelope or compliance determination is available.</p><button id="clear" disabled>Clear plot</button></div>
+          <p class="eyebrow">Khlong Toei · Bangkok</p>
+          <h1>Site study <span lang="th">พ.3-27</span></h1>
+          <p class="intro">Draw a plot and confirm the road it faces. Distances and areas use local ground metres.</p>
+          <div class="tools" role="group" aria-label="Map mode">
+            <button id="draw" type="button" aria-pressed="false" disabled>Draw plot</button>
+            <button id="edit" type="button" aria-pressed="false" disabled>Edit</button>
+            <button id="road" type="button" aria-pressed="false" disabled>Pick road</button>
+          </div>
+          <p class="hint" id="hint" role="status">Loading the surveyed map…</p>
+          <dl class="metrics">
+            <div>
+              <dt>Plot area</dt>
+              <dd id="area">—</dd>
+            </div>
+            <div>
+              <dt>Enacted zone</dt>
+              <dd id="zone">—</dd>
+            </div>
+            <div>
+              <dt>Nearest MRT</dt>
+              <dd id="transit">—</dd>
+            </div>
+            <div>
+              <dt>Canal edge</dt>
+              <dd id="canal">—</dd>
+            </div>
+          </dl>
+          <section class="road-details" aria-label="Facing road">
+            <span class="eyebrow">Facing road</span>
+            <p id="road-name">None selected</p>
+            <label for="row-override">Road ROW override (m)</label>
+            <input id="row-override" type="number" inputmode="decimal" min="0.01" step="any" placeholder="Choose a road first" disabled />
+            <p id="row-source" class="small">ROW is the full width between road boundaries.</p>
+          </section>
+          <label for="building">Building use</label>
+          <select id="building">
+            <option value="condo">Condominium</option>
+            <option value="office">Commercial / Office</option>
+            <option value="hotel">Hotel</option>
+          </select>
+          <details id="far-bonuses">
+            <summary>Potential FAR bonuses</summary>
+            <label><input type="checkbox" value="public_open_space" /> Public open space</label>
+            <label><input type="checkbox" value="stormwater_detention" /> Stormwater detention</label>
+            <label><input type="checkbox" value="green_building" /> Green building</label>
+            <label><input type="checkbox" value="public_parking" /> Public parking</label>
+          </details>
+          <div class="footer">
+            <p>Map inputs only. No legal envelope or compliance determination is available.</p>
+            <button id="clear" disabled>Clear plot</button>
+          </div>
         </section>
         <section id="landmark-details" aria-labelledby="landmark-title" hidden>
           <button id="back-to-study" type="button">‹ Back to site study</button>
@@ -104,24 +131,47 @@
           <h1 id="landmark-title" tabindex="-1"></h1>
           <p class="intro">Measurements of the building shown on the map.</p>
           <dl class="metrics">
-            <div><dt>Skyline height</dt><dd id="landmark-height"></dd></div>
-            <div><dt>Mapped footprint</dt><dd id="landmark-area"></dd></div>
+            <div>
+              <dt>Skyline height</dt>
+              <dd id="landmark-height"></dd>
+            </div>
+            <div>
+              <dt>Mapped footprint</dt>
+              <dd id="landmark-area"></dd>
+            </div>
           </dl>
           <p id="landmark-sources" class="small"></p>
           <section id="landmark-eia" aria-label="Documented project figures" hidden>
             <p class="eyebrow">Documented project figures</p>
             <dl class="metrics">
-              <div><dt>Helideck level</dt><dd>+136.35 m</dd></div>
-              <div><dt>Storeys</dt><dd>39 + 1 basement</dd></div>
-              <div><dt>Project site area</dt><dd>8,830 m²</dd></div>
-              <div><dt>Approved footprint</dt><dd>2,648 m²</dd></div>
+              <div>
+                <dt>Helideck level</dt>
+                <dd>+136.35 m</dd>
+              </div>
+              <div>
+                <dt>Storeys</dt>
+                <dd>39 + 1 basement</dd>
+              </div>
+              <div>
+                <dt>Project site area</dt>
+                <dd>8,830 m²</dd>
+              </div>
+              <div>
+                <dt>Approved footprint</dt>
+                <dd>2,648 m²</dd>
+              </div>
             </dl>
-            <p class="small"><a href="https://eia.onep.go.th/services/web//doc/download-eia?id=10223" target="_blank" rel="noopener noreferrer">ONEP Smart EIA report 15250</a> (2.1 GB PDF), pp. 2-40, 2-47 to 2-49. These figures describe the approved design.</p>
+            <p class="small">
+              <a href="https://eia.onep.go.th/services/web//doc/download-eia?id=10223" target="_blank" rel="noopener noreferrer">ONEP Smart EIA report 15250</a>
+              (2.1 GB PDF), pp. 2-40, 2-47 to 2-49. These figures describe the approved design.
+            </p>
           </section>
         </section>
         <div id="landmark-picker" hidden>
           <label for="select-landmark">Inspect a landmark</label>
-          <select id="select-landmark"><option value="">Choose a building</option></select>
+          <select id="select-landmark">
+            <option value="">Choose a building</option>
+          </select>
         </div>
       </aside>
     </main>

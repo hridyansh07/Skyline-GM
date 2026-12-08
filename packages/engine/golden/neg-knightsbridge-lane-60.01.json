@@ -1,45 +1,45 @@
 {
- "id": "neg-knightsbridge-lane-60.01",
- "kind": "negative",
- "extends": "knightsbridge-prime-onnut",
- "failsOn": "mr55.cl44",
- "description": "Knightsbridge with the building 60.01 m long along Soi Mae Thongkham instead of 59.90 m: cl.46 no longer applies, so the public lane (ROW 1.96 m, nearest at 6.10 m) governs. The roof (+157.55) is checked at the east building line, 6.10 m from the lane (a lower bound for the roof's distance); the lane's plane allows 16.12 m there, and the roof would fail at any distance under 76.8 m.",
- "plot": {
-  "cornerRoads": {
-   "buildingLengthAlongNarrower": 60.01
-  }
- },
- "building": {
-  "heightPoints": [
-   {
-    "label": "roof (+157.55) at the east building line",
-    "distances": {
-     "Sukhumvit 77 (On Nut)": 40.8,
-     "Soi Mae Thongkham": 6.1
-    },
-    "height": 157.55
-   }
-  ]
- },
- "inputs": [
-  {
-   "field": "plot.cornerRoads.buildingLengthAlongNarrower (59.90 m in the EIA, raised to 60.01)",
-   "cite": [
-    {
-     "file": "eia-8058-report",
-     "page": 221,
-     "quote": "59.90 เมตร (ไม่เกิน 60 เมตร)"
+  "id": "neg-knightsbridge-lane-60.01",
+  "kind": "negative",
+  "extends": "knightsbridge-prime-onnut",
+  "failsOn": "mr55.cl44",
+  "description": "Knightsbridge with the building 60.01 m long along Soi Mae Thongkham instead of 59.90 m: cl.46 no longer applies, so the public lane (ROW 1.96 m, nearest at 6.10 m) governs. The roof (+157.55) is checked at the east building line, 6.10 m from the lane (a lower bound for the roof's distance); the lane's plane allows 16.12 m there, and the roof would fail at any distance under 76.8 m.",
+  "plot": {
+    "cornerRoads": {
+      "buildingLengthAlongNarrower": 60.01
     }
-   ]
-  }
- ],
- "expect": [
-  {
-   "quantity": "governing:mr55.cl44",
-   "rule": "mr55.cl44",
-   "expected": "Soi Mae Thongkham (cl.44 nearest public road)",
-   "tol": 0,
-   "cite": []
-  }
- ]
+  },
+  "building": {
+    "heightPoints": [
+      {
+        "label": "roof (+157.55) at the east building line",
+        "distances": {
+          "Sukhumvit 77 (On Nut)": 40.8,
+          "Soi Mae Thongkham": 6.1
+        },
+        "height": 157.55
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "field": "plot.cornerRoads.buildingLengthAlongNarrower (59.90 m in the EIA, raised to 60.01)",
+      "cite": [
+        {
+          "file": "eia-8058-report",
+          "page": 221,
+          "quote": "59.90 เมตร (ไม่เกิน 60 เมตร)"
+        }
+      ]
+    }
+  ],
+  "expect": [
+    {
+      "quantity": "governing:mr55.cl44",
+      "rule": "mr55.cl44",
+      "expected": "Soi Mae Thongkham (cl.44 nearest public road)",
+      "tol": 0,
+      "cite": []
+    }
+  ]
 }

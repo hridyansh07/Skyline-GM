@@ -154,7 +154,8 @@ export class BrowserSession {
       // Twice the plain-HTTP gap: Cloudflare escalates to a human check under sustained load.
       await politePause();
       await sleep(1500);
-      if (this.blocked.has(origin)) return { status: 0, finalUrl: url, headers: { "x-etl-error": `${origin}: Cloudflare human check was not completed` }, body: Buffer.alloc(0) };
+      if (this.blocked.has(origin))
+        return { status: 0, finalUrl: url, headers: { "x-etl-error": `${origin}: Cloudflare human check was not completed` }, body: Buffer.alloc(0) };
       let page: Page;
       try {
         page = await this.pageFor(origin, url, attempt > 0);

@@ -49,7 +49,9 @@ const checkSources = !process.argv.includes("--no-sources");
 
 // ---- fixtures, with `extends` deep-merged (arrays replace) ----
 const raw = new Map<string, Fixture>();
-for (const f of readdirSync(GOLDEN_DIR).filter((x) => x.endsWith(".json")).sort()) {
+for (const f of readdirSync(GOLDEN_DIR)
+  .filter((x) => x.endsWith(".json"))
+  .sort()) {
   const fx = JSON.parse(readFileSync(path.join(GOLDEN_DIR, f), "utf8")) as Fixture;
   raw.set(fx.id, fx);
 }
@@ -64,13 +66,21 @@ function resolve(id: string): Fixture {
   const f = raw.get(id)!;
   if (!f.extends) return f;
   const base = resolve(f.extends);
-  return { ...f, plot: merge(base.plot, f.plot) as Plot, building: merge(base.building, f.building) as Building, options: merge(base.options, f.options) as Options, inputs: [...(base.inputs ?? []), ...(f.inputs ?? [])] };
+  return {
+    ...f,
+    plot: merge(base.plot, f.plot) as Plot,
+    building: merge(base.building, f.building) as Building,
+    options: merge(base.options, f.options) as Options,
+    inputs: [...(base.inputs ?? []), ...(f.inputs ?? [])],
+  };
 }
 // The SDK's GoldenFixture enum must list exactly the fixture files.
 const listed = Object.values(GoldenFixture).sort();
 const onDisk = [...raw.keys()].sort();
 if (listed.join("\n") !== onDisk.join("\n")) {
-  process.stdout.write(`GoldenFixture enum out of date: only in enum ${listed.filter((x) => !raw.has(x)).join(", ") || "none"}; only on disk ${onDisk.filter((x) => !listed.includes(x as GoldenFixture)).join(", ") || "none"}\n`);
+  process.stdout.write(
+    `GoldenFixture enum out of date: only in enum ${listed.filter((x) => !raw.has(x)).join(", ") || "none"}; only on disk ${onDisk.filter((x) => !listed.includes(x as GoldenFixture)).join(", ") || "none"}\n`,
+  );
   process.exit(1);
 }
 const fixtures = [...raw.keys()].map(resolve).sort((a, b) => (a.kind === b.kind ? 0 : a.kind === "positive" ? -1 : 1));
@@ -106,7 +116,10 @@ function quantity(res: Result, q: string): number | string | undefined {
   }
   if (q.startsWith("governing:")) {
     const rule = q.slice("governing:".length);
-    return res.limits.heightPlane.filter((h) => h.rule === rule).map((h) => `${h.case ? `${h.case}: ` : ""}${h.road} (${h.reason})`).join("; ");
+    return res.limits.heightPlane
+      .filter((h) => h.rule === rule)
+      .map((h) => `${h.case ? `${h.case}: ` : ""}${h.road} (${h.reason})`)
+      .join("; ");
   }
   if (q.startsWith("check:")) {
     const [, rule, field] = q.split(":");
@@ -123,7 +136,8 @@ const rows: string[][] = [];
 let pass = 0;
 let fail = 0;
 let gaps = 0;
-const fmt = (x: number | string | undefined) => (x === undefined ? "—" : typeof x === "string" ? x : Number.isInteger(x) ? String(x) : String(Math.round(x * 10000) / 10000));
+const fmt = (x: number | string | undefined) =>
+  x === undefined ? "—" : typeof x === "string" ? x : Number.isInteger(x) ? String(x) : String(Math.round(x * 10000) / 10000);
 for (const fx of fixtures) {
   const res = engine.evaluate({ plot: fx.plot, building: fx.building, options: fx.options }).result;
   const fails = res.checks.filter((c) => c.status === "fail");
@@ -131,18 +145,37 @@ for (const fx of fixtures) {
     const warns = res.checks.filter((c) => c.status === "warning");
     const ok = fails.length === 0 && (fx.allowWarnings || warns.length === 0);
     ok ? pass++ : fail++;
-    const got = fails.length ? `fails: ${[...new Set(fails.map((c) => c.ruleId))].join(", ")}` : warns.length ? `warnings: ${[...new Set(warns.map((c) => c.ruleId))].join(", ")}` : "0 fail, 0 warning";
+    const got = fails.length
+      ? `fails: ${[...new Set(fails.map((c) => c.ruleId))].join(", ")}`
+      : warns.length
+        ? `warnings: ${[...new Set(warns.map((c) => c.ruleId))].join(", ")}`
+        : "0 fail, 0 warning";
     rows.push([fx.id, "all checks", fx.allowWarnings ? "no fail" : "no fail, no warning", got, ok ? "PASS" : "FAIL"]);
   } else if (fx.warnsOn) {
     const onRule = res.checks.filter((c) => c.ruleId === fx.warnsOn);
     const hit = onRule.some((c) => c.status === "warning") && !onRule.some((c) => c.status === "fail");
     hit ? pass++ : fail++;
-    rows.push([fx.id, fx.warnsOn, "warning, no fail", onRule.map((c) => c.status).filter((x) => x !== "not-evaluated").join(", ") || "none", hit ? "PASS" : "FAIL"]);
+    rows.push([
+      fx.id,
+      fx.warnsOn,
+      "warning, no fail",
+      onRule
+        .map((c) => c.status)
+        .filter((x) => x !== "not-evaluated")
+        .join(", ") || "none",
+      hit ? "PASS" : "FAIL",
+    ]);
   } else {
     const hit = fails.some((c) => c.ruleId === fx.failsOn);
     hit ? pass++ : fail++;
     const others = [...new Set(fails.map((c) => c.ruleId))].filter((r) => r !== fx.failsOn);
-    rows.push([fx.id, fx.failsOn!, "fail", hit ? `fail${others.length ? ` (also: ${others.join(", ")})` : ""}` : `no fail on it; fails: ${others.join(", ") || "none"}`, hit ? "PASS" : "FAIL"]);
+    rows.push([
+      fx.id,
+      fx.failsOn!,
+      "fail",
+      hit ? `fail${others.length ? ` (also: ${others.join(", ")})` : ""}` : `no fail on it; fails: ${others.join(", ") || "none"}`,
+      hit ? "PASS" : "FAIL",
+    ]);
   }
   for (const e of fx.expect ?? []) {
     const actual = quantity(res, e.quantity);
@@ -157,12 +190,22 @@ for (const fx of fixtures) {
     }
     const src = e.cite.map((c) => `pdf ${c.page}`).join(", ");
     const basis = e.quantity === "minGreenArea" ? ` (${res.limits.greenAreaBasis})` : "";
-    rows.push([fx.id, e.rule, `${e.quantity} = ${fmt(e.expected)}${typeof e.expected === "number" ? ` ±${e.tol}` : ""}${src ? ` (${src})` : ""}`, fmt(actual) + basis, result]);
+    rows.push([
+      fx.id,
+      e.rule,
+      `${e.quantity} = ${fmt(e.expected)}${typeof e.expected === "number" ? ` ±${e.tol}` : ""}${src ? ` (${src})` : ""}`,
+      fmt(actual) + basis,
+      result,
+    ]);
   }
 }
 
 const widths = [0, 1, 2, 3, 4].map((i) => Math.max(...rows.map((r) => r[i].length), ["fixture", "rule", "expected", "actual", "result"][i].length));
 const line = (r: string[]) => `| ${r.map((c, i) => c.padEnd(widths[i])).join(" | ")} |`;
-process.stdout.write([line(["fixture", "rule", "expected", "actual", "result"]), `|${widths.map((w) => "-".repeat(w + 2)).join("|")}|`, ...rows.map(line)].join("\n") + "\n");
-process.stdout.write(`\n${fixtures.length} fixtures (${fixtures.filter((f) => f.kind === "positive").length} positive, ${fixtures.filter((f) => f.kind === "negative").length} negative): ${pass} pass, ${fail} fail, ${gaps} documented gap(s)${checkSources ? `; ${quoteFails} source quote(s) missing` : ""}\n`);
+process.stdout.write(
+  [line(["fixture", "rule", "expected", "actual", "result"]), `|${widths.map((w) => "-".repeat(w + 2)).join("|")}|`, ...rows.map(line)].join("\n") + "\n",
+);
+process.stdout.write(
+  `\n${fixtures.length} fixtures (${fixtures.filter((f) => f.kind === "positive").length} positive, ${fixtures.filter((f) => f.kind === "negative").length} negative): ${pass} pass, ${fail} fail, ${gaps} documented gap(s)${checkSources ? `; ${quoteFails} source quote(s) missing` : ""}\n`,
+);
 process.exit(fail || quoteFails ? 1 : 0);

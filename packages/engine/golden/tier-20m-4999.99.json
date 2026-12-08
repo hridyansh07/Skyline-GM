@@ -1,10 +1,10 @@
 {
- "id": "tier-20m-4999.99",
- "kind": "positive",
- "extends": "tier-20m-base",
- "description": "4999.99 m² on the 20 m road, no station: below 5,000 m²: not prohibited.",
- "plot": {},
- "building": {
-  "floorArea": 4999.99
- }
+  "id": "tier-20m-4999.99",
+  "kind": "positive",
+  "extends": "tier-20m-base",
+  "description": "4999.99 m² on the 20 m road, no station: below 5,000 m²: not prohibited.",
+  "plot": {},
+  "building": {
+    "floorArea": 4999.99
+  }
 }

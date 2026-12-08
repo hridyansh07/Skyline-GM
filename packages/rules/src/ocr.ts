@@ -59,7 +59,9 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [id, range] = process.argv.slice(2);
   const f = manifestFiles().get(id);
   if (!f) throw new Error(`no manifest file ${id}`);
-  const actual = createHash("sha256").update(readFileSync(path.join(REPO_ROOT, f.local_path))).digest("hex");
+  const actual = createHash("sha256")
+    .update(readFileSync(path.join(REPO_ROOT, f.local_path)))
+    .digest("hex");
   if (actual !== f.sha256) throw new Error(`${id}: sha256 ${actual} does not match the manifest`);
   const n = f.pdf?.page_count ?? 1;
   const [a, b] = (range ?? `1-${n}`).split("-").map(Number);

@@ -33,7 +33,10 @@ async function excerpt(ruleId: string, e: ExcerptSpec): Promise<Excerpt> {
   const read = readKind(f, e);
   const raw = await pageText(f, e.page, read);
   let text = extract(raw, e);
-  if (!text) throw new Error(`${ruleId}: anchors not found in ${e.file} p.${e.page} (${read}): ${JSON.stringify({ from: e.from, to: e.to, before: e.before, after: e.after })}`);
+  if (!text)
+    throw new Error(
+      `${ruleId}: anchors not found in ${e.file} p.${e.page} (${read}): ${JSON.stringify({ from: e.from, to: e.to, before: e.before, after: e.after })}`,
+    );
   for (const fx of e.fix ?? []) {
     const next = replaceNormalized(text, fx.ocr, fx.text);
     // A fix for a misreading at the other scale finds its corrected form already here.
@@ -86,5 +89,7 @@ if (process.argv[1]?.endsWith("build.ts")) {
   mkdirSync(BUNDLE_DIR, { recursive: true });
   const out = path.join(BUNDLE_DIR, `${b.id}.json`);
   writeFileSync(out, JSON.stringify(b, null, 1) + "\n");
-  process.stdout.write(`${b.rules.length} rules, ${b.rules.reduce((n, r) => n + r.thai.length, 0)} excerpts from ${b.sources.filter((s) => s.role === "cited").length} files → ${path.relative(REPO_ROOT, out)}\n`);
+  process.stdout.write(
+    `${b.rules.length} rules, ${b.rules.reduce((n, r) => n + r.thai.length, 0)} excerpts from ${b.sources.filter((s) => s.role === "cited").length} files → ${path.relative(REPO_ROOT, out)}\n`,
+  );
 }

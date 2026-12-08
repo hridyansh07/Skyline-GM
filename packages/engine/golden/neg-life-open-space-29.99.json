@@ -1,15 +1,15 @@
 {
- "id": "neg-life-open-space-29.99",
- "kind": "negative",
- "extends": "life-rama4-asoke",
- "failsOn": "bma2544.cl52.1",
- "description": "Life's plot with open space at 29.99% of land (2,648.117 m²). Floor area lowered to 58,000 m² (no bonus) so that OSR (4.5% × 58,000 = 2,610 m²) still passes and only the 30%-of-land rules fail.",
- "plot": {},
- "building": {
-  "floorArea": 58000,
-  "footprint": 6181.883,
-  "openSpace": 2648.117,
-  "greenArea": 2000,
-  "retentionM3": 0
- }
+  "id": "neg-life-open-space-29.99",
+  "kind": "negative",
+  "extends": "life-rama4-asoke",
+  "failsOn": "bma2544.cl52.1",
+  "description": "Life's plot with open space at 29.99% of land (2,648.117 m²). Floor area lowered to 58,000 m² (no bonus) so that OSR (4.5% × 58,000 = 2,610 m²) still passes and only the 30%-of-land rules fail.",
+  "plot": {},
+  "building": {
+    "floorArea": 58000,
+    "footprint": 6181.883,
+    "openSpace": 2648.117,
+    "greenArea": 2000,
+    "retentionM3": 0
+  }
 }

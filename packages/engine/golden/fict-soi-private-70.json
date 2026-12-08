@@ -1,48 +1,48 @@
 {
- "id": "fict-soi-private-70",
- "kind": "positive",
- "extends": "fict-corner-tower",
- "description": "V5: Side Soi not public, length along it 70 → soi ignored → Main Road nearest public → 104.",
- "plot": {
-  "roads": [
-   {
-    "name": "Main Road",
-    "row": 24,
-    "public": "public",
-    "frontage": 80,
-    "connectsToRow": 30,
-    "buildingSetback": 28
-   },
-   {
-    "name": "Side Soi",
-    "row": 8,
-    "public": "not-public",
-    "frontage": 80,
-    "connectsToRow": 24,
-    "buildingSetback": 8
-   }
-  ],
-  "cornerRoads": {
-   "buildingLengthAlongNarrower": 70
-  }
- },
- "building": {},
- "expect": [
-  {
-   "quantity": "governing:mr55.cl44",
-   "rule": "mr55.cl44",
-   "expected": "Main Road (cl.44 nearest public road)",
-   "tol": 0,
-   "derived": "soi ignored (hand calculation, research/fictional-building-handcalc.md)",
-   "cite": []
+  "id": "fict-soi-private-70",
+  "kind": "positive",
+  "extends": "fict-corner-tower",
+  "description": "V5: Side Soi not public, length along it 70 → soi ignored → Main Road nearest public → 104.",
+  "plot": {
+    "roads": [
+      {
+        "name": "Main Road",
+        "row": 24,
+        "public": "public",
+        "frontage": 80,
+        "connectsToRow": 30,
+        "buildingSetback": 28
+      },
+      {
+        "name": "Side Soi",
+        "row": 8,
+        "public": "not-public",
+        "frontage": 80,
+        "connectsToRow": 24,
+        "buildingSetback": 8
+      }
+    ],
+    "cornerRoads": {
+      "buildingLengthAlongNarrower": 70
+    }
   },
-  {
-   "quantity": "heightLimitAt:28",
-   "rule": "mr55.cl44",
-   "expected": 104,
-   "tol": 0.005,
-   "derived": "2 × (24 + 28) (hand calculation, research/fictional-building-handcalc.md)",
-   "cite": []
-  }
- ]
+  "building": {},
+  "expect": [
+    {
+      "quantity": "governing:mr55.cl44",
+      "rule": "mr55.cl44",
+      "expected": "Main Road (cl.44 nearest public road)",
+      "tol": 0,
+      "derived": "soi ignored (hand calculation, research/fictional-building-handcalc.md)",
+      "cite": []
+    },
+    {
+      "quantity": "heightLimitAt:28",
+      "rule": "mr55.cl44",
+      "expected": 104,
+      "tol": 0.005,
+      "derived": "2 × (24 + 28) (hand calculation, research/fictional-building-handcalc.md)",
+      "cite": []
+    }
+  ]
 }

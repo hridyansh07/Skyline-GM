@@ -1,12 +1,12 @@
 {
- "id": "fict-neg-station-500.01",
- "kind": "negative",
- "extends": "fict-corner-tower",
- "description": "V4: station 500.01 m and best road 24 m < 30 m → condo over 10,000 m² not permitted.",
- "plot": {
-  "stationDistanceM": 500.01
- },
- "building": {},
- "expect": [],
- "failsOn": "plan2556.cl20.p2.9"
+  "id": "fict-neg-station-500.01",
+  "kind": "negative",
+  "extends": "fict-corner-tower",
+  "description": "V4: station 500.01 m and best road 24 m < 30 m → condo over 10,000 m² not permitted.",
+  "plot": {
+    "stationDistanceM": 500.01
+  },
+  "building": {},
+  "expect": [],
+  "failsOn": "plan2556.cl20.p2.9"
 }

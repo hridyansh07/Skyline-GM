@@ -1,11 +1,11 @@
 {
- "id": "neg-knightsbridge-no-station",
- "kind": "negative",
- "extends": "knightsbridge-prime-onnut",
- "failsOn": "plan2556.cl20.p2.9",
- "description": "Knightsbridge with no station within 500 m: a 32,463 m² condominium on a 21.47 m road is prohibited (tier ข needs ROW ≥ 30 m).",
- "plot": {
-  "stationDistanceM": null
- },
- "building": {}
+  "id": "neg-knightsbridge-no-station",
+  "kind": "negative",
+  "extends": "knightsbridge-prime-onnut",
+  "failsOn": "plan2556.cl20.p2.9",
+  "description": "Knightsbridge with no station within 500 m: a 32,463 m² condominium on a 21.47 m road is prohibited (tier ข needs ROW ≥ 30 m).",
+  "plot": {
+    "stationDistanceM": null
+  },
+  "building": {}
 }

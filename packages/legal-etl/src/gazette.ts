@@ -21,7 +21,13 @@ const MAX_PAGES = 30;
 
 const toArabic = (s: string) => s.replace(/[๐-๙]/g, (d) => String(d.charCodeAt(0) - 0x0e50));
 const clean = (s: string) =>
-  s.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/\s+/g, " ").trim();
+  s
+    .replace(/<[^>]+>/g, "")
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#0?39;/g, "'")
+    .replace(/\s+/g, " ")
+    .trim();
 
 export function todayBE(): string {
   const [y, m, d] = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Bangkok" }).split("-");
@@ -48,7 +54,8 @@ export async function searchGazette(browser: BrowserSession, q: SearchQuery): Pr
     const shown = /แสดงข้อมูล\s*([๐-๙\d,]+)\s*-\s*([๐-๙\d,]+)\s*จาก<\/span>\s*<span[^>]*>“([๐-๙\d,]+)”/.exec(html);
     if (!shown) break; // no results
     total = Number(toArabic(shown[3]).replace(/,/g, ""));
-    const re = /<a target="_blank" href="([^"]+)" class="m-b-10"[^>]*>([\s\S]*?)<\/a>[\s\S]*?post-date[^>]*>[\s\S]*?<\/i>([^<]*)<\/span>[\s\S]*?fa-file-alt[^>]*><\/i>([^<]*)<\/span>/g;
+    const re =
+      /<a target="_blank" href="([^"]+)" class="m-b-10"[^>]*>([\s\S]*?)<\/a>[\s\S]*?post-date[^>]*>[\s\S]*?<\/i>([^<]*)<\/span>[\s\S]*?fa-file-alt[^>]*><\/i>([^<]*)<\/span>/g;
     const before = entries.length;
     for (const m of html.matchAll(re)) entries.push({ url: m[1], title: clean(m[2]), date_th: clean(m[3]), citation_text: clean(m[4]) });
     // A page that reports results but yields none means the page layout changed: fail loudly.

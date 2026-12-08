@@ -1,10 +1,10 @@
 {
- "id": "tier-20m-5000.01",
- "kind": "positive",
- "extends": "tier-20m-base",
- "description": "5000.01 m² on the 20 m road, no station: tier ก (5,000–10,000 m²) is allowed on a road with ROW ≥ 16 m; cl.36(3) met by the 20 m side.",
- "plot": {},
- "building": {
-  "floorArea": 5000.01
- }
+  "id": "tier-20m-5000.01",
+  "kind": "positive",
+  "extends": "tier-20m-base",
+  "description": "5000.01 m² on the 20 m road, no station: tier ก (5,000–10,000 m²) is allowed on a road with ROW ≥ 16 m; cl.36(3) met by the 20 m side.",
+  "plot": {},
+  "building": {
+    "floorArea": 5000.01
+  }
 }

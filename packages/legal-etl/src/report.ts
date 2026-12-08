@@ -22,10 +22,14 @@ function fileRow(f: FileEntry): string {
   const how = reading ? reading.method.replace("_", " ") + (reading.method === "visual_check" ? ` (${reading.detail})` : "") : "";
   const gi = f.gazette_index;
   const idx = !gi
-    ? f.route.startsWith("gazette") ? "not indexed" : "—"
-    : gi.matches_document === "exact" ? "matches"
-    : gi.matches_document === "series_letter_not_printed" ? `matches except series letter: ${gi.difference}`
-    : `**DIFFERS**${gi.difference ? `: ${gi.difference}` : ""}`;
+    ? f.route.startsWith("gazette")
+      ? "not indexed"
+      : "—"
+    : gi.matches_document === "exact"
+      ? "matches"
+      : gi.matches_document === "series_letter_not_printed"
+        ? `matches except series letter: ${gi.difference}`
+        : `**DIFFERS**${gi.difference ? `: ${gi.difference}` : ""}`;
   const pages = f.pdf ? `${f.pdf.page_count}${f.pdf.has_text_layer ? "" : " (scan)"}` : "—";
   const role = f.unverified ? "**UNVERIFIED** " + ROLE[f.role] : ROLE[f.role];
   const copy = f.copy_of ? ` of \`${f.copy_of}\`${f.identical_to_copy_of ? ", byte-identical" : ""}` : "";
@@ -71,7 +75,13 @@ export function renderReport(m: Manifest): string {
     out.push("");
   }
 
-  if (m.draft_listing) out.push("## Draft listing", "", `${m.draft_listing.documents} documents listed at ${m.draft_listing.url} (${httpText(m.draft_listing.http)}). They are tagged \`draft\` and are not law.`, "");
+  if (m.draft_listing)
+    out.push(
+      "## Draft listing",
+      "",
+      `${m.draft_listing.documents} documents listed at ${m.draft_listing.url} (${httpText(m.draft_listing.http)}). They are tagged \`draft\` and are not law.`,
+      "",
+    );
   out.push("## Hosts", "", "TLS verification is never disabled; a host that fails it is recorded here.", "");
   for (const h of m.hosts) out.push(`- ${h.url}: ${httpText(h.http)}`);
   out.push("");

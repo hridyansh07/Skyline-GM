@@ -48,7 +48,10 @@ const RE = {
 export function parseCitation(text: string): Citation {
   let t = toArabic(text);
   ABBR.forEach((a, i) => (t = t.split(a).join(` ${MONTHS[i]} `)));
-  t = strip(t).replace(/[|_()\[\]{}]/g, " ").replace(/\s+/g, " ").trim();
+  t = strip(t)
+    .replace(/[|_()\[\]{}]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
   const page = RE.page.exec(t);
   const volume = RE.volume.exec(t);
   const sec = RE.section.exec(t);
@@ -56,8 +59,7 @@ export function parseCitation(text: string): Citation {
   if (sec) {
     const letter = sec[2] ?? RE.letter.exec(t)?.[1];
     section = letter ? `${sec[1]} ${letter}` : sec[1];
-  }
-  else if (/ตอน/.test(t)) section = RE.sectionToken.exec(t)?.slice(1, 3).join(" ") ?? null;
+  } else if (/ตอน/.test(t)) section = RE.sectionToken.exec(t)?.slice(1, 3).join(" ") ?? null;
   const d = RE.date.exec(t);
   const m = d ? BARE.indexOf(d[2]) : -1;
   return {
@@ -76,7 +78,8 @@ export const isComplete = (c: Citation) => c.volume !== null && c.section !== nu
 // section number, so a letter present on one side only is not a disagreement.
 const sameSection = (a: string | null, b: string | null) => {
   if (a === b) return true;
-  const [an, al] = (a ?? "").split(" "), [bn, bl] = (b ?? "").split(" ");
+  const [an, al] = (a ?? "").split(" "),
+    [bn, bl] = (b ?? "").split(" ");
   return an === bn && (!al || !bl);
 };
 export const sameCitation = (a: Citation, b: Citation) =>
@@ -102,10 +105,14 @@ const head = (pageText: string) => pageText.replace(/\s+/g, " ").trim().slice(0,
 const OCR_SCALES = "2,3,4,6";
 function ocrTop(pdfPath: string, page: number): { scale: string; text: string }[] {
   const out = pdfkit(["ocr", pdfPath, String(page), "0.2", OCR_SCALES]);
-  return out.trim().split("\n").filter(Boolean).map((line) => {
-    const [scale, , ...rest] = line.split("\t");
-    return { scale, text: rest.join("\t").trim() };
-  });
+  return out
+    .trim()
+    .split("\n")
+    .filter(Boolean)
+    .map((line) => {
+      const [scale, , ...rest] = line.split("\t");
+      return { scale, text: rest.join("\t").trim() };
+    });
 }
 
 // Reads the citation printed on page 1. Order: the text layer; then OCR of the

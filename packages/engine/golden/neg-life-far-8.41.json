@@ -1,11 +1,11 @@
 {
- "id": "neg-life-far-8.41",
- "kind": "negative",
- "extends": "life-rama4-asoke",
- "failsOn": "plan2556.cl20.p3.1",
- "description": "Life with FAR 8.41 (8.41 × 8,830 = 74,260.3 m²), above the 8.4 cap even with full retention.",
- "plot": {},
- "building": {
-  "floorArea": 74260.3
- }
+  "id": "neg-life-far-8.41",
+  "kind": "negative",
+  "extends": "life-rama4-asoke",
+  "failsOn": "plan2556.cl20.p3.1",
+  "description": "Life with FAR 8.41 (8.41 × 8,830 = 74,260.3 m²), above the 8.4 cap even with full retention.",
+  "plot": {},
+  "building": {
+    "floorArea": 74260.3
+  }
 }

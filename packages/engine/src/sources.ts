@@ -30,7 +30,11 @@ function readings(file: string, page: number): { how: string; texts: string[] } 
         mkdirSync(path.dirname(PDFPAGE), { recursive: true });
         execFileSync("swiftc", ["-O", path.join(REPO_ROOT, "packages/rules/src/pdfpage.swift"), "-o", PDFPAGE], { stdio: "inherit" });
       }
-      const text = execFileSync(PDFPAGE, ["text", path.join(REPO_ROOT, f.local_path), String(page)], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 1 << 26 });
+      const text = execFileSync(PDFPAGE, ["text", path.join(REPO_ROOT, f.local_path), String(page)], {
+        encoding: "utf8",
+        stdio: ["ignore", "pipe", "ignore"],
+        maxBuffer: 1 << 26,
+      });
       pageCache.set(key, { how: "text layer", texts: [text] });
     }
   }

@@ -1,40 +1,40 @@
 {
- "id": "neg-life-soi-public-60.01",
- "kind": "negative",
- "extends": "life-rama4-asoke",
- "failsOn": "mr55.cl44",
- "description": "Life with Soi Charoen Suk taken as public and the building 60.01 m long along it: cl.46 no longer hands the soi to Rama 4, so the soi (ROW 3.5 m, nearest at 6.33 m) governs. The heli deck (136.35 m) at 6.33 m from the soi is far above its plane (19.66 m).",
- "plot": {
-  "roads": [
-   {
-    "name": "Rama 4",
-    "row": 30,
-    "public": "public",
-    "frontage": 12.19,
-    "connectsToRow": 30,
-    "buildingSetback": 60.59
-   },
-   {
-    "name": "Soi Charoen Suk",
-    "row": 3.5,
-    "public": "public",
-    "frontage": 0,
-    "connectsToRow": null,
-    "buildingSetback": 6.33
-   }
-  ],
-  "cornerRoads": {
-   "buildingLengthAlongNarrower": 60.01
-  }
- },
- "building": {},
- "expect": [
-  {
-   "quantity": "governing:mr55.cl44",
-   "rule": "mr55.cl44",
-   "expected": "Soi Charoen Suk (cl.44 nearest public road)",
-   "tol": 0,
-   "cite": []
-  }
- ]
+  "id": "neg-life-soi-public-60.01",
+  "kind": "negative",
+  "extends": "life-rama4-asoke",
+  "failsOn": "mr55.cl44",
+  "description": "Life with Soi Charoen Suk taken as public and the building 60.01 m long along it: cl.46 no longer hands the soi to Rama 4, so the soi (ROW 3.5 m, nearest at 6.33 m) governs. The heli deck (136.35 m) at 6.33 m from the soi is far above its plane (19.66 m).",
+  "plot": {
+    "roads": [
+      {
+        "name": "Rama 4",
+        "row": 30,
+        "public": "public",
+        "frontage": 12.19,
+        "connectsToRow": 30,
+        "buildingSetback": 60.59
+      },
+      {
+        "name": "Soi Charoen Suk",
+        "row": 3.5,
+        "public": "public",
+        "frontage": 0,
+        "connectsToRow": null,
+        "buildingSetback": 6.33
+      }
+    ],
+    "cornerRoads": {
+      "buildingLengthAlongNarrower": 60.01
+    }
+  },
+  "building": {},
+  "expect": [
+    {
+      "quantity": "governing:mr55.cl44",
+      "rule": "mr55.cl44",
+      "expected": "Soi Charoen Suk (cl.44 nearest public road)",
+      "tol": 0,
+      "cite": []
+    }
+  ]
 }

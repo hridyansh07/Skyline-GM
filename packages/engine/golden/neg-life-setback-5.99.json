@@ -1,11 +1,11 @@
 {
- "id": "neg-life-setback-5.99",
- "kind": "negative",
- "extends": "life-rama4-asoke",
- "failsOn": "mr33.cl4",
- "description": "Life with its closest outer edge 5.99 m from a neighbour's boundary.",
- "plot": {},
- "building": {
-  "minBoundarySetback": 5.99
- }
+  "id": "neg-life-setback-5.99",
+  "kind": "negative",
+  "extends": "life-rama4-asoke",
+  "failsOn": "mr33.cl4",
+  "description": "Life with its closest outer edge 5.99 m from a neighbour's boundary.",
+  "plot": {},
+  "building": {
+    "minBoundarySetback": 5.99
+  }
 }

@@ -1,32 +1,59 @@
 import {
-  Box3, BufferGeometry, CircleGeometry, Color, DirectionalLight, DoubleSide, Float32BufferAttribute, Frustum, Group,
-  HemisphereLight, LineBasicMaterial, LineLoop, Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial, NotEqualStencilFunc,
-  Object3D, PerspectiveCamera, PlaneGeometry, ReplaceStencilOp, Scene, SphereGeometry,
-  Vector3, WebGLRenderer,
-} from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { MeshoptDecoder } from 'meshoptimizer/decoder';
-import earcut, { flatten } from 'earcut';
-import { transform } from 'ol/proj.js';
-import { CRS, local, type EN, type Manifest } from './context';
-import { mrtRadius, type mapOverlays } from './layers';
+  Box3,
+  BufferGeometry,
+  CircleGeometry,
+  Color,
+  DirectionalLight,
+  DoubleSide,
+  Float32BufferAttribute,
+  Frustum,
+  Group,
+  HemisphereLight,
+  LineBasicMaterial,
+  LineLoop,
+  Matrix4,
+  Mesh,
+  MeshBasicMaterial,
+  MeshStandardMaterial,
+  NotEqualStencilFunc,
+  Object3D,
+  PerspectiveCamera,
+  PlaneGeometry,
+  ReplaceStencilOp,
+  Scene,
+  SphereGeometry,
+  Vector3,
+  WebGLRenderer,
+} from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "meshoptimizer/decoder";
+import earcut, { flatten } from "earcut";
+import { transform } from "ol/proj.js";
+import { CRS, local, type EN, type Manifest } from "./context";
+import { mrtRadius, type mapOverlays } from "./layers";
 
-type Anchors = ReturnType<typeof mapOverlays>['anchors'];
-const labelOrder = ['mrt', 'landmarks', 'roadNames'] as const;
+type Anchors = ReturnType<typeof mapOverlays>["anchors"];
+const labelOrder = ["mrt", "landmarks", "roadNames"] as const;
 const shadowHeight = 0.12;
 const radians = Math.PI / 180;
 
 // NOAA fractional-year approximation for March 20 (day 79, non-leap year).
-const yearAngle = 2 * Math.PI * 78 / 365;
-const equationOfTime = 229.18 * (0.000075 + 0.001868 * Math.cos(yearAngle) - 0.032077 * Math.sin(yearAngle)
-  - 0.014615 * Math.cos(2 * yearAngle) - 0.040849 * Math.sin(2 * yearAngle));
-const declination = 0.006918 - 0.399912 * Math.cos(yearAngle) + 0.070257 * Math.sin(yearAngle)
-  - 0.006758 * Math.cos(2 * yearAngle) + 0.000907 * Math.sin(2 * yearAngle)
-  - 0.002697 * Math.cos(3 * yearAngle) + 0.00148 * Math.sin(3 * yearAngle);
+const yearAngle = (2 * Math.PI * 78) / 365;
+const equationOfTime =
+  229.18 *
+  (0.000075 + 0.001868 * Math.cos(yearAngle) - 0.032077 * Math.sin(yearAngle) - 0.014615 * Math.cos(2 * yearAngle) - 0.040849 * Math.sin(2 * yearAngle));
+const declination =
+  0.006918 -
+  0.399912 * Math.cos(yearAngle) +
+  0.070257 * Math.sin(yearAngle) -
+  0.006758 * Math.cos(2 * yearAngle) +
+  0.000907 * Math.sin(2 * yearAngle) -
+  0.002697 * Math.cos(3 * yearAngle) +
+  0.00148 * Math.sin(3 * yearAngle);
 
 function free(root: Object3D) {
-  root.traverse(object => {
+  root.traverse((object) => {
     if (object instanceof Mesh || object instanceof LineLoop) {
       object.geometry.dispose();
       for (const material of Array.isArray(object.material) ? object.material : [object.material]) material.dispose();
@@ -35,17 +62,29 @@ function free(root: Object3D) {
   root.removeFromParent();
 }
 
-export function mountSkyline(target: HTMLElement, status: HTMLElement, shadowControl: HTMLElement, manifest: Manifest, assets: URL, center: EN,
-  plot: EN[] | undefined, zone: EN[][][], anchors: Anchors, layerVisible: (key: 'mrt' | 'landmarks' | 'radius') => boolean,
-  inspectLandmark: (name: string) => void, getScale: () => number, syncScale: (resolution: number) => void) {
-  if (manifest.crs !== CRS || !manifest.chunks.length) throw new Error('No metric skyline chunks available.');
+export function mountSkyline(
+  target: HTMLElement,
+  status: HTMLElement,
+  shadowControl: HTMLElement,
+  manifest: Manifest,
+  assets: URL,
+  center: EN,
+  plot: EN[] | undefined,
+  zone: EN[][][],
+  anchors: Anchors,
+  layerVisible: (key: "mrt" | "landmarks" | "radius") => boolean,
+  inspectLandmark: (name: string) => void,
+  getScale: () => number,
+  syncScale: (resolution: number) => void,
+) {
+  if (manifest.crs !== CRS || !manifest.chunks.length) throw new Error("No metric skyline chunks available.");
   const scene = new Scene();
-  scene.background = new Color('#d8e4e4');
-  scene.add(new HemisphereLight('#ffffff', '#b0a99b', 2.1));
-  const sun = new DirectionalLight('#fff0d5', 2.3);
+  scene.background = new Color("#d8e4e4");
+  scene.add(new HemisphereLight("#ffffff", "#b0a99b", 2.1));
+  const sun = new DirectionalLight("#fff0d5", 2.3);
   scene.add(sun);
-  const [lon, lat] = transform(manifest.origin, CRS, 'EPSG:4326');
-  const [northE, northN] = transform([lon, lat + 0.01], 'EPSG:4326', CRS);
+  const [lon, lat] = transform(manifest.origin, CRS, "EPSG:4326");
+  const [northE, northN] = transform([lon, lat + 0.01], "EPSG:4326", CRS);
   const gridNorth = new Vector3(northE - manifest.origin[0], 0, manifest.origin[1] - northN).normalize();
   const gridEast = new Vector3(-gridNorth.z, 0, gridNorth.x);
   const latitude = lat * radians;
@@ -53,74 +92,88 @@ export function mountSkyline(target: HTMLElement, status: HTMLElement, shadowCon
   const shadows = new Group();
   shadows.visible = false;
   shadows.matrixAutoUpdate = false;
-  const shadowMaterial = new MeshBasicMaterial({ color: '#202e37', transparent: true, depthWrite: false, side: DoubleSide,
-    forceSinglePass: true, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1,
-    stencilWrite: true, stencilFunc: NotEqualStencilFunc, stencilRef: 1, stencilZPass: ReplaceStencilOp });
+  const shadowMaterial = new MeshBasicMaterial({
+    color: "#202e37",
+    transparent: true,
+    depthWrite: false,
+    side: DoubleSide,
+    forceSinglePass: true,
+    polygonOffset: true,
+    polygonOffsetFactor: -1,
+    polygonOffsetUnits: -1,
+    stencilWrite: true,
+    stencilFunc: NotEqualStencilFunc,
+    stencilRef: 1,
+    stencilZPass: ReplaceStencilOp,
+  });
   scene.add(shadows);
-  const ground = new Mesh(new PlaneGeometry(24000, 24000), new MeshStandardMaterial({ color: '#9fab9d' }));
+  const ground = new Mesh(new PlaneGeometry(24000, 24000), new MeshStandardMaterial({ color: "#9fab9d" }));
   ground.rotation.x = -Math.PI / 2;
   ground.position.y = -0.1;
   scene.add(ground);
-  const stations = new Group(), buffers = new Group();
+  const stations = new Group(),
+    buffers = new Group();
   scene.add(stations, buffers);
   for (const { en, height } of anchors.mrt) {
-    const mark = new Mesh(new SphereGeometry(8, 12, 8), new MeshStandardMaterial({ color: '#195e90' }));
+    const mark = new Mesh(new SphereGeometry(8, 12, 8), new MeshStandardMaterial({ color: "#195e90" }));
     mark.position.set(...local(en, manifest.origin, height / 2));
     stations.add(mark);
-    const fill = new Mesh(new CircleGeometry(mrtRadius, 96), new MeshBasicMaterial({ color: '#488fbd', transparent: true,
-      opacity: 0.18, depthWrite: false }));
+    const fill = new Mesh(new CircleGeometry(mrtRadius, 96), new MeshBasicMaterial({ color: "#488fbd", transparent: true, opacity: 0.18, depthWrite: false }));
     fill.rotation.x = -Math.PI / 2;
     fill.position.set(...local(en, manifest.origin, 0.03));
     buffers.add(fill);
     const points = Array.from({ length: 96 }, (_, i) => {
-      const angle = 2 * Math.PI * i / 96;
+      const angle = (2 * Math.PI * i) / 96;
       return new Vector3(mrtRadius * Math.cos(angle), 0, mrtRadius * Math.sin(angle));
     });
-    const edge = new LineLoop(new BufferGeometry().setFromPoints(points), new LineBasicMaterial({ color: '#285c83' }));
+    const edge = new LineLoop(new BufferGeometry().setFromPoints(points), new LineBasicMaterial({ color: "#285c83" }));
     edge.position.set(...local(en, manifest.origin, 0.13));
     buffers.add(edge);
   }
   function outline(ring: EN[], color: string, height: number, depthTest: boolean) {
-    const line = new LineLoop(new BufferGeometry().setFromPoints(ring.slice(0, -1)
-      .map(en => new Vector3(...local(en, manifest.origin, height)))), new LineBasicMaterial({ color, depthTest,
-      depthWrite: depthTest, transparent: !depthTest }));
+    const line = new LineLoop(
+      new BufferGeometry().setFromPoints(ring.slice(0, -1).map((en) => new Vector3(...local(en, manifest.origin, height)))),
+      new LineBasicMaterial({ color, depthTest, depthWrite: depthTest, transparent: !depthTest }),
+    );
     if (!depthTest) line.renderOrder = 2;
     scene.add(line);
   }
-  const zoneFill = new MeshBasicMaterial({ color: '#efb681', opacity: 0.46, transparent: true, depthWrite: false, side: DoubleSide });
+  const zoneFill = new MeshBasicMaterial({ color: "#efb681", opacity: 0.46, transparent: true, depthWrite: false, side: DoubleSide });
   for (const polygon of zone) {
     // Ground overlays sit below the road surfaces (y = 0.05 m).
-    const rings = polygon.map(ring => ring.slice(0, -1).map(en => local(en, manifest.origin, 0.01)));
-    const { vertices, holes } = flatten(rings.map(ring => ring.map(([x, , z]) => [x, z])));
-    const geometry = new BufferGeometry().setAttribute('position', new Float32BufferAttribute(rings.flat(2), 3));
+    const rings = polygon.map((ring) => ring.slice(0, -1).map((en) => local(en, manifest.origin, 0.01)));
+    const { vertices, holes } = flatten(rings.map((ring) => ring.map(([x, , z]) => [x, z])));
+    const geometry = new BufferGeometry().setAttribute("position", new Float32BufferAttribute(rings.flat(2), 3));
     geometry.setIndex(earcut(vertices, holes, 2));
     const fill = new Mesh(geometry, zoneFill);
     fill.renderOrder = -1; // Keep MRT shading above the zoning wash where they overlap.
     scene.add(fill);
-    for (const ring of polygon) outline(ring, '#e26b2d', 0.2, true);
+    for (const ring of polygon) outline(ring, "#e26b2d", 0.2, true);
   }
-  if (plot) outline(plot, '#106257', 0.4, false);
+  if (plot) outline(plot, "#106257", 0.4, false);
 
-  const renderer = new WebGLRenderer({ antialias: true, powerPreference: 'low-power', stencil: true });
+  const renderer = new WebGLRenderer({ antialias: true, powerPreference: "low-power", stencil: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
-  renderer.domElement.setAttribute('aria-label', 'Orbit the site with drag; zoom with the scroll wheel');
+  renderer.domElement.setAttribute("aria-label", "Orbit the site with drag; zoom with the scroll wheel");
   target.append(renderer.domElement);
-  const labelPane = document.createElement('div');
-  labelPane.className = 'skyline-labels';
+  const labelPane = document.createElement("div");
+  labelPane.className = "skyline-labels";
   target.append(labelPane);
-  const labels = labelOrder.flatMap(kind => anchors[kind].map(anchor => {
-    const element = document.createElement(kind === 'landmarks' ? 'button' : 'span');
-    element.className = `skyline-label ${kind}`;
-    element.textContent = anchor.text;
-    if (element instanceof HTMLButtonElement) {
-      element.type = 'button';
-      element.title = 'View landmark measurements';
-      element.onclick = () => inspectLandmark(anchor.text);
-    }
-    labelPane.append(element);
-    const point = new Vector3(...local(anchor.en, manifest.origin));
-    return { kind, element, point, height: anchor.height, width: element.offsetWidth, heightPx: element.offsetHeight };
-  }));
+  const labels = labelOrder.flatMap((kind) =>
+    anchors[kind].map((anchor) => {
+      const element = document.createElement(kind === "landmarks" ? "button" : "span");
+      element.className = `skyline-label ${kind}`;
+      element.textContent = anchor.text;
+      if (element instanceof HTMLButtonElement) {
+        element.type = "button";
+        element.title = "View landmark measurements";
+        element.onclick = () => inspectLandmark(anchor.text);
+      }
+      labelPane.append(element);
+      const point = new Vector3(...local(anchor.en, manifest.origin));
+      return { kind, element, point, height: anchor.height, width: element.offsetWidth, heightPx: element.offsetHeight };
+    }),
+  );
   const projected = new Vector3();
   // Keep the full district inside the far plane on wide orbits, without losing depth precision at the road/ground layers.
   const camera = new PerspectiveCamera(47, 1, 12, 12000);
@@ -128,18 +181,20 @@ export function mountSkyline(target: HTMLElement, status: HTMLElement, shadowCon
   camera.position.copy(focus).add(new Vector3(100, 510, 650));
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.target.copy(focus);
-  const minDistance = 85, maxDistance = 1800;
+  const minDistance = 85,
+    maxDistance = 1800;
   controls.minDistance = minDistance;
   controls.maxDistance = maxDistance;
   controls.maxPolarAngle = Math.PI * 0.47;
   controls.update();
-  const viewHeightPerMetre = 2 * Math.tan(camera.fov * Math.PI / 360);
+  const viewHeightPerMetre = 2 * Math.tan((camera.fov * Math.PI) / 360);
   let viewportHeight = 0;
 
   const skyline = new Group();
   scene.add(skyline);
-  const chunks = manifest.chunks.map(chunk => ({ ...chunk, bounds: new Box3(
-    new Vector3(...chunk.box3.slice(0, 3)), new Vector3(...chunk.box3.slice(3, 6))),
+  const chunks = manifest.chunks.map((chunk) => ({
+    ...chunk,
+    bounds: new Box3(new Vector3(...chunk.box3.slice(0, 3)), new Vector3(...chunk.box3.slice(3, 6))),
   }));
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   const stillLoading = new Map<string, AbortController>();
@@ -149,34 +204,51 @@ export function mountSkyline(target: HTMLElement, status: HTMLElement, shadowCon
   const streamProjection = new Matrix4();
   const projectionView = new Matrix4();
   const shadowBounds = new Box3();
-  let frames = 0, evicted = 0, closed = false, ready = false;
+  let frames = 0,
+    evicted = 0,
+    closed = false,
+    ready = false;
   let cacheLimit = 48;
   let visible = new Set<string>();
   let needed = new Set<string>();
   let frame: number | undefined;
   let viewDirty = false;
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const rising = new Map<Group, Mesh[]>();
   let introStart: number | undefined;
   let rise = reducedMotion.matches ? 1 : 0.03;
 
   function drawLabels() {
-    const width = target.clientWidth, height = viewportHeight;
+    const width = target.clientWidth,
+      height = viewportHeight;
     const occupied: { left: number; top: number; right: number; bottom: number }[] = [];
     const names = new Set<string>();
-    const slider = shadowControl.getBoundingClientRect(), pane = target.getBoundingClientRect();
+    const slider = shadowControl.getBoundingClientRect(),
+      pane = target.getBoundingClientRect();
     for (const label of labels) {
       const { kind, element, point } = label;
-      projected.copy(point).setY(kind === 'landmarks' ? label.height * rise : label.height).project(camera);
-      const x = (projected.x + 1) * width / 2, y = (1 - projected.y) * height / 2;
-      const left = x - label.width / 2, right = x + label.width / 2;
-      const top = y - label.heightPx - 5, bottom = y - 5;
+      projected
+        .copy(point)
+        .setY(kind === "landmarks" ? label.height * rise : label.height)
+        .project(camera);
+      const x = ((projected.x + 1) * width) / 2,
+        y = ((1 - projected.y) * height) / 2;
+      const left = x - label.width / 2,
+        right = x + label.width / 2;
+      const top = y - label.heightPx - 5,
+        bottom = y - 5;
       const text = element.textContent!;
-      element.hidden = (kind !== 'roadNames' && !layerVisible(kind)) || names.has(text) || projected.z < -1 || projected.z > 1 ||
-        left < 10 || right > width - 10 || top < 68 || bottom > height - 90 ||
+      element.hidden =
+        (kind !== "roadNames" && !layerVisible(kind)) ||
+        names.has(text) ||
+        projected.z < -1 ||
+        projected.z > 1 ||
+        left < 10 ||
+        right > width - 10 ||
+        top < 68 ||
+        bottom > height - 90 ||
         (right > slider.left - pane.left && left < slider.right - pane.left && bottom > slider.top - pane.top && top < slider.bottom - pane.top) ||
-        occupied.some(box =>
-          left < box.right + 5 && right > box.left - 5 && top < box.bottom + 4 && bottom > box.top - 4);
+        occupied.some((box) => left < box.right + 5 && right > box.left - 5 && top < box.bottom + 4 && bottom > box.top - 4);
       if (element.hidden) continue;
       element.style.transform = `translate(${left}px,${top}px)`;
       occupied.push({ left, top, right, bottom });
@@ -191,8 +263,11 @@ export function mountSkyline(target: HTMLElement, status: HTMLElement, shadowCon
   function render(time: number) {
     frame = undefined;
     if (closed) return;
-    if (viewDirty) { viewDirty = false; updateChunks(); }
-    const pending = [...stillLoading.keys()].some(id => needed.has(id));
+    if (viewDirty) {
+      viewDirty = false;
+      updateChunks();
+    }
+    const pending = [...stillLoading.keys()].some((id) => needed.has(id));
     ready ||= !pending;
     if (rise < 1 && rising.size && (introStart !== undefined || ready)) {
       introStart ??= time + 180;
@@ -202,8 +277,8 @@ export function mountSkyline(target: HTMLElement, status: HTMLElement, shadowCon
       if (progress < 1) requestRender();
       else rising.clear();
     }
-    stations.visible = layerVisible('mrt');
-    buffers.visible = layerVisible('radius');
+    stations.visible = layerVisible("mrt");
+    buffers.visible = layerVisible("radius");
     // Collapse the prisms onto the ground plane. The stencil blends each pixel once, even where shadows overlap.
     shadows.matrix.set(1, offset.x * rise, 0, 0, 0, 0, 0, shadowHeight, 0, offset.z * rise, 1, 0, 0, 0, 0, 1);
     shadows.matrixWorldNeedsUpdate = true;
@@ -212,10 +287,9 @@ export function mountSkyline(target: HTMLElement, status: HTMLElement, shadowCon
     target.dataset.frames = String(++frames);
     target.dataset.cached = String(loaded.size);
     target.dataset.evicted = String(evicted);
-    target.dataset.visible = String([...loaded.keys()].filter(id => visible.has(id)).length);
-    const failedCount = [...failed].filter(id => needed.has(id)).length;
-    const message = failedCount ? `${failedCount} chunks could not load. Switch to 2D and back to retry.` :
-      ready ? '' : 'Loading skyline…';
+    target.dataset.visible = String([...loaded.keys()].filter((id) => visible.has(id)).length);
+    const failedCount = [...failed].filter((id) => needed.has(id)).length;
+    const message = failedCount ? `${failedCount} chunks could not load. Switch to 2D and back to retry.` : ready ? "" : "Loading skyline…";
     if (status.textContent !== message) {
       status.textContent = message;
       status.hidden = !message;
@@ -246,21 +320,29 @@ export function mountSkyline(target: HTMLElement, status: HTMLElement, shadowCon
     camera.updateMatrixWorld();
     // Prefetch beyond the drawn edges. Three.js still clips meshes against the actual camera.
     streamProjection.copy(camera.projectionMatrix);
-    streamProjection.elements[0] *= 0.90;
-    streamProjection.elements[5] *= 0.90;
+    streamProjection.elements[0] *= 0.9;
+    streamProjection.elements[5] *= 0.9;
     frustum.setFromProjectionMatrix(projectionView.multiplyMatrices(streamProjection, camera.matrixWorldInverse));
     visible = new Set();
-    const active = chunks.filter(({ id, bounds }) => {
-      if (frustum.intersectsBox(bounds)) { visible.add(id); return true; }
-      if (!shadows.visible) return false;
-      const { min, max } = bounds;
-      const dx = offset.x * max.y, dz = offset.z * max.y;
-      shadowBounds.min.set(min.x + Math.min(0, dx), shadowHeight, min.z + Math.min(0, dz));
-      shadowBounds.max.set(max.x + Math.max(0, dx), shadowHeight, max.z + Math.max(0, dz));
-      return frustum.intersectsBox(shadowBounds);
-    }).sort((a, b) => Number(visible.has(b.id)) - Number(visible.has(a.id)) ||
-      a.bounds.distanceToPoint(controls.target) - b.bounds.distanceToPoint(controls.target));
-    needed = new Set(active.map(c => c.id));
+    const active = chunks
+      .filter(({ id, bounds }) => {
+        if (frustum.intersectsBox(bounds)) {
+          visible.add(id);
+          return true;
+        }
+        if (!shadows.visible) return false;
+        const { min, max } = bounds;
+        const dx = offset.x * max.y,
+          dz = offset.z * max.y;
+        shadowBounds.min.set(min.x + Math.min(0, dx), shadowHeight, min.z + Math.min(0, dz));
+        shadowBounds.max.set(max.x + Math.max(0, dx), shadowHeight, max.z + Math.max(0, dz));
+        return frustum.intersectsBox(shadowBounds);
+      })
+      .sort(
+        (a, b) =>
+          Number(visible.has(b.id)) - Number(visible.has(a.id)) || a.bounds.distanceToPoint(controls.target) - b.bounds.distanceToPoint(controls.target),
+      );
+    needed = new Set(active.map((c) => c.id));
     for (const id of failed) if (!needed.has(id)) failed.delete(id);
     for (const [id, { model, silhouette }] of loaded) {
       model.visible = visible.has(id);
@@ -268,46 +350,65 @@ export function mountSkyline(target: HTMLElement, status: HTMLElement, shadowCon
     }
     for (const { id, file } of active) {
       const cached = loaded.get(id);
-      if (cached) { loaded.delete(id); loaded.set(id, cached); continue; }
+      if (cached) {
+        loaded.delete(id);
+        loaded.set(id, cached);
+        continue;
+      }
       if (stillLoading.has(id) || failed.has(id)) continue;
       const request = new AbortController();
       stillLoading.set(id, request);
       const url = new URL(`3d/${file}`, assets);
-      void fetch(url, { signal: request.signal }).then(response => {
-        if (!response.ok) throw new Error(`${id}: HTTP ${response.status}`);
-        return response.arrayBuffer();
-      }).then(bytes => loader.parseAsync(bytes, assets.href)).then(gltf => {
-        if (closed || request.signal.aborted) { free(gltf.scene); return; }
-        const silhouette = new Group();
-        const buildings: Mesh[] = [];
-        gltf.scene.traverse(object => {
-          if (!(object instanceof Mesh) || Array.isArray(object.material)) return;
-          if (object.material.name === 'roads') {
-            object.material.dispose();
-            object.material = new MeshBasicMaterial({ name: 'roads', color: '#e8e9e5', polygonOffset: true,
-              polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
-          } else if (object.material.name === 'roofs' || object.material.name === 'walls') {
-            buildings.push(object);
-            const shadow = new Mesh(object.geometry, shadowMaterial);
-            shadow.frustumCulled = false; // The projected chunk bounds already account for the shear.
-            shadow.renderOrder = 1;
-            silhouette.add(shadow);
+      void fetch(url, { signal: request.signal })
+        .then((response) => {
+          if (!response.ok) throw new Error(`${id}: HTTP ${response.status}`);
+          return response.arrayBuffer();
+        })
+        .then((bytes) => loader.parseAsync(bytes, assets.href))
+        .then((gltf) => {
+          if (closed || request.signal.aborted) {
+            free(gltf.scene);
+            return;
           }
+          const silhouette = new Group();
+          const buildings: Mesh[] = [];
+          gltf.scene.traverse((object) => {
+            if (!(object instanceof Mesh) || Array.isArray(object.material)) return;
+            if (object.material.name === "roads") {
+              object.material.dispose();
+              object.material = new MeshBasicMaterial({
+                name: "roads",
+                color: "#e8e9e5",
+                polygonOffset: true,
+                polygonOffsetFactor: -1,
+                polygonOffsetUnits: -1,
+              });
+            } else if (object.material.name === "roofs" || object.material.name === "walls") {
+              buildings.push(object);
+              const shadow = new Mesh(object.geometry, shadowMaterial);
+              shadow.frustumCulled = false; // The projected chunk bounds already account for the shear.
+              shadow.renderOrder = 1;
+              silhouette.add(shadow);
+            }
+          });
+          if (rise < 1 && buildings.length) {
+            for (const mesh of buildings) mesh.scale.y = rise;
+            rising.set(gltf.scene, buildings);
+          }
+          gltf.scene.visible = visible.has(id);
+          silhouette.visible = needed.has(id);
+          skyline.add(gltf.scene);
+          shadows.add(silhouette);
+          loaded.set(id, { model: gltf.scene, silhouette });
+          trimCache();
+        })
+        .catch(() => {
+          if (!request.signal.aborted) failed.add(id);
+        })
+        .finally(() => {
+          stillLoading.delete(id);
+          requestRender();
         });
-        if (rise < 1 && buildings.length) {
-          for (const mesh of buildings) mesh.scale.y = rise;
-          rising.set(gltf.scene, buildings);
-        }
-        gltf.scene.visible = visible.has(id);
-        silhouette.visible = needed.has(id);
-        skyline.add(gltf.scene);
-        shadows.add(silhouette);
-        loaded.set(id, { model: gltf.scene, silhouette });
-        trimCache();
-      }).catch(() => { if (!request.signal.aborted) failed.add(id); }).finally(() => {
-        stillLoading.delete(id);
-        requestRender();
-      });
     }
     trimCache();
   }
@@ -330,7 +431,7 @@ export function mountSkyline(target: HTMLElement, status: HTMLElement, shadowCon
     const resolution = getScale();
     if (!resolution || !viewportHeight) return false;
     // The horizontal scale at the orbit target depends on distance, not tilt.
-    const distance = resolution * viewportHeight / viewHeightPerMetre;
+    const distance = (resolution * viewportHeight) / viewHeightPerMetre;
     controls.minDistance = Math.min(minDistance, distance);
     controls.maxDistance = Math.max(maxDistance, distance);
     camera.position.sub(controls.target).setLength(distance).add(controls.target);
@@ -338,7 +439,7 @@ export function mountSkyline(target: HTMLElement, status: HTMLElement, shadowCon
   }
 
   function cameraChanged() {
-    syncScale(controls.getDistance() * viewHeightPerMetre / viewportHeight);
+    syncScale((controls.getDistance() * viewHeightPerMetre) / viewportHeight);
     update();
   }
 
@@ -350,7 +451,7 @@ export function mountSkyline(target: HTMLElement, status: HTMLElement, shadowCon
     renderer.setSize(target.clientWidth, viewportHeight, false);
     if (!setScale()) update();
   }
-  controls.addEventListener('change', cameraChanged);
+  controls.addEventListener("change", cameraChanged);
   const observer = new ResizeObserver(resize);
   observer.observe(target);
   resize();
@@ -360,7 +461,7 @@ export function mountSkyline(target: HTMLElement, status: HTMLElement, shadowCon
     if (frame !== undefined) cancelAnimationFrame(frame);
     rising.clear();
     observer.disconnect();
-    controls.removeEventListener('change', cameraChanged);
+    controls.removeEventListener("change", cameraChanged);
     controls.dispose();
     for (const request of stillLoading.values()) request.abort();
     stillLoading.clear();

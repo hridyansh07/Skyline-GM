@@ -1,10 +1,10 @@
 {
- "id": "tier-20m-10000",
- "kind": "positive",
- "extends": "tier-20m-base",
- "description": "10000 m² on the 20 m road, no station: exactly 10,000 m² is still tier ก.",
- "plot": {},
- "building": {
-  "floorArea": 10000
- }
+  "id": "tier-20m-10000",
+  "kind": "positive",
+  "extends": "tier-20m-base",
+  "description": "10000 m² on the 20 m road, no station: exactly 10,000 m² is still tier ก.",
+  "plot": {},
+  "building": {
+    "floorArea": 10000
+  }
 }

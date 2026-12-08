@@ -1,23 +1,23 @@
 {
- "id": "fict-green-1100-base",
- "kind": "positive",
- "extends": "fict-corner-tower",
- "description": "V2b: green 1,100 on the base-floor-area basis: needs 1,008, passes.",
- "plot": {},
- "building": {
-  "greenArea": 1100
- },
- "expect": [
-  {
-   "quantity": "minGreenArea",
-   "rule": "plan2556.cl20.p3.2.green",
-   "expected": 1008,
-   "tol": 0.005,
-   "derived": "50% × 4.5% × 44,800 (hand calculation, research/fictional-building-handcalc.md)",
-   "cite": []
+  "id": "fict-green-1100-base",
+  "kind": "positive",
+  "extends": "fict-corner-tower",
+  "description": "V2b: green 1,100 on the base-floor-area basis: needs 1,008, passes.",
+  "plot": {},
+  "building": {
+    "greenArea": 1100
+  },
+  "expect": [
+    {
+      "quantity": "minGreenArea",
+      "rule": "plan2556.cl20.p3.2.green",
+      "expected": 1008,
+      "tol": 0.005,
+      "derived": "50% × 4.5% × 44,800 (hand calculation, research/fictional-building-handcalc.md)",
+      "cite": []
+    }
+  ],
+  "options": {
+    "greenAreaBasis": "base-floor-area"
   }
- ],
- "options": {
-  "greenAreaBasis": "base-floor-area"
- }
 }
