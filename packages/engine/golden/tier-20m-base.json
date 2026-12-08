@@ -1,0 +1,36 @@
+{
+ "id": "tier-20m-base",
+ "kind": "positive",
+ "description": "Derived plot for the condominium size tiers: 2,000 m² on a 20 m road (20 m side, continuing at 20 m), no station within 500 m. Exactly 5,000 m² is not prohibited ('เกิน' is strict).",
+ "plot": {
+  "zone": "พ.3",
+  "landArea": 2000,
+  "roads": [
+   {
+    "name": "road",
+    "row": 20,
+    "frontage": 20,
+    "connectsToRow": 20,
+    "buildingSetback": 10
+   }
+  ],
+  "heightRoad": 0,
+  "stationDistanceM": null
+ },
+ "building": {
+  "use": "condominium",
+  "floorArea": 5000,
+  "height": 40,
+  "floors": 12,
+  "footprint": 600,
+  "greenArea": 1000,
+  "retentionM3": 0,
+  "minBoundarySetback": 6,
+  "fireAccessWidth": 12,
+  "frontOpenSpace": {
+   "width": 12,
+   "length": 30,
+   "perimeter": 120
+  }
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "id": "knightsbridge-bma-letter",
+ "kind": "positive",
+ "extends": "knightsbridge-prime-onnut",
+ "description": "The BMA City Planning letter กท 1706/2419 (22 Sep 2560) quoted in the Knightsbridge EIA: for +5,265.30 m² (total 32,481.30 m²) the plot needs at least 320 m³ of retention. Run at that floor area to compare the engine's retention requirement.",
+ "plot": {},
+ "building": {
+  "floorArea": 32481.3
+ },
+ "expect": [
+  {
+   "quantity": "retentionForDesignM3",
+   "rule": "plan2556.cl55",
+   "expected": 320,
+   "tol": 0.5,
+   "cite": [
+    {
+     "file": "eia-8058-report",
+     "page": 203,
+     "quote": "ไม่น้อยกว่า 320 ลูกบาศก์เมตร"
+    },
+    {
+     "file": "eia-8058-report",
+     "page": 203,
+     "quote": "32,481.30 ตารางเมตร"
+    }
+   ],
+   "gap": "cl.55 read proportionally gives 5,265.30 / 27,216 = 19.346% → 19.346 / 5 × 77.76 = 300.87 m³; the consultant's own table (pdf 202) gives 311.04 m³ for the full 20%. 320 m³ matches neither (it would earn 20.58%, capped at 20%, i.e. 32,659.20 m², not 32,481.30). The letter's method is not shown; not tuned."
+  }
+ ]
+}

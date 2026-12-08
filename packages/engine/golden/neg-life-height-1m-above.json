@@ -1,0 +1,17 @@
+{
+ "id": "neg-life-height-1m-above",
+ "kind": "negative",
+ "extends": "life-rama4-asoke",
+ "failsOn": "mr55.cl44",
+ "description": "Life with a point 1 m above the plane at its nearest wall: 182.18 m at 60.59 m (limit 181.18).",
+ "plot": {},
+ "building": {
+  "heightPoints": [
+   {
+    "label": "1 m above the plane",
+    "distance": 60.59,
+    "height": 182.18
+   }
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "@gm-bangkok/engine",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "golden": "tsx src/golden.ts",
+    "typecheck": "tsc -p ."
+  },
+  "devDependencies": {
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
