@@ -1,0 +1,7 @@
+# Durable local data: raw downloads, PDFs, caches. Survives crashes, never committed.
+.data/
+node_modules/
+dist/
+.env
+.env.*
+.DS_Store
