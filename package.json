@@ -1,0 +1,12 @@
+{
+  "name": "gm-bangkok",
+  "private": true,
+  "packageManager": "pnpm@10.20.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "legal:download": "pnpm --filter @gm-bangkok/legal-etl run download",
+    "legal:verify": "pnpm --filter @gm-bangkok/legal-etl run verify"
+  }
+}
