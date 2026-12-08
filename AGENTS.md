@@ -12,7 +12,10 @@ A browser tool for a Bangkok developer. Input: a plot drawn on a map, its zone, 
 
 ## TypeScript code
 
-- TypeScript, not JavaScript. Browser code compiles to ES2015 ESM with `strict`, `noUncheckedIndexedAccess`, `noImplicitOverride`, `noImplicitReturns`, `noFallthroughCasesInSwitch`, `noUnusedLocals` and `noUnusedParameters`, and `lib: ["es2015"]` so later built-ins fail to compile (see `packages/sdk/tsconfig.json`).
+- TypeScript, not JavaScript, built with TypeScript 7. Browser code compiles with `strict`, `noUncheckedIndexedAccess`, `noImplicitOverride`, `noImplicitReturns`, `noFallthroughCasesInSwitch`, `noUnusedLocals` and `noUnusedParameters`, and a `lib` no newer than its target, so later built-ins fail to compile:
+  - The SDK (`packages/sdk`) targets ES2015 ESM with `lib: ["es2015"]` (see `packages/sdk/tsconfig.json`).
+  - The map app (`packages/bangkok-map`) targets ES2016 with `lib: ["es2016", "dom", "dom.iterable"]`, and Vite builds it with `build.target: "es2016"`. ES2015 is the lowest it may go. Its Node build scripts (`tsconfig.node.json`) target ES2022 with the same strict flags.
+- The root pins TypeScript 6 for ESLint only, because typescript-eslint does not support TypeScript 7.
 - Use TS enums for static vocabularies known at build time: the zone and its sub-areas, the golden fixtures and their road names, stations and landmarks, rule ids, layers, check status, use, green-area basis, public status, governing reason. Build catalogs only from data in this repo; never invent stations, names or coordinates. User-drawn inputs (a drawn plot's roads) stay plain data.
 - Prefer classes whose constructor and methods take one options object, e.g. `new RuleEngine({ bundleJson })` and `engine.evaluate({ plot, building, options })`.
 - Validate inputs strictly at the boundary: no silent defaults; every problem is a typed `ValidationError` issue.

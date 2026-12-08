@@ -30,11 +30,13 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "meshoptimizer/decoder";
 import earcut, { flatten } from "earcut";
 import { transform } from "ol/proj.js";
-import { CRS, local, type EN, type Manifest } from "./context";
+import { CRS, local, point, type EN, type Manifest } from "./context";
+import { ChunkMaterial, Overlay } from "./enums";
 import { mrtRadius, type mapOverlays } from "./layers";
 
 type Anchors = ReturnType<typeof mapOverlays>["anchors"];
-const labelOrder = ["mrt", "landmarks", "roadNames"] as const;
+type LabelKind = Overlay.Mrt | Overlay.Landmarks | Overlay.RoadNames;
+const labelOrder: LabelKind[] = [Overlay.Mrt, Overlay.Landmarks, Overlay.RoadNames];
 const shadowHeight = 0.12;
 const radians = Math.PI / 180;
 
@@ -62,29 +64,31 @@ function free(root: Object3D) {
   root.removeFromParent();
 }
 
-export function mountSkyline(
-  target: HTMLElement,
-  status: HTMLElement,
-  shadowControl: HTMLElement,
-  manifest: Manifest,
-  assets: URL,
-  center: EN,
-  plot: EN[] | undefined,
-  zone: EN[][][],
-  anchors: Anchors,
-  layerVisible: (key: "mrt" | "landmarks" | "radius") => boolean,
-  inspectLandmark: (name: string) => void,
-  getScale: () => number,
-  syncScale: (resolution: number) => void,
-) {
-  if (manifest.crs !== CRS || !manifest.chunks.length) throw new Error("No metric skyline chunks available.");
+export interface SkylineOptions {
+  target: HTMLElement; // the pane the canvas and labels go in
+  status: HTMLElement; // loading and error messages
+  shadowControl: HTMLElement; // labels avoid it
+  manifest: Manifest; // validated by parseManifest
+  assets: URL; // base URL of 2d/ and 3d/
+  center: EN; // initial orbit focus
+  plot: EN[] | undefined; // the drawn plot's outer ring, if any
+  zone: EN[][][]; // the zone's polygons
+  anchors: Anchors;
+  layerVisible: (key: Overlay.Mrt | Overlay.Landmarks | Overlay.Radius) => boolean;
+  inspectLandmark: (name: string) => void;
+  getScale: () => number; // metres per pixel the scale control asks for, or 0 for free zoom
+  syncScale: (resolution: number) => void;
+}
+
+export function mountSkyline(options: SkylineOptions) {
+  const { target, status, shadowControl, manifest, assets, center, plot, zone, anchors, layerVisible, inspectLandmark, getScale, syncScale } = options;
   const scene = new Scene();
   scene.background = new Color("#d8e4e4");
   scene.add(new HemisphereLight("#ffffff", "#b0a99b", 2.1));
   const sun = new DirectionalLight("#fff0d5", 2.3);
   scene.add(sun);
-  const [lon, lat] = transform(manifest.origin, CRS, "EPSG:4326");
-  const [northE, northN] = transform([lon, lat + 0.01], "EPSG:4326", CRS);
+  const [lon, lat] = point(transform(manifest.origin, CRS, "EPSG:4326"));
+  const [northE, northN] = point(transform([lon, lat + 0.01], "EPSG:4326", CRS));
   const gridNorth = new Vector3(northE - manifest.origin[0], 0, manifest.origin[1] - northN).normalize();
   const gridEast = new Vector3(-gridNorth.z, 0, gridNorth.x);
   const latitude = lat * radians;
@@ -143,7 +147,9 @@ export function mountSkyline(
     // Ground overlays sit below the road surfaces (y = 0.05 m).
     const rings = polygon.map((ring) => ring.slice(0, -1).map((en) => local(en, manifest.origin, 0.01)));
     const { vertices, holes } = flatten(rings.map((ring) => ring.map(([x, , z]) => [x, z])));
-    const geometry = new BufferGeometry().setAttribute("position", new Float32BufferAttribute(rings.flat(2), 3));
+    const positions: number[] = [];
+    for (const ring of rings) for (const xyz of ring) positions.push(...xyz);
+    const geometry = new BufferGeometry().setAttribute("position", new Float32BufferAttribute(positions, 3));
     geometry.setIndex(earcut(vertices, holes, 2));
     const fill = new Mesh(geometry, zoneFill);
     fill.renderOrder = -1; // Keep MRT shading above the zoning wash where they overlap.
@@ -159,9 +165,10 @@ export function mountSkyline(
   const labelPane = document.createElement("div");
   labelPane.className = "skyline-labels";
   target.append(labelPane);
-  const labels = labelOrder.flatMap((kind) =>
-    anchors[kind].map((anchor) => {
-      const element = document.createElement(kind === "landmarks" ? "button" : "span");
+  const labels: { kind: LabelKind; element: HTMLElement; point: Vector3; height: number; width: number; heightPx: number }[] = [];
+  for (const kind of labelOrder)
+    for (const anchor of anchors[kind]) {
+      const element = document.createElement(kind === Overlay.Landmarks ? "button" : "span");
       element.className = `skyline-label ${kind}`;
       element.textContent = anchor.text;
       if (element instanceof HTMLButtonElement) {
@@ -171,9 +178,8 @@ export function mountSkyline(
       }
       labelPane.append(element);
       const point = new Vector3(...local(anchor.en, manifest.origin));
-      return { kind, element, point, height: anchor.height, width: element.offsetWidth, heightPx: element.offsetHeight };
-    }),
-  );
+      labels.push({ kind, element, point, height: anchor.height, width: element.offsetWidth, heightPx: element.offsetHeight });
+    }
   const projected = new Vector3();
   // Keep the full district inside the far plane on wide orbits, without losing depth precision at the road/ground layers.
   const camera = new PerspectiveCamera(47, 1, 12, 12000);
@@ -229,7 +235,7 @@ export function mountSkyline(
       const { kind, element, point } = label;
       projected
         .copy(point)
-        .setY(kind === "landmarks" ? label.height * rise : label.height)
+        .setY(kind === Overlay.Landmarks ? label.height * rise : label.height)
         .project(camera);
       const x = ((projected.x + 1) * width) / 2,
         y = ((1 - projected.y) * height) / 2;
@@ -239,7 +245,7 @@ export function mountSkyline(
         bottom = y - 5;
       const text = element.textContent!;
       element.hidden =
-        (kind !== "roadNames" && !layerVisible(kind)) ||
+        (kind !== Overlay.RoadNames && !layerVisible(kind)) ||
         names.has(text) ||
         projected.z < -1 ||
         projected.z > 1 ||
@@ -277,8 +283,8 @@ export function mountSkyline(
       if (progress < 1) requestRender();
       else rising.clear();
     }
-    stations.visible = layerVisible("mrt");
-    buffers.visible = layerVisible("radius");
+    stations.visible = layerVisible(Overlay.Mrt);
+    buffers.visible = layerVisible(Overlay.Radius);
     // Collapse the prisms onto the ground plane. The stencil blends each pixel once, even where shadows overlap.
     shadows.matrix.set(1, offset.x * rise, 0, 0, 0, 0, 0, shadowHeight, 0, offset.z * rise, 1, 0, 0, 0, 0, 1);
     shadows.matrixWorldNeedsUpdate = true;
@@ -296,7 +302,9 @@ export function mountSkyline(
     }
   }
 
-  function setShadowTime(minutes: number) {
+  // Minutes after midnight, Bangkok time. Returns whether the sun is up.
+  function setShadowTime(time: { minutes: number }) {
+    const { minutes } = time;
     const hourAngle = ((minutes + equationOfTime + 4 * (lon - 105)) / 4 - 180) * radians; // UTC+7 meridian.
     const east = -Math.cos(declination) * Math.sin(hourAngle);
     const north = Math.cos(latitude) * Math.sin(declination) - Math.sin(latitude) * Math.cos(declination) * Math.cos(hourAngle);
@@ -357,6 +365,10 @@ export function mountSkyline(
       }
       if (stillLoading.has(id) || failed.has(id)) continue;
       const request = new AbortController();
+      const settled = () => {
+        stillLoading.delete(id);
+        requestRender();
+      };
       stillLoading.set(id, request);
       const url = new URL(`3d/${file}`, assets);
       void fetch(url, { signal: request.signal })
@@ -374,16 +386,16 @@ export function mountSkyline(
           const buildings: Mesh[] = [];
           gltf.scene.traverse((object) => {
             if (!(object instanceof Mesh) || Array.isArray(object.material)) return;
-            if (object.material.name === "roads") {
+            if (object.material.name === ChunkMaterial.Roads) {
               object.material.dispose();
               object.material = new MeshBasicMaterial({
-                name: "roads",
+                name: ChunkMaterial.Roads,
                 color: "#e8e9e5",
                 polygonOffset: true,
                 polygonOffsetFactor: -1,
                 polygonOffsetUnits: -1,
               });
-            } else if (object.material.name === "roofs" || object.material.name === "walls") {
+            } else if (object.material.name === ChunkMaterial.Roofs || object.material.name === ChunkMaterial.Walls) {
               buildings.push(object);
               const shadow = new Mesh(object.geometry, shadowMaterial);
               shadow.frustumCulled = false; // The projected chunk bounds already account for the shear.
@@ -405,10 +417,7 @@ export function mountSkyline(
         .catch(() => {
           if (!request.signal.aborted) failed.add(id);
         })
-        .finally(() => {
-          stillLoading.delete(id);
-          requestRender();
-        });
+        .then(settled, settled);
     }
     trimCache();
   }

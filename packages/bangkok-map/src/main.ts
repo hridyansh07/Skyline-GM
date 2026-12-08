@@ -15,9 +15,11 @@ import Snap from "ol/interaction/Snap.js";
 import VectorLayer from "ol/layer/Vector.js";
 import VectorSource from "ol/source/Vector.js";
 import { Fill, Stroke, Style } from "ol/style.js";
-import { projection, readContext, type Context, type EN } from "./context";
+import { point, projection, readContext, type EN } from "./context";
+import { BuildingType, CanalUse, FarBonus, FeatureKind, HeightSource, MapMode, Overlay, RowSource, enumValues } from "./enums";
 import { mapOverlays } from "./layers";
 import { inZone, isValid, roadReference, waterDistance, type PlotInput } from "./plot";
+import { parseChoice, parseContext, parseManifest } from "./validate";
 
 const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const mapElement = el("map");
@@ -30,7 +32,11 @@ const shadowClock = el("shadow-clock");
 const hint = el("hint");
 const clear = el<HTMLButtonElement>("clear");
 const override = el<HTMLInputElement>("row-override");
-const modes = { draw: el<HTMLButtonElement>("draw"), edit: el<HTMLButtonElement>("edit"), road: el<HTMLButtonElement>("road") };
+const modes: { [M in MapMode]: HTMLButtonElement } = {
+  [MapMode.Draw]: el<HTMLButtonElement>("draw"),
+  [MapMode.Edit]: el<HTMLButtonElement>("edit"),
+  [MapMode.Road]: el<HTMLButtonElement>("road"),
+};
 const mapButton = el<HTMLButtonElement>("view-map");
 const skylineButton = el<HTMLButtonElement>("view-skyline");
 const layerMenu = el("map-layers");
@@ -40,12 +46,14 @@ const scaleLabel = el("scale-label");
 const assetURL = new URL(`${import.meta.env.BASE_URL}assets/`, document.baseURI);
 const display = new Intl.NumberFormat("en", { maximumFractionDigits: 1 });
 const measurement = new Intl.NumberFormat("en", { maximumFractionDigits: 2 });
-const heightSources: Record<string, string> = {
-  google_2023: "estimated from Google Open Buildings (2023)",
-  verified_osm: "OpenStreetMap, cross-checked against the EIA",
-  bma: "Bangkok Metropolitan Administration",
-  fallback_12m: "default model height; no measured height available",
+const heightSources: { [H in HeightSource]: string } = {
+  [HeightSource.Google2023]: "estimated from Google Open Buildings (2023)",
+  [HeightSource.VerifiedOsm]: "OpenStreetMap, cross-checked against the EIA",
+  [HeightSource.Bma]: "Bangkok Metropolitan Administration",
+  [HeightSource.Fallback12m]: "default model height; no measured height available",
 };
+const canalUses: number[] = [CanalUse.IrrigationCanal, CanalUse.PerennialCanal, CanalUse.SeasonalCanal];
+const twoDigits = (n: number) => (n < 10 ? "0" : "") + n;
 skylineButton.disabled = true;
 
 const paint = (fill: string, stroke?: string, width = 1) =>
@@ -67,17 +75,17 @@ const palette = {
 async function start() {
   const response = await fetch(new URL("2d/zone-context.geojson", assetURL));
   if (!response.ok) throw new Error("Run the offline context build to generate the map assets.");
-  const context: Context = await response.json();
+  const context = parseContext({ json: await response.json() });
   const features = readContext(context);
-  const layerSource = (kind: string) => new VectorSource({ features: features.filter((f) => f.get("kind") === kind), wrapX: false });
-  const zone = layerSource("zone");
-  const roads = layerSource("road");
-  const surfaces = layerSource("road_surface");
-  const buildings = layerSource("building");
-  const water = layerSource("water");
-  const stations = layerSource("station");
-  const canals = water.getFeatures().filter((f) => [8510, 9512, 9513].includes(f.get("water_type")));
-  const overlays = mapOverlays(roads, buildings, stations);
+  const layerSource = (kind: FeatureKind) => new VectorSource({ features: features.filter((f) => f.get("kind") === kind), wrapX: false });
+  const zone = layerSource(FeatureKind.Zone);
+  const roads = layerSource(FeatureKind.Road);
+  const surfaces = layerSource(FeatureKind.RoadSurface);
+  const buildings = layerSource(FeatureKind.Building);
+  const water = layerSource(FeatureKind.Water);
+  const stations = layerSource(FeatureKind.Station);
+  const canals = water.getFeatures().filter((f) => canalUses.includes(f.get("water_type")));
+  const overlays = mapOverlays({ roads, buildings, stations });
   const landmarkPicker = el<HTMLSelectElement>("select-landmark");
   const landmarkDetails = el("landmark-details");
   const study = el("site-study");
@@ -96,7 +104,7 @@ async function start() {
     el("landmark-area").textContent = `${display.format(landmark.geometry.getArea())} m²`;
     const footprintSource = landmark.footprintId.startsWith("osm-") ? "OpenStreetMap" : "Bangkok Metropolitan Administration";
     el("landmark-sources").textContent =
-      `Height: ${heightSources[landmark.heightSource] ?? "source not recorded"}. ` +
+      `Height: ${heightSources[landmark.heightSource]}. ` +
       `Footprint: ${footprintSource}${landmark.multipleFootprints ? " (largest mapped building, not the whole site)" : ""}.`;
     el("landmark-eia").hidden = !landmark.footprintId.startsWith("osm-way/1249861556-");
     study.hidden = true;
@@ -116,10 +124,10 @@ async function start() {
   el("back-to-study").onclick = closeLandmark;
   const plotStore = new VectorSource<Feature<Polygon>>({ wrapX: false });
   let selectedRoad: Feature | undefined;
-  let mode: keyof typeof modes | undefined;
+  let mode: MapMode | undefined;
   let payload: PlotInput | null = null;
   const plotLayer = new VectorLayer({ source: plotStore, style: (f) => (f.get("invalid") ? palette.invalid : palette.selected) });
-  const roadLayer = new VectorLayer({ source: roads, style: (f) => (f === selectedRoad ? palette.facing : mode === "road" ? palette.road : undefined) });
+  const roadLayer = new VectorLayer({ source: roads, style: (f) => (f === selectedRoad ? palette.facing : mode === MapMode.Road ? palette.road : undefined) });
   const coverage = extend(extend(buildings.getExtent()!, surfaces.getExtent()!), water.getExtent()!);
   const view = new View({
     projection: projection(),
@@ -163,17 +171,17 @@ async function start() {
 
   function setMode(next?: typeof mode) {
     mode = next;
-    draw.setActive(mode === "draw");
-    modify.setActive(mode === "edit");
-    snap.setActive(mode === "draw" || mode === "edit");
+    draw.setActive(mode === MapMode.Draw);
+    modify.setActive(mode === MapMode.Edit);
+    snap.setActive(mode === MapMode.Draw || mode === MapMode.Edit);
     roadLayer.changed();
-    for (const [name, button] of Object.entries(modes)) button.setAttribute("aria-pressed", String(mode === name));
+    for (const name of enumValues(MapMode)) modes[name].setAttribute("aria-pressed", String(mode === name));
     hint.textContent =
-      mode === "draw"
+      mode === MapMode.Draw
         ? "Click vertices; click the first point to close. Ctrl/⌘-click to trace an outline."
-        : mode === "edit"
+        : mode === MapMode.Edit
           ? "Drag an edge or vertex to edit. Alt-click a vertex to remove it."
-          : mode === "road"
+          : mode === MapMode.Road
             ? "Click the road centreline your plot faces."
             : "Draw a plot inside the orange zone to begin.";
   }
@@ -183,7 +191,7 @@ async function start() {
     const plot = plotFeature?.getGeometry();
     const valid = !!plot && isValid(plot);
     plotFeature?.set("invalid", !valid);
-    const scoped = valid && inZone(plot, zoneGeometry!);
+    const scoped = valid && inZone({ plot, zone: zoneGeometry! });
     const measured = selectedRoad?.get("width_m") as number | null | undefined;
     const manual = override.valueAsNumber;
     const hasOverride = override.validity.valid && Number.isFinite(manual) && manual > 0;
@@ -203,13 +211,13 @@ async function start() {
     let canal: number | null = null;
     if (valid) {
       for (const station of stations.getFeatures()) {
-        const p = (station.getGeometry() as Point).getCoordinates();
-        const q = plot.getClosestPoint(p);
+        const p = point((station.getGeometry() as Point).getCoordinates());
+        const q = point(plot.getClosestPoint(p));
         const distance = plot.intersectsCoordinate(p) ? 0 : Math.hypot(p[0] - q[0], p[1] - q[1]);
         transit = transit === null ? distance : Math.min(transit, distance);
       }
       for (const f of canals) {
-        const distance = waterDistance(plot, f.getGeometry() as Polygon);
+        const distance = waterDistance({ plot, water: f.getGeometry() as Polygon });
         canal = canal === null ? distance : Math.min(canal, distance);
       }
     }
@@ -217,23 +225,26 @@ async function start() {
     el("zone").textContent = scoped ? context.zoneCode : valid ? "Outside / crosses boundary" : "—";
     el("transit").textContent = transit === null ? "—" : `${display.format(transit)} m`;
     el("canal").textContent = canal === null ? "—" : `${display.format(canal)} m`;
-    modes.draw.disabled = mapElement.hidden;
-    modes.edit.disabled = mapElement.hidden || !plot;
-    modes.road.disabled = mapElement.hidden || !valid;
-    clear.disabled = mapElement.hidden || !plot;
+    const mapHidden = Boolean(mapElement.hidden); // boolean | "until-found" in the DOM types
+    modes[MapMode.Draw].disabled = mapHidden;
+    modes[MapMode.Edit].disabled = mapHidden || !plot;
+    modes[MapMode.Road].disabled = mapHidden || !valid;
+    clear.disabled = mapHidden || !plot;
 
     payload = valid
       ? {
           plan_revision: context.planRevision,
           zone_code: scoped ? context.zoneCode : null,
-          building_type: el<HTMLSelectElement>("building").value as PlotInput["building_type"],
-          bonus_flags: [...bonusInputs].filter((i) => i.checked).map((i) => i.value) as PlotInput["bonus_flags"],
+          building_type: parseChoice({ path: "#building", value: el<HTMLSelectElement>("building").value, values: enumValues(BuildingType) }),
+          bonus_flags: [...bonusInputs]
+            .filter((i) => i.checked)
+            .map((i) => parseChoice({ path: "#far-bonuses", value: i.value, values: enumValues(FarBonus) })),
           plot_utm: plot.getCoordinates()[0] as EN[],
           plot_area_m2: plot.getArea(),
           facing_road_id: selectedRoad ? String(selectedRoad.getId()) : null,
           road_row_m: row,
-          road_row_source: row === null ? null : hasOverride ? "manual" : "survey_geometry",
-          road_reference: selectedRoad && row !== null ? roadReference(selectedRoad, plot, row) : null,
+          road_row_source: row === null ? null : hasOverride ? RowSource.Manual : RowSource.SurveyGeometry,
+          road_reference: selectedRoad && row !== null ? roadReference({ road: selectedRoad, plot, width: row }) : null,
           transit_dist_m: transit,
           canal_dist_m: canal,
         }
@@ -242,14 +253,14 @@ async function start() {
   }
 
   setMode();
-  modes.draw.disabled = false;
+  modes[MapMode.Draw].disabled = false;
   skylineButton.disabled = false;
-  for (const [name, button] of Object.entries(modes)) button.onclick = () => setMode(name as keyof typeof modes);
+  for (const name of enumValues(MapMode)) modes[name].onclick = () => setMode(name);
   plotStore.on("addfeature", (e) => {
     for (const old of plotStore.getFeatures()) if (old !== e.feature) plotStore.removeFeature(old);
     selectedRoad = undefined;
     override.value = "";
-    setMode("edit");
+    setMode(MapMode.Edit);
     update();
   });
   modify.on("modifyend", () => {
@@ -265,10 +276,11 @@ async function start() {
       if (name || footprint) inspectLandmark(name ?? footprint!.text);
       return;
     }
-    if (mode !== "road") return;
-    const road = roads.getClosestFeatureToCoordinate(e.coordinate);
-    const at = road?.getGeometry()?.getClosestPoint(e.coordinate);
-    if (!road || !at || Math.hypot(at[0] - e.coordinate[0], at[1] - e.coordinate[1]) > 9 * view.getResolution()!) {
+    if (mode !== MapMode.Road) return;
+    const click = point(e.coordinate);
+    const road = roads.getClosestFeatureToCoordinate(click);
+    const at = road?.getGeometry()?.getClosestPoint(click);
+    if (!road || !at || Math.hypot(point(at)[0] - click[0], point(at)[1] - click[1]) > 9 * view.getResolution()!) {
       hint.textContent = "No road at that point. Zoom in and click a centreline.";
       return;
     }
@@ -294,9 +306,9 @@ async function start() {
 
   let skyline: ReturnType<typeof import("./skyline").mountSkyline> | undefined;
   for (const [id, layer, key] of [
-    ["layer-landmarks", overlays.landmarks],
-    ["layer-mrt", overlays.mrt, "mrt-key"],
-    ["layer-radius", overlays.radius, "radius-key"],
+    ["layer-landmarks", overlays[Overlay.Landmarks]],
+    ["layer-mrt", overlays[Overlay.Mrt], "mrt-key"],
+    ["layer-radius", overlays[Overlay.Radius], "radius-key"],
   ] as const) {
     const toggle = el<HTMLInputElement>(id);
     const setVisibility = () => {
@@ -329,8 +341,8 @@ async function start() {
   function updateShadowTime() {
     if (!skyline) return;
     const minutes = shadowTime.valueAsNumber;
-    const clock = `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
-    const daylight = skyline.setShadowTime(minutes);
+    const clock = `${twoDigits(Math.floor(minutes / 60))}:${twoDigits(minutes % 60)}`;
+    const daylight = skyline.setShadowTime({ minutes });
     shadowClock.textContent = clock + (daylight ? "" : " · No sun");
     shadowTime.setAttribute("aria-valuetext", `${clock} Bangkok time${daylight ? "" : ", sun below horizon"}`);
   }
@@ -370,23 +382,23 @@ async function start() {
     try {
       const [module, result] = await Promise.all([import("./skyline"), fetch(new URL("3d/manifest.json", assetURL))]);
       if (!result.ok) throw new Error("Skyline assets are missing. Run the offline chunk build.");
-      const manifest = await result.json();
+      const manifest = parseManifest({ json: await result.json() });
       if (request !== generation) return;
-      skyline = module.mountSkyline(
-        skylineElement,
-        skylineStatus,
+      skyline = module.mountSkyline({
+        target: skylineElement,
+        status: skylineStatus,
         shadowControl,
         manifest,
-        assetURL,
-        (view.getCenter() ?? context.anchors[0].en) as EN,
-        payload?.plot_utm,
-        (zoneGeometry instanceof Polygon ? [zoneGeometry.getCoordinates()] : zoneGeometry.getCoordinates()) as EN[][][],
-        overlays.anchors,
-        (key) => overlays[key].getVisible(),
+        assets: assetURL,
+        center: point(view.getCenter() ?? context.anchors[0].en),
+        plot: payload?.plot_utm,
+        zone: (zoneGeometry instanceof Polygon ? [zoneGeometry.getCoordinates()] : zoneGeometry.getCoordinates()) as EN[][][],
+        anchors: overlays.anchors,
+        layerVisible: (key) => overlays[key].getVisible(),
         inspectLandmark,
         getScale,
         syncScale,
-      );
+      });
       shadowControl.hidden = false;
       updateShadowTime();
       scale.disabled = false;

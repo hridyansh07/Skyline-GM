@@ -7,28 +7,37 @@ import earcut, { flatten } from "earcut";
 import { MeshoptDecoder, MeshoptEncoder } from "meshoptimizer";
 import clip, { type Polygon } from "polygon-clipping";
 import { Box3, Vector3 } from "three";
-import { CRS, local, readContext, type Context, type EN, type Manifest, type XYZ } from "../src/context";
+import { CRS, local, readContext, vertex, type EN, type Manifest, type XYZ } from "../src/context";
+import { ChunkMaterial, FeatureKind } from "../src/enums";
+import { parseContext, parseManifest } from "../src/validate";
 
 const assets = fileURLToPath(new URL("../../../.data/map-public/assets", import.meta.url));
 const size = 250;
 const budget = 500_000;
 const tolerance = 0.01;
 const verifyOnly = process.argv.includes("--verify");
-const context: Context = JSON.parse(await readFile(join(assets, "2d/zone-context.geojson"), "utf8"));
+const context = parseContext({ json: JSON.parse(await readFile(join(assets, "2d/zone-context.geojson"), "utf8")) });
 const format = readContext(context);
 
 function require(condition: unknown, message: string): asserts condition {
   if (!condition) throw new Error(message);
 }
 
+// The number at index i, which must exist.
+function nth(list: ArrayLike<number>, i: number): number {
+  const v = list[i];
+  if (v === undefined) throw new RangeError(`No index ${i} in a list of ${list.length}`);
+  return v;
+}
+
 function ringStats(ring: Polygon[number]) {
   let twiceArea = 0,
     x = 0,
     y = 0;
-  const [e, n] = ring[0];
+  const [e, n] = vertex(ring, 0);
   for (let i = 1; i < ring.length; i++) {
-    const [a, b] = ring[i - 1],
-      [c, d] = ring[i];
+    const [a, b] = vertex(ring, i - 1),
+      [c, d] = vertex(ring, i);
     const cross = (a - e) * (d - n) - (c - e) * (b - n);
     twiceArea += cross;
     x += (a + c - 2 * e) * cross;
@@ -53,7 +62,7 @@ function footprint(polygons: Polygon[]) {
   return { area, centroid: [e / area, n / area] as EN };
 }
 
-const zone = context.features.find((f) => f.properties.kind === "zone");
+const zone = context.features.find((f) => f.properties.kind === FeatureKind.Zone);
 require(zone?.geometry.type === "Polygon" || zone?.geometry.type === "MultiPolygon", "Missing zone polygon");
 const origin = footprint(zone.geometry.type === "Polygon" ? [zone.geometry.coordinates as Polygon] : (zone.geometry.coordinates as Polygon[])).centroid;
 
@@ -73,14 +82,15 @@ function cap(target: Surface, rings: Polygon, height: number) {
   const idx = earcut(vertices, holes, 2);
   const offset = target.positions.length / 3;
   for (let v = 0; v < vertices.length; v += 2) {
-    target.positions.push(vertices[v], height, -vertices[v + 1]);
+    target.positions.push(nth(vertices, v), height, -nth(vertices, v + 1));
     target.normals.push(0, 1, 0);
   }
   for (let i = 0; i < idx.length; i += 3) {
-    const [a, b, c] = idx.slice(i, i + 3);
-    const cross =
-      (vertices[b * 2] - vertices[a * 2]) * (vertices[c * 2 + 1] - vertices[a * 2 + 1]) -
-      (vertices[c * 2] - vertices[a * 2]) * (vertices[b * 2 + 1] - vertices[a * 2 + 1]);
+    const a = nth(idx, i),
+      b = nth(idx, i + 1),
+      c = nth(idx, i + 2);
+    const [ae, an] = [nth(vertices, a * 2), nth(vertices, a * 2 + 1)];
+    const cross = (nth(vertices, b * 2) - ae) * (nth(vertices, c * 2 + 1) - an) - (nth(vertices, c * 2) - ae) * (nth(vertices, b * 2 + 1) - an);
     if (cross === 0) continue;
     target.indices.push(a + offset, (cross > 0 ? b : c) + offset, (cross > 0 ? c : b) + offset);
   }
@@ -90,8 +100,8 @@ function walls(target: Surface, rings: Polygon, height: number) {
   rings.forEach((ring, i) => {
     const ordered = ringStats(ring).ccw === (i === 0) ? ring : [...ring].reverse();
     for (let j = 1; j < ordered.length; j++) {
-      const a = ordered[j - 1],
-        b = ordered[j];
+      const a = vertex(ordered, j - 1),
+        b = vertex(ordered, j);
       const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
       if (length === 0) continue;
       const offset = target.positions.length / 3;
@@ -105,7 +115,7 @@ function walls(target: Surface, rings: Polygon, height: number) {
 for (const f of context.features) {
   if (f.geometry.type !== "Polygon") continue;
   const rings = f.geometry.coordinates as Polygon;
-  if (f.properties.kind === "building") {
+  if (f.properties.kind === FeatureKind.Building) {
     const { area, centroid } = footprint([rings]);
     const [x, z] = [Math.floor((centroid[0] - origin[0]) / size), Math.floor((centroid[1] - origin[1]) / size)];
     const [id, chunk] = cell(x, z);
@@ -118,8 +128,10 @@ for (const f of context.features) {
       cap(chunk.roofs, rings, height);
       walls(chunk.walls, rings, height);
     }
-  } else if (f.properties.kind === "road_surface") {
-    const points = rings[0].map(([e, n]) => [Math.floor((e - origin[0]) / size), Math.floor((n - origin[1]) / size)]);
+  } else if (f.properties.kind === FeatureKind.RoadSurface) {
+    const outer = rings[0];
+    require(outer, `Road surface ${f.id} has no outer ring`);
+    const points = outer.map(([e, n]): EN => [Math.floor((e - origin[0]) / size), Math.floor((n - origin[1]) / size)]);
     for (let x = Math.min(...points.map((p) => p[0])); x <= Math.max(...points.map((p) => p[0])); x++) {
       for (let y = Math.min(...points.map((p) => p[1])); y <= Math.max(...points.map((p) => p[1])); y++) {
         const e = origin[0] + x * size,
@@ -154,9 +166,9 @@ function encode(chunk: Chunk) {
   const buffer = doc.createBuffer();
   const mesh = doc.createMesh();
   for (const [name, data, color] of [
-    ["roofs", chunk.roofs, [0.69, 0.74, 0.76, 1]],
-    ["walls", chunk.walls, [0.51, 0.58, 0.63, 1]],
-    ["roads", chunk.roads, [0.3, 0.35, 0.38, 1]],
+    [ChunkMaterial.Roofs, chunk.roofs, [0.69, 0.74, 0.76, 1]],
+    [ChunkMaterial.Walls, chunk.walls, [0.51, 0.58, 0.63, 1]],
+    [ChunkMaterial.Roads, chunk.roads, [0.3, 0.35, 0.38, 1]],
   ] as const) {
     if (!data.indices.length) continue;
     const prim = doc.createPrimitive().setMaterial(
@@ -178,7 +190,7 @@ function encode(chunk: Chunk) {
 
 const manifestPath = join(assets, "3d/manifest.json");
 const manifest: Manifest = verifyOnly
-  ? JSON.parse(await readFile(manifestPath, "utf8"))
+  ? parseManifest({ json: JSON.parse(await readFile(manifestPath, "utf8")) })
   : {
       crs: CRS,
       zoneCode: context.zoneCode,
@@ -189,7 +201,8 @@ const manifest: Manifest = verifyOnly
 require(manifest.crs === CRS &&
   manifest.zoneCode === context.zoneCode &&
   manifest.cellSize_m === size &&
-  manifest.origin.every((v, i) => Math.abs(v - origin[i]) < 1e-6), "Manifest CRS, zone, origin or grid mismatch");
+  Math.abs(manifest.origin[0] - origin[0]) < 1e-6 &&
+  Math.abs(manifest.origin[1] - origin[1]) < 1e-6, "Manifest CRS, zone, origin or grid mismatch");
 const anchors = new Map(context.anchors.map((a) => [a.feature, { ...a, found: false }]));
 let maxAreaError = 0,
   maxBytes = 0,
@@ -199,7 +212,7 @@ function verifyPrimitive(prim: Primitive, bounds: Box3, heights: Map<number, num
   const positions = prim.getAttribute("POSITION")!.getArray()!;
   const normals = prim.getAttribute("NORMAL")!.getArray()!;
   const idx = prim.getIndices()!.getArray()!;
-  const candidates = name === "walls" ? [...anchors.values()].filter((a) => buildingCells.get(a.feature) === id) : [];
+  const candidates = name === ChunkMaterial.Walls ? [...anchors.values()].filter((a) => buildingCells.get(a.feature) === id) : [];
   require(positions.every(Number.isFinite) && normals.every(Number.isFinite), `${id}: NaN or infinite vertex`);
   for (let i = 0; i < positions.length; i += 3) {
     bounds.expandByPoint(new Vector3(positions[i], positions[i + 1], positions[i + 2]));
@@ -213,7 +226,7 @@ function verifyPrimitive(prim: Primitive, bounds: Box3, heights: Map<number, num
       b = idx[i + 1] * 3,
       c = idx[i + 2] * 3;
     require(c < positions.length && b < positions.length && a < positions.length, `${id}: triangle index outside mesh`);
-    if (name !== "roofs") continue;
+    if (name !== ChunkMaterial.Roofs) continue;
     const y = positions[a + 1];
     require(y === positions[b + 1] && y === positions[c + 1], `${id}: roof triangle changed height`);
     const twiceArea =
@@ -259,7 +272,7 @@ for (const [id, chunk] of cells) {
       entry.byteSize === glb.byteLength &&
       entry.buildingCount === chunk.buildingCount, `${id}: manifest file/count/size mismatch`);
     require(entry.box3.length === 6 && entry.box3.every(Number.isFinite), `${id}: invalid manifest Box3`);
-    const boxError = Math.max(...entry.box3.map((v, i) => Math.abs(v - box3[i])));
+    const boxError = Math.max(...entry.box3.map((v, i) => Math.abs(v - nth(box3, i))));
     require(boxError <= tolerance, `${id}: manifest Box3 disagrees with decoded vertices`);
     maxBoxError = Math.max(maxBoxError, boxError);
   } else {
@@ -275,11 +288,11 @@ for (const a of anchors.values()) {
   const g = f?.getGeometry();
   require(g && ["Point", "Polygon"].includes(g.getType()), `${a.feature}: missing in map context`);
   const e = g.getExtent();
-  require(a.en[0] >= e[0] &&
-    a.en[0] <= e[2] &&
-    a.en[1] >= e[1] &&
-    a.en[1] <= e[3] &&
-    Math.hypot(...g.getClosestPoint(a.en).map((v, i) => v - a.en[i])) < 0.001, `${a.feature}: anchor off feature in OpenLayers`);
+  require(a.en[0] >= nth(e, 0) &&
+    a.en[0] <= nth(e, 2) &&
+    a.en[1] >= nth(e, 1) &&
+    a.en[1] <= nth(e, 3) &&
+    Math.hypot(...g.getClosestPoint(a.en).map((v, i) => v - nth(a.en, i))) < 0.001, `${a.feature}: anchor off feature in OpenLayers`);
   const [x, y, z] = local(a.en, origin);
   require(Math.abs(origin[0] + x - a.en[0]) < 0.001 &&
     y === 0 &&

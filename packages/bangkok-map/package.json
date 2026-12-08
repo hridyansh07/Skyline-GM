@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsx scripts/chunks.ts --verify && tsc && vite build",
+    "build": "tsx scripts/chunks.ts --verify && tsc -p tsconfig.json && tsc -p tsconfig.node.json && vite build",
     "preview": "vite preview",
     "chunks": "tsx scripts/chunks.ts"
   },
@@ -23,7 +23,7 @@
     "@types/node": "^22.0.0",
     "@types/three": "^0.181.0",
     "tsx": "^4.21.0",
-    "typescript": "^5.9.3",
+    "typescript": "^7.0.2",
     "vite": "^7.2.0"
   }
 }
