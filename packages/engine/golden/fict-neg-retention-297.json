@@ -1,0 +1,21 @@
+{
+ "id": "fict-neg-retention-297",
+ "kind": "negative",
+ "extends": "fict-corner-tower",
+ "description": "V3: retention 297 m³ → bonus 11.6015625% → max 49,997.50 < 50,000.",
+ "plot": {},
+ "building": {
+  "retentionM3": 297
+ },
+ "expect": [
+  {
+   "quantity": "maxFloorAreaProvidedBonus",
+   "rule": "plan2556.cl55",
+   "expected": 49997.5,
+   "tol": 0.005,
+   "derived": "44,800 × 1.116015625 (hand calculation, research/fictional-building-handcalc.md)",
+   "cite": []
+  }
+ ],
+ "failsOn": "plan2556.cl55"
+}

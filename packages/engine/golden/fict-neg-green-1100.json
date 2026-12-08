@@ -1,0 +1,21 @@
+{
+ "id": "fict-neg-green-1100",
+ "kind": "negative",
+ "extends": "fict-corner-tower",
+ "description": "V2: green 1,100 < 1,125 (actual floor area basis, default).",
+ "plot": {},
+ "building": {
+  "greenArea": 1100
+ },
+ "expect": [
+  {
+   "quantity": "minGreenArea",
+   "rule": "plan2556.cl20.p3.2.green",
+   "expected": 1125,
+   "tol": 0.005,
+   "derived": "50% × 4.5% × 50,000 (hand calculation, research/fictional-building-handcalc.md)",
+   "cite": []
+  }
+ ],
+ "failsOn": "plan2556.cl20.p3.2.green"
+}

@@ -1,0 +1,222 @@
+{
+ "id": "fict-corner-tower",
+ "kind": "positive",
+ "description": "Fictional building, hand-calculated before the engine run (research/fictional-building-handcalc.md). 6,400 m² corner plot on a 24 m main road and an 8 m public soi, station 420 m; 50,000 m² condo, 100 m, 300 m³ retention. Expected: PASS everywhere, R1 governs the plane via MR 55 cl.46.",
+ "plot": {
+  "zone": "พ.3-27",
+  "landArea": 6400,
+  "roads": [
+   {
+    "name": "Main Road",
+    "row": 24,
+    "public": true,
+    "frontage": 80,
+    "connectsToRow": 30,
+    "buildingSetback": 28
+   },
+   {
+    "name": "Side Soi",
+    "row": 8,
+    "public": true,
+    "frontage": 80,
+    "connectsToRow": 24,
+    "buildingSetback": 8
+   }
+  ],
+  "cornerRoads": {
+   "narrower": "Side Soi",
+   "wider": "Main Road",
+   "buildingLengthAlongNarrower": 45
+  },
+  "stationDistanceM": 420
+ },
+ "building": {
+  "use": "condominium",
+  "floorArea": 50000,
+  "height": 100,
+  "floors": 32,
+  "footprint": 2587.5,
+  "openSpace": 3812.5,
+  "greenArea": 1200,
+  "retentionM3": 300,
+  "minBoundarySetback": 7,
+  "fireAccessWidth": 12,
+  "frontOpenSpace": {
+   "width": 12,
+   "length": 40,
+   "perimeter": 205
+  },
+  "heightPoints": [
+   {
+    "label": "roof, south-east corner (nearest both roads)",
+    "distances": {
+     "Main Road": 28,
+     "Side Soi": 8
+    },
+    "height": 100
+   }
+  ]
+ },
+ "expect": [
+  {
+   "quantity": "baseFloorArea",
+   "rule": "plan2556.cl20.p3.1",
+   "expected": 44800,
+   "tol": 0.005,
+   "derived": "6,400 × 7 (hand calculation, research/fictional-building-handcalc.md)",
+   "cite": []
+  },
+  {
+   "quantity": "bonusPercentProvided",
+   "rule": "plan2556.cl55",
+   "expected": 11.71875,
+   "tol": 1e-05,
+   "derived": "300 / (6,400/50) × 5 (hand calculation, research/fictional-building-handcalc.md)",
+   "cite": []
+  },
+  {
+   "quantity": "maxFloorAreaProvidedBonus",
+   "rule": "plan2556.cl55",
+   "expected": 50050,
+   "tol": 0.005,
+   "derived": "44,800 × 1.1171875 (hand calculation, research/fictional-building-handcalc.md)",
+   "cite": []
+  },
+  {
+   "quantity": "maxFloorAreaFullBonus",
+   "rule": "plan2556.cl57",
+   "expected": 53760,
+   "tol": 0.005,
+   "derived": "44,800 × 1.20 (hand calculation, research/fictional-building-handcalc.md)",
+   "cite": []
+  },
+  {
+   "quantity": "retentionForFullBonusM3",
+   "rule": "plan2556.cl55",
+   "expected": 512,
+   "tol": 0.005,
+   "derived": "4 × 128 (hand calculation, research/fictional-building-handcalc.md)",
+   "cite": []
+  },
+  {
+   "quantity": "bonusPercentNeeded",
+   "rule": "plan2556.cl55",
+   "expected": 11.6071,
+   "tol": 0.0001,
+   "derived": "(50,000/44,800 − 1) × 100 (hand calculation, research/fictional-building-handcalc.md)",
+   "cite": []
+  },
+  {
+   "quantity": "retentionForDesignM3",
+   "rule": "plan2556.cl55",
+   "expected": 297.1429,
+   "tol": 0.0001,
+   "derived": "11.6071 / 5 × 128 (hand calculation, research/fictional-building-handcalc.md)",
+   "cite": []
+  },
+  {
+   "quantity": "minOpenSpaceOsr",
+   "rule": "plan2556.cl20.p3.2.osr",
+   "expected": 2250,
+   "tol": 0.005,
+   "derived": "4.5% × 50,000 (hand calculation, research/fictional-building-handcalc.md)",
+   "cite": []
+  },
+  {
+   "quantity": "minGreenArea",
+   "rule": "plan2556.cl20.p3.2.green",
+   "expected": 1125,
+   "tol": 0.005,
+   "derived": "50% × 2,250 (actual floor area, default) (hand calculation, research/fictional-building-handcalc.md)",
+   "cite": []
+  },
+  {
+   "quantity": "minOpenSpaceLand",
+   "rule": "mr33.cl6",
+   "expected": 1920,
+   "tol": 0.005,
+   "derived": "30% × 6,400 (hand calculation, research/fictional-building-handcalc.md)",
+   "cite": []
+  },
+  {
+   "quantity": "minBoundarySetback",
+   "rule": "mr33.cl4",
+   "expected": 6,
+   "tol": 0,
+   "derived": "MR 33 cl.4 (hand calculation, research/fictional-building-handcalc.md)",
+   "cite": []
+  },
+  {
+   "quantity": "frontage.minSide",
+   "rule": "mr33.cl2",
+   "expected": 12,
+   "tol": 0,
+   "derived": ">30,000 m² tier (hand calculation, research/fictional-building-handcalc.md)",
+   "cite": []
+  },
+  {
+   "quantity": "frontage.minRow",
+   "rule": "mr33.cl2",
+   "expected": 18,
+   "tol": 0,
+   "derived": ">30,000 m² tier (hand calculation, research/fictional-building-handcalc.md)",
+   "cite": []
+  },
+  {
+   "quantity": "frontOpenSpace.minWidth",
+   "rule": "bma2544.cl52.6",
+   "expected": 12,
+   "tol": 0,
+   "derived": ">3 floors (hand calculation, research/fictional-building-handcalc.md)",
+   "cite": []
+  },
+  {
+   "quantity": "frontOpenSpace.minLength",
+   "rule": "bma2544.cl52.6",
+   "expected": 34.1667,
+   "tol": 0.0001,
+   "derived": "205 / 6 (hand calculation, research/fictional-building-handcalc.md)",
+   "cite": []
+  },
+  {
+   "quantity": "roadSetbacks.0.required",
+   "rule": "bma2544.cl50",
+   "expected": 2,
+   "tol": 0,
+   "derived": "Main Road 24 m > 20 m: 2 m from boundary (hand calculation, research/fictional-building-handcalc.md)",
+   "cite": []
+  },
+  {
+   "quantity": "roadSetbacks.1.required",
+   "rule": "bma2544.cl50",
+   "expected": 6,
+   "tol": 0,
+   "derived": "Side Soi 8 m < 10 m: 6 m from centre line (= 2 m from boundary) (hand calculation, research/fictional-building-handcalc.md)",
+   "cite": []
+  },
+  {
+   "quantity": "heightLimitAt:28",
+   "rule": "mr55.cl44",
+   "expected": 104,
+   "tol": 0.005,
+   "derived": "2 × (24 + 28) (hand calculation, research/fictional-building-handcalc.md)",
+   "cite": []
+  },
+  {
+   "quantity": "governing:mr55.cl44",
+   "rule": "mr55.cl46",
+   "expected": "Main Road (cl.46 corner)",
+   "tol": 0,
+   "derived": "nearest public = Side Soi; corner, 45 ≤ 60 (hand calculation, research/fictional-building-handcalc.md)",
+   "cite": []
+  },
+  {
+   "quantity": "governing:bma2544.cl49",
+   "rule": "mr55.cl46",
+   "expected": "Main Road (cl.46 corner)",
+   "tol": 0,
+   "derived": "BMA cl.49 read subject to MR 55 cl.46 (BCA s.10(1)) (hand calculation, research/fictional-building-handcalc.md)",
+   "cite": []
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "id": "fict-neg-corner-60.01",
+ "kind": "negative",
+ "extends": "fict-corner-tower",
+ "description": "V1: length along the soi 60.01 → cl.46 unavailable → Side Soi governs → limit 2 × (8 + 8) = 32 < 100.",
+ "plot": {
+  "cornerRoads": {
+   "buildingLengthAlongNarrower": 60.01
+  }
+ },
+ "building": {},
+ "expect": [
+  {
+   "quantity": "governing:mr55.cl44",
+   "rule": "mr55.cl44",
+   "expected": "Side Soi (cl.44 nearest public road)",
+   "tol": 0,
+   "derived": "nearest public road (hand calculation, research/fictional-building-handcalc.md)",
+   "cite": []
+  },
+  {
+   "quantity": "heightLimitAt:8",
+   "rule": "mr55.cl44",
+   "expected": 32,
+   "tol": 0.005,
+   "derived": "2 × (8 + 8) (hand calculation, research/fictional-building-handcalc.md)",
+   "cite": []
+  }
+ ],
+ "failsOn": "mr55.cl44"
+}
