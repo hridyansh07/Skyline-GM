@@ -13,7 +13,7 @@ import { mkdir, readFile, rename, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { BrowserSession } from "./browser.ts";
 import { DRAFT_ANCHOR, DRAFT_PAGE, FILES, INSTRUMENTS, type Instrument, type SourceFile } from "./catalog.ts";
-import { formatCitation, isComplete, parseCitation, readCitation, sameCitation, type Citation, type CitationReading } from "./citation.ts";
+import { compareCitation, formatCitation, isComplete, parseCitation, readCitation, type Citation, type CitationReading } from "./citation.ts";
 import { searchGazette, todayBE } from "./gazette.ts";
 import { download, peek, USER_AGENT } from "./http.ts";
 import type { CheckResult, FileEntry, HttpFacts, InstrumentEntry, Manifest } from "./manifest.ts";
@@ -182,9 +182,9 @@ async function fetchOne(f: SourceFile, browser: BrowserSession, problems: string
     }
   }
   if (idx) {
-    const matches = gazette_citation ? sameCitation(gazette_citation, idx.citation) : null;
-    if (matches === false) problems.push(`${f.id}: page 1 reads ${formatCitation(gazette_citation!)}, Gazette index lists ${formatCitation(idx.citation)}`);
-    gazette_index = { ...idx, matches_document: matches };
+    const cmp = gazette_citation ? compareCitation(gazette_citation, idx.citation) : null;
+    if (cmp?.match === "differs") problems.push(`${f.id}: ${cmp.difference}`);
+    gazette_index = { ...idx, matches_document: cmp?.match ?? null, ...(cmp?.difference ? { difference: cmp.difference } : {}) };
   }
 
   const alternate_routes: NonNullable<FileEntry["alternate_routes"]> = [];

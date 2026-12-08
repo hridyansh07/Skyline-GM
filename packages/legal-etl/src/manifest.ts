@@ -1,5 +1,5 @@
 // Shape of manifest.json, the committed record of every fetched file.
-import type { Citation, CitationReading } from "./citation.ts";
+import type { Citation, CitationMatch, CitationReading } from "./citation.ts";
 import type { Role, Via } from "./catalog.ts";
 
 export interface HttpFacts {
@@ -39,7 +39,7 @@ export interface FileEntry {
   pdf: { page_count: number; info: Record<string, string>; has_text_layer: boolean; text_chars_sampled: number; reader: "pdf.js" | "pdfkit" } | null;
   gazette_citation: Citation | null; // read from page 1 of the document
   citation_readings: CitationReading[];
-  gazette_index: { title: string; date_th: string; citation_text: string; citation: Citation; matches_document: boolean | null } | null;
+  gazette_index: { title: string; date_th: string; citation_text: string; citation: Citation; matches_document: CitationMatch | null; difference?: string } | null;
   amends: string[];
   copy_of?: string;
   identical_to_copy_of?: boolean | null;

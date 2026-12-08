@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "generated_by": "packages/legal-etl (pnpm legal:download)",
-  "generated_at": "2026-12-08T12:38:27.459Z",
+  "generated_at": "2026-12-08T13:22:33.603Z",
   "node": "v20.19.3",
   "user_agent": "gm-bangkok-legal-etl/1.0 (offline legal-source archiver; read-only)",
   "eia_included": true,
@@ -12,11 +12,11 @@
       "final_url": "https://plan4bangkok.com/process/",
       "etag": null,
       "last_modified": null,
-      "content_length": 19438,
+      "content_length": 19437,
       "content_type": "text/html; charset=UTF-8",
       "content_disposition": null
     },
-    "sha256": "fa4d0c1bb2cbd48782781b0cda5224a48d26f5b25470a6d8455d641343eefa16",
+    "sha256": "96f0f2da9b2e6679cd2ea2f4fd72aa340f04cd9a6f1729b477638c779a3cd5dc",
     "documents": 29
   },
   "hosts": [
@@ -464,12 +464,12 @@
           "identical": true
         }
       ],
-      "fetched_at": "2026-12-08T12:38:29.051Z",
+      "fetched_at": "2026-12-08T13:22:37.122Z",
       "http": {
         "status": 200,
         "final_url": "https://ratchakitcha.soc.go.th/documents/17082728.pdf",
         "etag": null,
-        "last_modified": "Tue, 08 Dec 2026 12:38:38 GMT",
+        "last_modified": "Tue, 08 Dec 2026 13:22:46 GMT",
         "content_length": null,
         "content_type": "application/pdf",
         "content_disposition": "inline; filename=17082728.pdf"
@@ -563,7 +563,7 @@
           "date": "2019-05-29",
           "date_th": "29 พฤษภาคม 2562"
         },
-        "matches_document": true
+        "matches_document": "exact"
       },
       "amends": [],
       "note": "Primary URL is the one the Gazette's own search lists; the legacy /DATA/PDF/ path serves the same bytes to a browser."
@@ -578,12 +578,12 @@
       "source_url": "https://ratchakitcha.soc.go.th/documents/1421221.pdf",
       "route": "gazette-documents",
       "via": "browser",
-      "fetched_at": "2026-12-08T12:38:43.972Z",
+      "fetched_at": "2026-12-08T13:22:53.055Z",
       "http": {
         "status": 200,
         "final_url": "https://ratchakitcha.soc.go.th/documents/1421221.pdf",
         "etag": null,
-        "last_modified": "Tue, 08 Dec 2026 12:38:45 GMT",
+        "last_modified": "Tue, 08 Dec 2026 13:22:54 GMT",
         "content_length": null,
         "content_type": "application/pdf",
         "content_disposition": "inline; filename=1421221.pdf"
@@ -649,7 +649,7 @@
         },
         {
           "method": "visual_check",
-          "detail": "person reading the page-1 image, 2026-12-08; OCR confuses ๙ with ๔/๕/๘ on this scan",
+          "detail": "model reading (Claude, Amp agent) of the rendered page-1 header image, 2026-12-08; OCR confuses ๙ with ๔/๕/๘ on this scan",
           "printed": "ฉบับพิเศษ หน้า ๑ เล่ม ๙๖ ตอนที่ ๘๐ ราชกิจจานุเบกษา ๑๔ พฤษภาคม ๒๕๒๒",
           "citation": {
             "volume": 96,
@@ -673,7 +673,8 @@
           "date": "1979-05-14",
           "date_th": "14 พฤษภาคม 2522"
         },
-        "matches_document": true
+        "matches_document": "series_letter_not_printed",
+        "difference": "page prints section 80, index lists 80 ก"
       },
       "amends": []
     },
@@ -687,12 +688,12 @@
       "source_url": "https://ratchakitcha.soc.go.th/documents/1625170.pdf",
       "route": "gazette-documents",
       "via": "browser",
-      "fetched_at": "2026-12-08T12:38:48.353Z",
+      "fetched_at": "2026-12-08T13:22:57.868Z",
       "http": {
         "status": 200,
         "final_url": "https://ratchakitcha.soc.go.th/documents/1625170.pdf",
         "etag": null,
-        "last_modified": "Tue, 08 Dec 2026 12:38:50 GMT",
+        "last_modified": "Tue, 08 Dec 2026 13:22:59 GMT",
         "content_length": null,
         "content_type": "application/pdf",
         "content_disposition": "inline; filename=1625170.pdf"
@@ -771,7 +772,7 @@
         },
         {
           "method": "visual_check",
-          "detail": "person reading the page-1 image, 2026-12-08; OCR confuses ๙ with ๔/๕/๘ on this scan",
+          "detail": "model reading (Claude, Amp agent) of the rendered page-1 header image, 2026-12-08; OCR confuses ๙ with ๔/๕/๘ on this scan",
           "printed": "หน้า ๑ เล่ม ๑๐๙ ตอนที่ ๓๙ ราชกิจจานุเบกษา ๖ เมษายน ๒๕๓๕",
           "citation": {
             "volume": 109,
@@ -795,7 +796,8 @@
           "date": "1992-04-06",
           "date_th": "6 เมษายน 2535"
         },
-        "matches_document": true
+        "matches_document": "series_letter_not_printed",
+        "difference": "page prints section 39, index lists 39 ก"
       },
       "amends": [
         "bca2522"
@@ -811,12 +813,12 @@
       "source_url": "https://ratchakitcha.soc.go.th/documents/538553672217396040.pdf",
       "route": "gazette-documents",
       "via": "browser",
-      "fetched_at": "2026-12-08T12:38:52.669Z",
+      "fetched_at": "2026-12-08T13:23:02.394Z",
       "http": {
         "status": 200,
         "final_url": "https://ratchakitcha.soc.go.th/documents/538553672217396040.pdf",
         "etag": null,
-        "last_modified": "Tue, 08 Dec 2026 12:38:54 GMT",
+        "last_modified": "Tue, 08 Dec 2026 13:23:04 GMT",
         "content_length": null,
         "content_type": "application/pdf",
         "content_disposition": "inline; filename=538553672217396040.pdf"
@@ -885,7 +887,7 @@
           "date": "2000-05-15",
           "date_th": "15 พฤษภาคม 2543"
         },
-        "matches_document": true
+        "matches_document": "exact"
       },
       "amends": [
         "bca2522"
@@ -901,12 +903,12 @@
       "source_url": "https://ratchakitcha.soc.go.th/documents/228665.pdf",
       "route": "gazette-documents",
       "via": "browser",
-      "fetched_at": "2026-12-08T12:39:08.502Z",
+      "fetched_at": "2026-12-08T13:23:06.806Z",
       "http": {
         "status": 200,
         "final_url": "https://ratchakitcha.soc.go.th/documents/228665.pdf",
         "etag": null,
-        "last_modified": "Tue, 08 Dec 2026 12:39:10 GMT",
+        "last_modified": "Tue, 08 Dec 2026 13:23:08 GMT",
         "content_length": null,
         "content_type": "application/pdf",
         "content_disposition": "inline; filename=228665.pdf"
@@ -961,7 +963,7 @@
           "date": "2007-10-16",
           "date_th": "16 ตุลาคม 2550"
         },
-        "matches_document": true
+        "matches_document": "exact"
       },
       "amends": [
         "bca2522"
@@ -977,12 +979,12 @@
       "source_url": "https://ratchakitcha.soc.go.th/documents/2050116.pdf",
       "route": "gazette-documents",
       "via": "browser",
-      "fetched_at": "2026-12-08T12:39:12.232Z",
+      "fetched_at": "2026-12-08T13:23:10.601Z",
       "http": {
         "status": 200,
         "final_url": "https://ratchakitcha.soc.go.th/documents/2050116.pdf",
         "etag": null,
-        "last_modified": "Tue, 08 Dec 2026 12:39:14 GMT",
+        "last_modified": "Tue, 08 Dec 2026 13:23:12 GMT",
         "content_length": null,
         "content_type": "application/pdf",
         "content_disposition": "inline; filename=2050116.pdf"
@@ -1039,7 +1041,7 @@
           "date": "2015-08-27",
           "date_th": "27 สิงหาคม 2558"
         },
-        "matches_document": true
+        "matches_document": "exact"
       },
       "amends": [
         "bca2522"
@@ -1055,12 +1057,12 @@
       "source_url": "https://ratchakitcha.soc.go.th/documents/1802694.pdf",
       "route": "gazette-documents",
       "via": "browser",
-      "fetched_at": "2026-12-08T12:39:15.987Z",
+      "fetched_at": "2026-12-08T13:23:14.449Z",
       "http": {
         "status": 200,
         "final_url": "https://ratchakitcha.soc.go.th/documents/1802694.pdf",
         "etag": null,
-        "last_modified": "Tue, 08 Dec 2026 12:39:17 GMT",
+        "last_modified": "Tue, 08 Dec 2026 13:23:16 GMT",
         "content_length": null,
         "content_type": "application/pdf",
         "content_disposition": "inline; filename=1802694.pdf"
@@ -1117,7 +1119,7 @@
           "date": "2009-12-02",
           "date_th": "2 ธันวาคม 2552"
         },
-        "matches_document": true
+        "matches_document": "exact"
       },
       "amends": [
         "bca2522"
@@ -1133,12 +1135,12 @@
       "source_url": "https://ratchakitcha.soc.go.th/documents/100682.pdf",
       "route": "gazette-documents",
       "via": "browser",
-      "fetched_at": "2026-12-08T12:39:20.053Z",
+      "fetched_at": "2026-12-08T13:23:18.938Z",
       "http": {
         "status": 200,
         "final_url": "https://ratchakitcha.soc.go.th/documents/100682.pdf",
         "etag": null,
-        "last_modified": "Tue, 08 Dec 2026 12:39:22 GMT",
+        "last_modified": "Tue, 08 Dec 2026 13:23:20 GMT",
         "content_length": null,
         "content_type": "application/pdf",
         "content_disposition": "inline; filename=100682.pdf"
@@ -1231,7 +1233,7 @@
           "date": "2025-12-30",
           "date_th": "30 ธันวาคม 2568"
         },
-        "matches_document": true
+        "matches_document": "exact"
       },
       "amends": [
         "bca2522"
@@ -1247,12 +1249,12 @@
       "source_url": "https://ratchakitcha.soc.go.th/documents/1969710.pdf",
       "route": "gazette-documents",
       "via": "browser",
-      "fetched_at": "2026-12-08T12:39:24.263Z",
+      "fetched_at": "2026-12-08T13:23:23.205Z",
       "http": {
         "status": 200,
         "final_url": "https://ratchakitcha.soc.go.th/documents/1969710.pdf",
         "etag": null,
-        "last_modified": "Tue, 08 Dec 2026 12:39:26 GMT",
+        "last_modified": "Tue, 08 Dec 2026 13:23:25 GMT",
         "content_length": null,
         "content_type": "application/pdf",
         "content_disposition": "inline; filename=1969710.pdf"
@@ -1309,7 +1311,7 @@
           "date": "2013-05-16",
           "date_th": "16 พฤษภาคม 2556"
         },
-        "matches_document": true
+        "matches_document": "exact"
       },
       "amends": []
     },
@@ -1323,12 +1325,12 @@
       "source_url": "https://ratchakitcha.soc.go.th/documents/1986945.pdf",
       "route": "gazette-documents",
       "via": "browser",
-      "fetched_at": "2026-12-08T12:39:39.279Z",
+      "fetched_at": "2026-12-08T13:23:42.027Z",
       "http": {
         "status": 200,
         "final_url": "https://ratchakitcha.soc.go.th/documents/1986945.pdf",
         "etag": null,
-        "last_modified": "Tue, 08 Dec 2026 12:39:41 GMT",
+        "last_modified": "Tue, 08 Dec 2026 13:23:43 GMT",
         "content_length": null,
         "content_type": "application/pdf",
         "content_disposition": "inline; filename=1986945.pdf"
@@ -1385,7 +1387,7 @@
           "date": "2013-10-09",
           "date_th": "9 ตุลาคม 2556"
         },
-        "matches_document": true
+        "matches_document": "exact"
       },
       "amends": [
         "plan2556"
@@ -1401,12 +1403,12 @@
       "source_url": "https://ratchakitcha.soc.go.th/documents/108120.pdf",
       "route": "gazette-documents",
       "via": "browser",
-      "fetched_at": "2026-12-08T12:39:42.970Z",
+      "fetched_at": "2026-12-08T13:23:45.889Z",
       "http": {
         "status": 200,
         "final_url": "https://ratchakitcha.soc.go.th/documents/108120.pdf",
         "etag": null,
-        "last_modified": "Tue, 08 Dec 2026 12:39:44 GMT",
+        "last_modified": "Tue, 08 Dec 2026 13:23:47 GMT",
         "content_length": null,
         "content_type": "application/pdf",
         "content_disposition": "inline; filename=108120.pdf"
@@ -1512,7 +1514,7 @@
           "date": "2026-03-13",
           "date_th": "13 มีนาคม 2569"
         },
-        "matches_document": true
+        "matches_document": "exact"
       },
       "amends": [
         "plan2556"
@@ -1528,7 +1530,7 @@
       "source_url": "https://download.asa.or.th/03media/04law/cpa/mr56-bma-full.pdf",
       "route": "asa",
       "via": "http",
-      "fetched_at": "2026-12-08T12:39:47.331Z",
+      "fetched_at": "2026-12-08T13:23:50.443Z",
       "http": {
         "status": 200,
         "final_url": "https://download.asa.or.th/03media/04law/cpa/mr56-bma-full.pdf",
@@ -1573,7 +1575,7 @@
       "source_url": "https://download.asa.or.th/03media/04law/cpa/bb69-bma.pdf",
       "route": "asa",
       "via": "http",
-      "fetched_at": "2026-12-08T12:39:48.754Z",
+      "fetched_at": "2026-12-08T13:23:53.152Z",
       "http": {
         "status": 200,
         "final_url": "https://download.asa.or.th/03media/04law/cpa/bb69-bma.pdf",
@@ -1615,12 +1617,12 @@
       "source_url": "https://ratchakitcha.soc.go.th/documents/1624992.pdf",
       "route": "gazette-documents",
       "via": "browser",
-      "fetched_at": "2026-12-08T12:39:49.028Z",
+      "fetched_at": "2026-12-08T13:23:53.366Z",
       "http": {
         "status": 200,
         "final_url": "https://ratchakitcha.soc.go.th/documents/1624992.pdf",
         "etag": null,
-        "last_modified": "Tue, 08 Dec 2026 12:39:52 GMT",
+        "last_modified": "Tue, 08 Dec 2026 13:23:56 GMT",
         "content_length": null,
         "content_type": "application/pdf",
         "content_disposition": "inline; filename=1624992.pdf"
@@ -1699,7 +1701,7 @@
         },
         {
           "method": "visual_check",
-          "detail": "person reading the page-1 image, 2026-12-08; OCR confuses ๙ with ๔/๕/๘ on this scan",
+          "detail": "model reading (Claude, Amp agent) of the rendered page-1 header image, 2026-12-08; OCR confuses ๙ with ๔/๕/๘ on this scan; a separate Claude Code session also read ๑๐๙ = 109 from the rendered header",
           "printed": "หน้า ๖ เล่ม ๑๐๙ ตอนที่ ๑๑ ราชกิจจานุเบกษา ๑๗ กุมภาพันธ์ ๒๕๓๕",
           "citation": {
             "volume": 109,
@@ -1723,7 +1725,8 @@
           "date": "1992-02-17",
           "date_th": "17 กุมภาพันธ์ 2535"
         },
-        "matches_document": true
+        "matches_document": "series_letter_not_printed",
+        "difference": "page prints section 11, index lists 11 ก"
       },
       "amends": []
     },
@@ -1737,12 +1740,12 @@
       "source_url": "https://ratchakitcha.soc.go.th/documents/1646618.pdf",
       "route": "gazette-documents",
       "via": "browser",
-      "fetched_at": "2026-12-08T12:39:54.700Z",
+      "fetched_at": "2026-12-08T13:23:59.163Z",
       "http": {
         "status": 200,
         "final_url": "https://ratchakitcha.soc.go.th/documents/1646618.pdf",
         "etag": null,
-        "last_modified": "Tue, 08 Dec 2026 12:39:56 GMT",
+        "last_modified": "Tue, 08 Dec 2026 13:24:01 GMT",
         "content_length": null,
         "content_type": "application/pdf",
         "content_disposition": "inline; filename=1646618.pdf"
@@ -1806,7 +1809,7 @@
           "date": "1994-08-31",
           "date_th": "31 สิงหาคม 2537"
         },
-        "matches_document": true
+        "matches_document": "exact"
       },
       "amends": [
         "mr33"
@@ -1822,12 +1825,12 @@
       "source_url": "https://ratchakitcha.soc.go.th/documents/1682772.pdf",
       "route": "gazette-documents",
       "via": "browser",
-      "fetched_at": "2026-12-08T12:39:58.917Z",
+      "fetched_at": "2026-12-08T13:24:03.477Z",
       "http": {
         "status": 200,
         "final_url": "https://ratchakitcha.soc.go.th/documents/1682772.pdf",
         "etag": null,
-        "last_modified": "Tue, 08 Dec 2026 12:40:00 GMT",
+        "last_modified": "Tue, 08 Dec 2026 13:24:05 GMT",
         "content_length": null,
         "content_type": "application/pdf",
         "content_disposition": "inline; filename=1682772.pdf"
@@ -1917,7 +1920,7 @@
           "date": "1997-11-11",
           "date_th": "11 พฤศจิกายน 2540"
         },
-        "matches_document": true
+        "matches_document": "exact"
       },
       "amends": [
         "mr33"
@@ -1933,12 +1936,12 @@
       "source_url": "https://ratchakitcha.soc.go.th/documents/17166352.pdf",
       "route": "gazette-documents",
       "via": "browser",
-      "fetched_at": "2026-12-08T12:40:03.227Z",
+      "fetched_at": "2026-12-08T13:24:07.859Z",
       "http": {
         "status": 200,
         "final_url": "https://ratchakitcha.soc.go.th/documents/17166352.pdf",
         "etag": null,
-        "last_modified": "Tue, 08 Dec 2026 12:40:05 GMT",
+        "last_modified": "Tue, 08 Dec 2026 13:24:09 GMT",
         "content_length": null,
         "content_type": "application/pdf",
         "content_disposition": "inline; filename=17166352.pdf"
@@ -2032,7 +2035,7 @@
           "date": "2021-06-04",
           "date_th": "4 มิถุนายน 2564"
         },
-        "matches_document": true
+        "matches_document": "exact"
       },
       "amends": [
         "mr33"
@@ -2048,7 +2051,7 @@
       "source_url": "https://download.asa.or.th/03media/04law/cba/mr/mr35-33-upd69.pdf",
       "route": "asa",
       "via": "http",
-      "fetched_at": "2026-12-08T12:40:07.477Z",
+      "fetched_at": "2026-12-08T13:24:12.384Z",
       "http": {
         "status": 200,
         "final_url": "https://download.asa.or.th/03media/04law/cba/mr/mr35-33-upd69.pdf",
@@ -2090,12 +2093,12 @@
       "source_url": "https://ratchakitcha.soc.go.th/documents/19247.pdf",
       "route": "gazette-documents",
       "via": "browser",
-      "fetched_at": "2026-12-08T12:40:08.059Z",
+      "fetched_at": "2026-12-08T13:24:12.979Z",
       "http": {
         "status": 200,
         "final_url": "https://ratchakitcha.soc.go.th/documents/19247.pdf",
         "etag": null,
-        "last_modified": "Tue, 08 Dec 2026 12:40:10 GMT",
+        "last_modified": "Tue, 08 Dec 2026 13:24:15 GMT",
         "content_length": null,
         "content_type": "application/pdf",
         "content_disposition": "inline; filename=19247.pdf"
@@ -2164,7 +2167,7 @@
           "date": "2000-08-07",
           "date_th": "7 สิงหาคม 2543"
         },
-        "matches_document": true
+        "matches_document": "exact"
       },
       "amends": []
     },
@@ -2178,7 +2181,7 @@
       "source_url": "https://www.ratchakitcha.soc.go.th/DATA/PDF/2546/A/013/6.PDF",
       "route": "gazette-legacy-path",
       "via": "browser",
-      "fetched_at": "2026-12-08T12:40:13.284Z",
+      "fetched_at": "2026-12-08T13:24:18.335Z",
       "http": {
         "status": 200,
         "final_url": "https://www.ratchakitcha.soc.go.th/DATA/PDF/2546/A/013/6.PDF",
@@ -2277,7 +2280,7 @@
       "source_url": "https://download.asa.or.th/03media/04law/cba/mr/mr46-58.pdf",
       "route": "asa",
       "via": "http",
-      "fetched_at": "2026-12-08T12:40:15.421Z",
+      "fetched_at": "2026-12-08T13:24:20.774Z",
       "http": {
         "status": 200,
         "final_url": "https://download.asa.or.th/03media/04law/cba/mr/mr46-58.pdf",
@@ -2322,12 +2325,12 @@
       "source_url": "https://ratchakitcha.soc.go.th/documents/212167.pdf",
       "route": "gazette-documents",
       "via": "browser",
-      "fetched_at": "2026-12-08T12:40:15.978Z",
+      "fetched_at": "2026-12-08T13:24:21.165Z",
       "http": {
         "status": 200,
         "final_url": "https://ratchakitcha.soc.go.th/documents/212167.pdf",
         "etag": null,
-        "last_modified": "Tue, 08 Dec 2026 12:40:18 GMT",
+        "last_modified": "Tue, 08 Dec 2026 13:24:24 GMT",
         "content_length": null,
         "content_type": "application/pdf",
         "content_disposition": "inline; filename=212167.pdf"
@@ -2382,7 +2385,7 @@
           "date": "2007-03-26",
           "date_th": "26 มีนาคม 2550"
         },
-        "matches_document": true
+        "matches_document": "exact"
       },
       "amends": [
         "mr55"
@@ -2398,12 +2401,12 @@
       "source_url": "https://ratchakitcha.soc.go.th/documents/2079860.pdf",
       "route": "gazette-documents",
       "via": "browser",
-      "fetched_at": "2026-12-08T12:40:20.706Z",
+      "fetched_at": "2026-12-08T13:24:26.168Z",
       "http": {
         "status": 200,
         "final_url": "https://ratchakitcha.soc.go.th/documents/2079860.pdf",
         "etag": null,
-        "last_modified": "Tue, 08 Dec 2026 12:40:22 GMT",
+        "last_modified": "Tue, 08 Dec 2026 13:24:28 GMT",
         "content_length": null,
         "content_type": "application/pdf",
         "content_disposition": "inline; filename=2079860.pdf"
@@ -2460,7 +2463,7 @@
           "date": "2016-08-19",
           "date_th": "19 สิงหาคม 2559"
         },
-        "matches_document": true
+        "matches_document": "exact"
       },
       "amends": [
         "mr55"
@@ -2476,12 +2479,12 @@
       "source_url": "https://ratchakitcha.soc.go.th/documents/17152498.pdf",
       "route": "gazette-documents",
       "via": "browser",
-      "fetched_at": "2026-12-08T12:40:24.411Z",
+      "fetched_at": "2026-12-08T13:24:29.989Z",
       "http": {
         "status": 200,
         "final_url": "https://ratchakitcha.soc.go.th/documents/17152498.pdf",
         "etag": null,
-        "last_modified": "Tue, 08 Dec 2026 12:40:26 GMT",
+        "last_modified": "Tue, 08 Dec 2026 13:24:31 GMT",
         "content_length": null,
         "content_type": "application/pdf",
         "content_disposition": "inline; filename=17152498.pdf"
@@ -2575,7 +2578,7 @@
           "date": "2020-12-03",
           "date_th": "3 ธันวาคม 2563"
         },
-        "matches_document": true
+        "matches_document": "exact"
       },
       "amends": [
         "mr55"
@@ -2591,7 +2594,7 @@
       "source_url": "https://download.asa.or.th/03media/04law/cba/mr/mr43-55-upd68.pdf",
       "route": "asa",
       "via": "http",
-      "fetched_at": "2026-12-08T12:40:28.495Z",
+      "fetched_at": "2026-12-08T13:24:34.248Z",
       "http": {
         "status": 200,
         "final_url": "https://download.asa.or.th/03media/04law/cba/mr/mr43-55-upd68.pdf",
@@ -2637,7 +2640,7 @@
       "source_url": "https://download.asa.or.th/03media/04law/fubr/a1_bcmr55-63.pdf",
       "route": "asa",
       "via": "http",
-      "fetched_at": "2026-12-08T12:40:29.028Z",
+      "fetched_at": "2026-12-08T13:24:34.897Z",
       "http": {
         "status": 200,
         "final_url": "https://download.asa.or.th/03media/04law/fubr/a1_bcmr55-63.pdf",
@@ -2682,12 +2685,12 @@
       "source_url": "https://ratchakitcha.soc.go.th/documents/1746579.pdf",
       "route": "gazette-documents",
       "via": "browser",
-      "fetched_at": "2026-12-08T12:40:30.228Z",
+      "fetched_at": "2026-12-08T13:24:35.971Z",
       "http": {
         "status": 200,
         "final_url": "https://ratchakitcha.soc.go.th/documents/1746579.pdf",
         "etag": null,
-        "last_modified": "Tue, 08 Dec 2026 12:40:33 GMT",
+        "last_modified": "Tue, 08 Dec 2026 13:24:39 GMT",
         "content_length": null,
         "content_type": "application/pdf",
         "content_disposition": "inline; filename=1746579.pdf"
@@ -2751,7 +2754,7 @@
           "date": "2001-08-03",
           "date_th": "3 สิงหาคม 2544"
         },
-        "matches_document": true
+        "matches_document": "exact"
       },
       "amends": []
     },
@@ -2765,7 +2768,7 @@
       "source_url": "https://download.asa.or.th/03media/04law/cba/bb/bb44-03.pdf",
       "route": "asa",
       "via": "http",
-      "fetched_at": "2026-12-08T12:40:36.152Z",
+      "fetched_at": "2026-12-08T13:24:41.829Z",
       "http": {
         "status": 200,
         "final_url": "https://download.asa.or.th/03media/04law/cba/bb/bb44-03.pdf",
@@ -2807,7 +2810,7 @@
       "source_url": "https://www.ocs.go.th/searchlaw/indexs/download/eyJ1dWlkIjoiMmJhOTQxZGUtNDY5My00Yjg1LWI5OTMtMDU0MjU1ZDhlNjZhIiwiZmlsZW5hbWUiOiLguYDguKPguLfguYjguK3guIfguYDguKrguKPguYfguIjguJfguLXguYggMjgtMjUzNl9zaWduLnBkZiJ9.rvhFwylvWhvapz-mpL6LQrnVlvlSrUfVSQOyp4M-aec",
       "route": "ocs",
       "via": "browser",
-      "fetched_at": "2026-12-08T12:40:36.754Z",
+      "fetched_at": "2026-12-08T13:24:42.436Z",
       "http": {
         "status": 200,
         "final_url": "https://www.ocs.go.th/searchlaw/indexs/download/eyJ1dWlkIjoiMmJhOTQxZGUtNDY5My00Yjg1LWI5OTMtMDU0MjU1ZDhlNjZhIiwiZmlsZW5hbWUiOiLguYDguKPguLfguYjguK3guIfguYDguKrguKPguYfguIjguJfguLXguYggMjgtMjUzNl9zaWduLnBkZiJ9.rvhFwylvWhvapz-mpL6LQrnVlvlSrUfVSQOyp4M-aec",
@@ -2849,7 +2852,7 @@
       "route": "onep-eia-local-copy",
       "via": "http",
       "optional": "eia",
-      "fetched_at": "2026-12-08T12:40:40.943Z",
+      "fetched_at": "2026-12-08T13:24:46.607Z",
       "http": {
         "status": 200,
         "final_url": "https://eia.onep.go.th/services/web//doc/download-eia?id=10223",
@@ -2893,7 +2896,7 @@
       "route": "onep-eia-local-copy",
       "via": "http",
       "optional": "eia",
-      "fetched_at": "2026-12-08T12:40:43.331Z",
+      "fetched_at": "2026-12-08T13:24:49.010Z",
       "http": {
         "status": 200,
         "final_url": "https://eia.onep.go.th/services/web//doc/download-eia-approval?id=10223",
@@ -2937,7 +2940,7 @@
       "route": "onep-eia-local-copy",
       "via": "http",
       "optional": "eia",
-      "fetched_at": "2026-12-08T12:40:43.689Z",
+      "fetched_at": "2026-12-08T13:24:49.389Z",
       "http": {
         "status": 200,
         "final_url": "https://eia.onep.go.th/services/web//doc/download-eia?id=8058",
@@ -2979,7 +2982,7 @@
       "route": "onep-eia-local-copy",
       "via": "http",
       "optional": "eia",
-      "fetched_at": "2026-12-08T12:40:45.661Z",
+      "fetched_at": "2026-12-08T13:24:51.346Z",
       "http": {
         "status": 200,
         "final_url": "https://eia.onep.go.th/services/web//doc/download-eia?id=8134",
@@ -3021,7 +3024,7 @@
       "source_url": "https://drive.usercontent.google.com/download?id=1G2k4cvC_JruBdqKPVGYVEh_cTmZVbB8z&export=download&confirm=t",
       "route": "drive-plan4bangkok",
       "via": "http",
-      "fetched_at": "2026-12-08T12:40:47.684Z",
+      "fetched_at": "2026-12-08T13:24:53.377Z",
       "http": {
         "status": 200,
         "final_url": "https://drive.usercontent.google.com/download?id=1G2k4cvC_JruBdqKPVGYVEh_cTmZVbB8z&export=download&confirm=t",
@@ -3062,7 +3065,7 @@
       "source_url": "https://drive.usercontent.google.com/download?id=1inyenXFc3ikfqrQFvw2OGxuei5ekuFPt&export=download&confirm=t",
       "route": "drive-plan4bangkok",
       "via": "http",
-      "fetched_at": "2026-12-08T12:40:49.387Z",
+      "fetched_at": "2026-12-08T13:24:55.080Z",
       "http": {
         "status": 200,
         "final_url": "https://drive.usercontent.google.com/download?id=1inyenXFc3ikfqrQFvw2OGxuei5ekuFPt&export=download&confirm=t",
@@ -3105,7 +3108,7 @@
       "source_url": "https://drive.usercontent.google.com/download?id=1vDmgKSeVD1ffmyiaGvGZ9a-JvW6i19eO&export=download&confirm=t",
       "route": "drive-plan4bangkok",
       "via": "http",
-      "fetched_at": "2026-12-08T12:40:50.484Z",
+      "fetched_at": "2026-12-08T13:24:56.256Z",
       "http": {
         "status": 200,
         "final_url": "https://drive.usercontent.google.com/download?id=1vDmgKSeVD1ffmyiaGvGZ9a-JvW6i19eO&export=download&confirm=t",
@@ -3149,7 +3152,7 @@
       "source_url": "https://drive.usercontent.google.com/download?id=1ZlhSwsH3tJOm3q05ID6xnse64AXE7f_3&export=download&confirm=t",
       "route": "drive-plan4bangkok",
       "via": "http",
-      "fetched_at": "2026-12-08T12:40:53.413Z",
+      "fetched_at": "2026-12-08T13:25:00.190Z",
       "http": {
         "status": 200,
         "final_url": "https://drive.usercontent.google.com/download?id=1ZlhSwsH3tJOm3q05ID6xnse64AXE7f_3&export=download&confirm=t",
@@ -3193,7 +3196,7 @@
       "source_url": "https://drive.usercontent.google.com/download?id=1PL0Txrkn_Gx8Z0CkeUeUSqK4UoH7VeI7&export=download&confirm=t",
       "route": "drive-plan4bangkok",
       "via": "http",
-      "fetched_at": "2026-12-08T12:40:56.364Z",
+      "fetched_at": "2026-12-08T13:25:06.034Z",
       "http": {
         "status": 200,
         "final_url": "https://drive.usercontent.google.com/download?id=1PL0Txrkn_Gx8Z0CkeUeUSqK4UoH7VeI7&export=download&confirm=t",
@@ -3237,7 +3240,7 @@
       "source_url": "https://drive.usercontent.google.com/download?id=1EEq2HtCx1JDmLOPrgpFK8SF8FAEIOWV-&export=download&confirm=t",
       "route": "drive-plan4bangkok",
       "via": "http",
-      "fetched_at": "2026-12-08T12:40:59.909Z",
+      "fetched_at": "2026-12-08T13:25:10.272Z",
       "http": {
         "status": 200,
         "final_url": "https://drive.usercontent.google.com/download?id=1EEq2HtCx1JDmLOPrgpFK8SF8FAEIOWV-&export=download&confirm=t",
@@ -3281,7 +3284,7 @@
       "source_url": "https://drive.usercontent.google.com/download?id=1jjj9z31PIAI8ehckuJ8v_00HlmYn1OMh&export=download&confirm=t",
       "route": "drive-plan4bangkok",
       "via": "http",
-      "fetched_at": "2026-12-08T12:41:04.005Z",
+      "fetched_at": "2026-12-08T13:25:14.642Z",
       "http": {
         "status": 200,
         "final_url": "https://drive.usercontent.google.com/download?id=1jjj9z31PIAI8ehckuJ8v_00HlmYn1OMh&export=download&confirm=t",
@@ -3325,7 +3328,7 @@
       "source_url": "https://drive.usercontent.google.com/download?id=15lX_Y7iEFRIjXACcx8y7DYo4l2WuhfDC&export=download&confirm=t",
       "route": "drive-plan4bangkok",
       "via": "http",
-      "fetched_at": "2026-12-08T12:41:06.923Z",
+      "fetched_at": "2026-12-08T13:25:22.287Z",
       "http": {
         "status": 200,
         "final_url": "https://drive.usercontent.google.com/download?id=15lX_Y7iEFRIjXACcx8y7DYo4l2WuhfDC&export=download&confirm=t",
@@ -3369,7 +3372,7 @@
       "source_url": "https://drive.usercontent.google.com/download?id=1u5Vgp99DSk8uSCX2X2COoYSTBmEJnPy9&export=download&confirm=t",
       "route": "drive-plan4bangkok",
       "via": "http",
-      "fetched_at": "2026-12-08T12:41:10.369Z",
+      "fetched_at": "2026-12-08T13:25:25.440Z",
       "http": {
         "status": 200,
         "final_url": "https://drive.usercontent.google.com/download?id=1u5Vgp99DSk8uSCX2X2COoYSTBmEJnPy9&export=download&confirm=t",
@@ -3413,7 +3416,7 @@
       "source_url": "https://drive.usercontent.google.com/download?id=1gM_I8o3RALIKKp2WDLRKobn9TM0heZYk&export=download&confirm=t",
       "route": "drive-plan4bangkok",
       "via": "http",
-      "fetched_at": "2026-12-08T12:41:12.935Z",
+      "fetched_at": "2026-12-08T13:25:28.916Z",
       "http": {
         "status": 200,
         "final_url": "https://drive.usercontent.google.com/download?id=1gM_I8o3RALIKKp2WDLRKobn9TM0heZYk&export=download&confirm=t",
@@ -3457,7 +3460,7 @@
       "source_url": "https://drive.usercontent.google.com/download?id=1gz5T-yPvHwRquHv6ZKmUIQs6osBd7etU&export=download&confirm=t",
       "route": "drive-plan4bangkok",
       "via": "http",
-      "fetched_at": "2026-12-08T12:41:15.770Z",
+      "fetched_at": "2026-12-08T13:25:34.013Z",
       "http": {
         "status": 200,
         "final_url": "https://drive.usercontent.google.com/download?id=1gz5T-yPvHwRquHv6ZKmUIQs6osBd7etU&export=download&confirm=t",
@@ -3501,7 +3504,7 @@
       "source_url": "https://drive.usercontent.google.com/download?id=1TUHldvRIL8-BdzsExLCSg7rRtSFopKLl&export=download&confirm=t",
       "route": "drive-plan4bangkok",
       "via": "http",
-      "fetched_at": "2026-12-08T12:41:18.696Z",
+      "fetched_at": "2026-12-08T13:25:39.692Z",
       "http": {
         "status": 200,
         "final_url": "https://drive.usercontent.google.com/download?id=1TUHldvRIL8-BdzsExLCSg7rRtSFopKLl&export=download&confirm=t",
@@ -3544,7 +3547,7 @@
       "source_url": "https://drive.usercontent.google.com/download?id=1IhzY0IAnkcfipZssbT9nRcw2AMti-SaI&export=download&confirm=t",
       "route": "drive-plan4bangkok",
       "via": "http",
-      "fetched_at": "2026-12-08T12:41:20.307Z",
+      "fetched_at": "2026-12-08T13:25:43.332Z",
       "http": {
         "status": 200,
         "final_url": "https://drive.usercontent.google.com/download?id=1IhzY0IAnkcfipZssbT9nRcw2AMti-SaI&export=download&confirm=t",
@@ -3587,7 +3590,7 @@
       "source_url": "https://drive.usercontent.google.com/download?id=1pOxKFIDTqVuQOPRlmTOmVldwZmHLtgGc&export=download&confirm=t",
       "route": "drive-plan4bangkok",
       "via": "http",
-      "fetched_at": "2026-12-08T12:41:22.128Z",
+      "fetched_at": "2026-12-08T13:25:46.365Z",
       "http": {
         "status": 200,
         "final_url": "https://drive.usercontent.google.com/download?id=1pOxKFIDTqVuQOPRlmTOmVldwZmHLtgGc&export=download&confirm=t",
@@ -3630,7 +3633,7 @@
       "source_url": "https://drive.usercontent.google.com/download?id=1ZVSboEj8pUx80ZIP9YQRrUGpqFG0G5zw&export=download&confirm=t",
       "route": "drive-plan4bangkok",
       "via": "http",
-      "fetched_at": "2026-12-08T12:41:24.112Z",
+      "fetched_at": "2026-12-08T13:25:48.218Z",
       "http": {
         "status": 200,
         "final_url": "https://drive.usercontent.google.com/download?id=1ZVSboEj8pUx80ZIP9YQRrUGpqFG0G5zw&export=download&confirm=t",
@@ -3673,7 +3676,7 @@
       "source_url": "https://drive.usercontent.google.com/download?id=1d34k9iG292420oMbrN6bBmumikZDX7et&export=download&confirm=t",
       "route": "drive-plan4bangkok",
       "via": "http",
-      "fetched_at": "2026-12-08T12:41:25.727Z",
+      "fetched_at": "2026-12-08T13:25:49.831Z",
       "http": {
         "status": 200,
         "final_url": "https://drive.usercontent.google.com/download?id=1d34k9iG292420oMbrN6bBmumikZDX7et&export=download&confirm=t",
@@ -3716,7 +3719,7 @@
       "source_url": "https://drive.usercontent.google.com/download?id=1RqiiEKhbS1kKZ9JyPI0COXVrdda7t43t&export=download&confirm=t",
       "route": "drive-plan4bangkok",
       "via": "http",
-      "fetched_at": "2026-12-08T12:41:27.616Z",
+      "fetched_at": "2026-12-08T13:25:51.738Z",
       "http": {
         "status": 200,
         "final_url": "https://drive.usercontent.google.com/download?id=1RqiiEKhbS1kKZ9JyPI0COXVrdda7t43t&export=download&confirm=t",
@@ -3759,7 +3762,7 @@
       "source_url": "https://drive.usercontent.google.com/download?id=10GYo4xVzN92gR1kJ0Ygn3XomHYlnKEpk&export=download&confirm=t",
       "route": "drive-plan4bangkok",
       "via": "http",
-      "fetched_at": "2026-12-08T12:41:28.869Z",
+      "fetched_at": "2026-12-08T13:25:53.021Z",
       "http": {
         "status": 200,
         "final_url": "https://drive.usercontent.google.com/download?id=10GYo4xVzN92gR1kJ0Ygn3XomHYlnKEpk&export=download&confirm=t",
@@ -3802,7 +3805,7 @@
       "source_url": "https://drive.usercontent.google.com/download?id=1t8nNJwYdm6An5uhUaccoD6GmhYpjPSbo&export=download&confirm=t",
       "route": "drive-plan4bangkok",
       "via": "http",
-      "fetched_at": "2026-12-08T12:41:30.405Z",
+      "fetched_at": "2026-12-08T13:25:54.651Z",
       "http": {
         "status": 200,
         "final_url": "https://drive.usercontent.google.com/download?id=1t8nNJwYdm6An5uhUaccoD6GmhYpjPSbo&export=download&confirm=t",
@@ -3845,7 +3848,7 @@
       "source_url": "https://drive.usercontent.google.com/download?id=1gPmuz_-8Gj2_IlxrjfMLFNEEffS35Lo8&export=download&confirm=t",
       "route": "drive-plan4bangkok",
       "via": "http",
-      "fetched_at": "2026-12-08T12:41:31.954Z",
+      "fetched_at": "2026-12-08T13:25:56.104Z",
       "http": {
         "status": 200,
         "final_url": "https://drive.usercontent.google.com/download?id=1gPmuz_-8Gj2_IlxrjfMLFNEEffS35Lo8&export=download&confirm=t",
@@ -3888,7 +3891,7 @@
       "source_url": "https://drive.usercontent.google.com/download?id=1O6mfu7hy0XHY_pZOlG6npB7q5jKSPCpx&export=download&confirm=t",
       "route": "drive-plan4bangkok",
       "via": "http",
-      "fetched_at": "2026-12-08T12:41:33.541Z",
+      "fetched_at": "2026-12-08T13:25:57.937Z",
       "http": {
         "status": 200,
         "final_url": "https://drive.usercontent.google.com/download?id=1O6mfu7hy0XHY_pZOlG6npB7q5jKSPCpx&export=download&confirm=t",
@@ -3931,7 +3934,7 @@
       "source_url": "https://drive.usercontent.google.com/download?id=1k2uo0S1lIpLEmqH-JJnj_MTEQNTlN1Qz&export=download&confirm=t",
       "route": "drive-plan4bangkok",
       "via": "http",
-      "fetched_at": "2026-12-08T12:41:35.190Z",
+      "fetched_at": "2026-12-08T13:25:59.465Z",
       "http": {
         "status": 200,
         "final_url": "https://drive.usercontent.google.com/download?id=1k2uo0S1lIpLEmqH-JJnj_MTEQNTlN1Qz&export=download&confirm=t",
@@ -3974,7 +3977,7 @@
       "source_url": "https://drive.usercontent.google.com/download?id=1hEeTKRT-Utt71NsV5tg9h_yjRynMw_Vx&export=download&confirm=t",
       "route": "drive-plan4bangkok",
       "via": "http",
-      "fetched_at": "2026-12-08T12:41:36.315Z",
+      "fetched_at": "2026-12-08T13:26:00.621Z",
       "http": {
         "status": 200,
         "final_url": "https://drive.usercontent.google.com/download?id=1hEeTKRT-Utt71NsV5tg9h_yjRynMw_Vx&export=download&confirm=t",
@@ -4017,7 +4020,7 @@
       "source_url": "https://drive.usercontent.google.com/download?id=1LDBsVlIP4t9lAlAfz97_BGLSIiEpBQHB&export=download&confirm=t",
       "route": "drive-plan4bangkok",
       "via": "http",
-      "fetched_at": "2026-12-08T12:41:38.074Z",
+      "fetched_at": "2026-12-08T13:26:02.253Z",
       "http": {
         "status": 200,
         "final_url": "https://drive.usercontent.google.com/download?id=1LDBsVlIP4t9lAlAfz97_BGLSIiEpBQHB&export=download&confirm=t",
@@ -4060,7 +4063,7 @@
       "source_url": "https://drive.usercontent.google.com/download?id=1sbh2BX-FBaDH2UXnUE7Zw9WzCm4CvXPX&export=download&confirm=t",
       "route": "drive-plan4bangkok",
       "via": "http",
-      "fetched_at": "2026-12-08T12:41:39.551Z",
+      "fetched_at": "2026-12-08T13:26:03.831Z",
       "http": {
         "status": 200,
         "final_url": "https://drive.usercontent.google.com/download?id=1sbh2BX-FBaDH2UXnUE7Zw9WzCm4CvXPX&export=download&confirm=t",
@@ -4103,7 +4106,7 @@
       "source_url": "https://drive.usercontent.google.com/download?id=1zqyI4wSEj2uo3dMNNr-1IIat5ZvgC7tG&export=download&confirm=t",
       "route": "drive-plan4bangkok",
       "via": "http",
-      "fetched_at": "2026-12-08T12:41:40.790Z",
+      "fetched_at": "2026-12-08T13:26:05.056Z",
       "http": {
         "status": 200,
         "final_url": "https://drive.usercontent.google.com/download?id=1zqyI4wSEj2uo3dMNNr-1IIat5ZvgC7tG&export=download&confirm=t",
@@ -4146,7 +4149,7 @@
       "source_url": "https://drive.usercontent.google.com/download?id=17p9LoxkkJJPJvgJySKMWwBHKBeR85keR&export=download&confirm=t",
       "route": "drive-plan4bangkok",
       "via": "http",
-      "fetched_at": "2026-12-08T12:41:43.530Z",
+      "fetched_at": "2026-12-08T13:26:10.066Z",
       "http": {
         "status": 200,
         "final_url": "https://drive.usercontent.google.com/download?id=17p9LoxkkJJPJvgJySKMWwBHKBeR85keR&export=download&confirm=t",
@@ -4189,7 +4192,7 @@
       "source_url": "https://drive.usercontent.google.com/download?id=1wCbTfC55N5UGtw7rnmqZboNiXMs7h7Aa&export=download&confirm=t",
       "route": "drive-plan4bangkok",
       "via": "http",
-      "fetched_at": "2026-12-08T12:41:49.196Z",
+      "fetched_at": "2026-12-08T13:26:14.922Z",
       "http": {
         "status": 200,
         "final_url": "https://drive.usercontent.google.com/download?id=1wCbTfC55N5UGtw7rnmqZboNiXMs7h7Aa&export=download&confirm=t",
@@ -4232,7 +4235,7 @@
       "source_url": "https://drive.usercontent.google.com/download?id=1pzUXT1qCmO96ltAakZs7weeFIsTIVj1K&export=download&confirm=t",
       "route": "drive-plan4bangkok",
       "via": "http",
-      "fetched_at": "2026-12-08T12:41:50.933Z",
+      "fetched_at": "2026-12-08T13:26:16.701Z",
       "http": {
         "status": 200,
         "final_url": "https://drive.usercontent.google.com/download?id=1pzUXT1qCmO96ltAakZs7weeFIsTIVj1K&export=download&confirm=t",

@@ -82,6 +82,16 @@ const sameSection = (a: string | null, b: string | null) => {
 export const sameCitation = (a: Citation, b: Citation) =>
   a.volume === b.volume && sameSection(a.section, b.section) && a.special_section === b.special_section && a.page === b.page && a.date === b.date;
 
+// How the citation printed on the page compares with the Gazette index:
+// "exact", "series_letter_not_printed" (the index adds a ก/ง letter the old page
+// does not print; every other field agrees), or "differs".
+export type CitationMatch = "exact" | "series_letter_not_printed" | "differs";
+export function compareCitation(page: Citation, index: Citation): { match: CitationMatch; difference?: string } {
+  if (!sameCitation(page, index)) return { match: "differs", difference: `page reads ${formatCitation(page)}, index lists ${formatCitation(index)}` };
+  if (page.section === index.section) return { match: "exact" };
+  return { match: "series_letter_not_printed", difference: `page prints section ${page.section ?? "?"}, index lists ${index.section ?? "?"}` };
+}
+
 export const formatCitation = (c: Citation) =>
   `Vol. ${c.volume ?? "?"}, ${c.special_section ? "special section" : "section"} ${c.section ?? "?"}, p. ${c.page ?? "?"}, ${c.date ?? "?"}`;
 

@@ -20,7 +20,12 @@ function fileRow(f: FileEntry): string {
   const cit = f.gazette_citation ? formatCitation(f.gazette_citation) : "—";
   const reading = f.citation_readings.find((r) => f.gazette_citation && JSON.stringify(r.citation) === JSON.stringify(f.gazette_citation));
   const how = reading ? reading.method.replace("_", " ") + (reading.method === "visual_check" ? ` (${reading.detail})` : "") : "";
-  const idx = f.gazette_index ? (f.gazette_index.matches_document ? "matches" : "DIFFERS") : f.route.startsWith("gazette") ? "not indexed" : "—";
+  const gi = f.gazette_index;
+  const idx = !gi
+    ? f.route.startsWith("gazette") ? "not indexed" : "—"
+    : gi.matches_document === "exact" ? "matches"
+    : gi.matches_document === "series_letter_not_printed" ? `matches except series letter: ${gi.difference}`
+    : `**DIFFERS**${gi.difference ? `: ${gi.difference}` : ""}`;
   const pages = f.pdf ? `${f.pdf.page_count}${f.pdf.has_text_layer ? "" : " (scan)"}` : "—";
   const role = f.unverified ? "**UNVERIFIED** " + ROLE[f.role] : ROLE[f.role];
   const copy = f.copy_of ? ` of \`${f.copy_of}\`${f.identical_to_copy_of ? ", byte-identical" : ""}` : "";
