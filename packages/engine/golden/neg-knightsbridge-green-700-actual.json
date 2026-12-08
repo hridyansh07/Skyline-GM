@@ -1,0 +1,13 @@
+{
+ "id": "neg-knightsbridge-green-700-actual",
+ "kind": "negative",
+ "extends": "green-basis-knightsbridge-700-base",
+ "failsOn": "plan2556.cl20.p3.2.green",
+ "description": "The same 700 m² of green area on actual floor area (the engine default): the minimum is 730.43 m², so it fails. Only the basis differs from green-basis-knightsbridge-700-base.",
+ "options": { "greenAreaBasis": "actual-floor-area" },
+ "plot": {},
+ "building": {},
+ "expect": [
+  { "quantity": "minGreenArea", "rule": "plan2556.cl20.p3.2.green", "expected": 730.43, "tol": 0.005, "derived": "50% × 4.5% × actual floor area 32,463.46", "cite": [{ "file": "eia-8058-report", "page": 198, "quote": "730.43 ตารางเมตร" }] }
+ ]
+}

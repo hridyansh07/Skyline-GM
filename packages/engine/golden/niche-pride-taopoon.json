@@ -2,6 +2,7 @@
  "id": "niche-pride-taopoon",
  "kind": "positive",
  "description": "Niche Pride Taopoon-Interchange (Sena), ONEP EIA 8134, approved 2018-04-10. Zone พ.3-6. Scanned report: values read by Vision OCR at two scales. Two buildings (38 and 2 storeys) entered as one development; the height plane applies only to the part of the tower facing Pracharat Sai 2 (the west side fronts MRT station land).",
+ "options": { "greenAreaBasis": "base-floor-area" },
  "plot": {
   "zone": "พ.3-6",
   "landArea": 5456.4,

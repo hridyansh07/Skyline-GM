@@ -17,7 +17,7 @@ import path from "node:path";
 import { readOcrPage } from "../../rules/src/ocr.ts";
 import { REPO_ROOT, manifestFiles, normalize } from "../../rules/src/text.ts";
 import { evaluate } from "./evaluate.ts";
-import type { Building, Bundle, Limits, Plot, Result } from "./types.ts";
+import type { Building, Bundle, Limits, Options, Plot, Result } from "./types.ts";
 
 interface Cite {
   file: string; // manifest file id of the EIA report
@@ -40,6 +40,7 @@ interface Fixture {
   extends?: string;
   plot: Plot;
   building: Building;
+  options?: Options; // evaluate() options, e.g. the green-area basis the consultant used
   inputs?: { field: string; cite: Cite[]; note?: string }[];
   expect?: Expect[];
   failsOn?: string; // negative: the rule that must fail
@@ -66,7 +67,7 @@ function resolve(id: string): Fixture {
   const f = raw.get(id)!;
   if (!f.extends) return f;
   const base = resolve(f.extends);
-  return { ...f, plot: merge(base.plot, f.plot) as Plot, building: merge(base.building, f.building) as Building, inputs: [...(base.inputs ?? []), ...(f.inputs ?? [])] };
+  return { ...f, plot: merge(base.plot, f.plot) as Plot, building: merge(base.building, f.building) as Building, options: merge(base.options, f.options) as Options | undefined, inputs: [...(base.inputs ?? []), ...(f.inputs ?? [])] };
 }
 const fixtures = [...raw.keys()].map(resolve).sort((a, b) => (a.kind === b.kind ? 0 : a.kind === "positive" ? -1 : 1));
 
@@ -132,7 +133,7 @@ let fail = 0;
 let gaps = 0;
 const fmt = (x: number | undefined) => (x === undefined ? "—" : Number.isInteger(x) ? String(x) : String(Math.round(x * 10000) / 10000));
 for (const fx of fixtures) {
-  const res = evaluate(fx.plot, fx.building, bundle);
+  const res = evaluate(fx.plot, fx.building, bundle, fx.options);
   const fails = res.checks.filter((c) => c.status === "fail");
   if (fx.kind === "positive") {
     const ok = fails.length === 0;
@@ -156,7 +157,8 @@ for (const fx of fixtures) {
       result = within ? "PASS" : "FAIL";
     }
     const src = e.cite.map((c) => `pdf ${c.page}`).join(", ");
-    rows.push([fx.id, e.rule, `${e.quantity} = ${fmt(e.expected)} ±${e.tol} (${src})`, fmt(actual), result]);
+    const basis = e.quantity === "minGreenArea" ? ` (${res.limits.greenAreaBasis})` : "";
+    rows.push([fx.id, e.rule, `${e.quantity} = ${fmt(e.expected)} ±${e.tol} (${src})`, fmt(actual) + basis, result]);
   }
 }
 

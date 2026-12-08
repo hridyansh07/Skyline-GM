@@ -52,7 +52,7 @@ export type Constraint =
   | { kind: "station-distance-measure"; from: "platform-edge" }
   | { kind: "far-base"; ratio: number }
   | { kind: "osr"; minPercentOfFloorArea: number }
-  | { kind: "green-area"; percentOfMinOpenSpace: number; basis: "base-floor-area" }
+  | { kind: "green-area"; percentOfMinOpenSpace: number }
   | { kind: "bonus-retention"; landAreaPerM3: number; percentPerStep: number; maxPercent: number }
   | { kind: "bonus-not-modelled"; maxPercent: number; requires: string }
   | { kind: "bonus-cap"; maxPercent: number }
@@ -137,6 +137,15 @@ export interface Building {
   heightPoints?: HeightPoint[];
 }
 
+// Floor area the minimum green area (plan cl.20 para 3 (2)) is computed on:
+// actual floor area, or base floor area (min(actual, land × FAR)). The
+// consultants differ: Knightsbridge uses actual, Life and Niche use base.
+export type GreenAreaBasis = "actual-floor-area" | "base-floor-area";
+
+export interface Options {
+  greenAreaBasis?: GreenAreaBasis; // default "actual-floor-area"
+}
+
 // ---- Outputs ----
 
 export type Status = "pass" | "fail" | "not-evaluated" | "warning";
@@ -162,7 +171,8 @@ export interface Limits {
   minOpenSpaceOsr: number; // on actual floor area
   minOpenSpaceLand: number; // 30% of land
   minOpenSpace: number;
-  minGreenArea: number; // on base floor area
+  minGreenArea: number; // on the floor area `greenAreaBasis` names
+  greenAreaBasis: GreenAreaBasis;
   heightPlane: { road: string; row: number; slope: number };
   heightLimitAt: { distance: number; limit: number }[];
   minBoundarySetback: number;

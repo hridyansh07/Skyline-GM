@@ -2,6 +2,7 @@
  "id": "life-rama4-asoke",
  "kind": "positive",
  "description": "Life Rama 4–Asoke (AP), ONEP EIA 10223, approved 2021-07-08; BMA letter กท 1706/2753 confirms land use and FAR bonus. Zone พ.3-27.",
+ "options": { "greenAreaBasis": "base-floor-area" },
  "plot": {
   "zone": "พ.3-27",
   "landArea": 8830,

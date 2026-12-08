@@ -1,7 +1,7 @@
 // Evaluates one plot and one building against a rule bundle. Pure and
 // deterministic: no I/O, no dependencies, no LLM. Every layer applies and the
 // strictest binds; each check names the rule it comes from.
-import type { Building, Bundle, Check, Constraint, Limits, Plot, Result, Road, Rule } from "./types.ts";
+import type { Building, Bundle, Check, Constraint, Limits, Options, Plot, Result, Road, Rule } from "./types.ts";
 
 type Kind = Constraint["kind"];
 type Of<K extends Kind> = Extract<Constraint, { kind: K }>;
@@ -63,7 +63,7 @@ function roadSetbackRequired(c: Of<"road-setback">, row: number): { required: nu
   return { required: band.fromBoundary ?? 0, from: "boundary" };
 }
 
-export function evaluate(plot: Plot, b: Building, bundle: Bundle): Result {
+export function evaluate(plot: Plot, b: Building, bundle: Bundle, options: Options = {}): Result {
   const rules = bundle.rules.filter((r) => applies(r, b));
   const checks: Check[] = [];
   const add = (c: Check) => checks.push(c);
@@ -136,7 +136,8 @@ export function evaluate(plot: Plot, b: Building, bundle: Bundle): Result {
     });
   }
   const green = one(rules, "green-area");
-  const greenBasis = Math.min(b.floorArea, base);
+  const greenAreaBasis = options.greenAreaBasis ?? "actual-floor-area";
+  const greenBasis = greenAreaBasis === "base-floor-area" ? Math.min(b.floorArea, base) : b.floorArea;
   const minGreen = green && osr ? r6((green.c.percentOfMinOpenSpace / 100) * (osr.c.minPercentOfFloorArea / 100) * greenBasis) : 0;
   if (green && osr) {
     add(
@@ -145,7 +146,7 @@ export function evaluate(plot: Plot, b: Building, bundle: Bundle): Result {
         : {
             ruleId: green.rule.id,
             status: le(minGreen, b.greenArea) ? "pass" : "fail",
-            requirement: `permeable planted area ≥ ${green.c.percentOfMinOpenSpace}% of the minimum open space on base floor area (${greenBasis} m²)`,
+            requirement: `permeable planted area ≥ ${green.c.percentOfMinOpenSpace}% of the minimum open space on ${greenAreaBasis === "base-floor-area" ? "base" : "actual"} floor area (${greenBasis} m²)`,
             required: minGreen,
             actual: b.greenArea,
             sense: "min",
@@ -408,6 +409,7 @@ export function evaluate(plot: Plot, b: Building, bundle: Bundle): Result {
       minOpenSpaceLand: minLand,
       minOpenSpace: Math.max(minOsr, minLand),
       minGreenArea: minGreen,
+      greenAreaBasis,
       heightPlane: { road: hRoad.name, row: hRoad.row, slope },
       heightLimitAt,
       minBoundarySetback: setback?.c.min ?? 0,

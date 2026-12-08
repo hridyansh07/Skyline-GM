@@ -94,7 +94,7 @@ const prohibitions: RuleSpec[] = items.map(([n, th, page, en]) => ({
 
 export const BUNDLE_META = {
   id: "bkk-2556-bma2569-p3",
-  version: "1.0.0",
+  version: "1.1.0",
   zone: "พ.3",
   title: "Bangkok Comprehensive Plan 2556 as amended by BMA Ordinance 2569, zone พ.3 (commercial), with the building-control layers MR 33/50, MR 55/68 and BMA Building Control Ordinance 2544",
   inForceFrom: "2026-03-14",
@@ -192,12 +192,12 @@ export const RULES: RuleSpec[] = [
     layer: "zone",
     title: "Permeable planted area ≥ 50% of open space",
     applies: P3,
-    constraint: { kind: "green-area", percentOfMinOpenSpace: 50, basis: "base-floor-area" },
+    constraint: { kind: "green-area", percentOfMinOpenSpace: 50 },
     citation: { instrument: PLAN, clause: "cl.20 para 3 (2), last part", clauseTh: "ข้อ ๒๐ วรรคสาม (๒)" },
     excerpts: [{ file: "plan2556", page: 46, from: "และให้มีพื้นที่น้ำซึมผ่านได้", to: "ร้อยละห้าสิบของพื้นที่ว่าง" }],
     gloss: "Permeable area for planting at least 50% of the open space.",
     notes: [
-      "OPEN QUESTION: the text says 50% of 'the open space'. Modelled as 50% of the minimum OSR open space computed on base floor area (min(actual, land × 7)), as in the Life Rama 4 EIA and the brief. The Knightsbridge EIA uses actual floor area; a literal reading (50% of the actual open space) would fail Life, which the BMA approved.",
+      "The text says 50% of 'the open space'. Modelled as 50% of the minimum OSR open space. The floor area that minimum is computed on is the caller's greenAreaBasis option: actual floor area by default (the requester's decision of 2026-12-08, as in the Knightsbridge EIA), or base floor area (min(actual, land × 7)), as in the Life Rama 4 and Niche Pride EIAs. A literal reading (50% of the actual open space) would fail Life, which the BMA approved.",
     ],
   },
   // ---------------- Road and transit layers ----------------
