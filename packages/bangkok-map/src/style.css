@@ -13,8 +13,8 @@
   --landmark: #8f6a1d;
   --verified: #b07d12;
   --frontage: #dc7a22;
-  --june: #a8380a;
-  --december: #1b3c86;
+  --summer: #a8380a;
+  --winter: #1b3c86;
   color: var(--ink);
   background: var(--paper);
   font:
@@ -417,11 +417,11 @@ main {
 .shadow-day input {
   margin: 0;
 }
-.shadow-day.june input {
-  accent-color: var(--june);
+.shadow-day.summer input {
+  accent-color: var(--summer);
 }
-.shadow-day.december input {
-  accent-color: var(--december);
+.shadow-day.winter input {
+  accent-color: var(--winter);
 }
 .shadow-day span::before {
   content: "";
@@ -433,11 +433,11 @@ main {
   opacity: 0.6;
   vertical-align: 0;
 }
-.shadow-day.june span::before {
-  background: var(--june);
+.shadow-day.summer span::before {
+  background: var(--summer);
 }
-.shadow-day.december span::before {
-  background: var(--december);
+.shadow-day.winter span::before {
+  background: var(--winter);
 }
 .shadow-day small {
   margin-left: auto;
@@ -644,6 +644,13 @@ input:disabled {
   border-radius: 6px;
   overflow: hidden;
   background: var(--card);
+}
+/* Hold the preview's space until its canvas loads, so the sidebar does not jump. */
+.massing-preview:not(:has(canvas))::before {
+  content: "";
+  display: block;
+  aspect-ratio: 2 / 1;
+  background: #dfe8e7;
 }
 .massing-preview canvas {
   display: block;

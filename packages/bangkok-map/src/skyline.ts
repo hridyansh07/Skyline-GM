@@ -34,11 +34,11 @@ import { MeshoptDecoder } from "meshoptimizer/decoder";
 import earcut, { flatten } from "earcut";
 import { transform } from "ol/proj.js";
 import { CRS, local, point, type EN, type Manifest } from "./context";
-import { ChunkMaterial, Overlay, type ShadowDay } from "./enums";
+import { ChunkMaterial, Overlay, type Season } from "./enums";
 import { landmarkIcons, mrtIcon, svgURL } from "./icons";
 import { mrtRadius, type mapOverlays } from "./layers";
 import { colors } from "./palette";
-import { shadowDayColors, shadowDays, sunPosition, type SunPosition } from "./sun";
+import { seasonColors, seasons, sunPosition, type SunPosition } from "./sun";
 
 type Anchors = ReturnType<typeof mapOverlays>["anchors"];
 type LabelKind = Overlay.Mrt | Overlay.Landmarks | Overlay.RoadNames;
@@ -95,14 +95,14 @@ export function mountSkyline(options: SkylineOptions) {
   const [northE, northN] = point(transform([lon, lat + 0.01], "EPSG:4326", CRS));
   const gridNorth = new Vector3(northE - manifest.origin[0], 0, manifest.origin[1] - northN).normalize();
   const gridEast = new Vector3(-gridNorth.z, 0, gridNorth.x);
-  // One shadow layer per day. Each layer tints a pixel at most once (its own stencil
-  // value), so where both days shade the ground the two tints mix instead of stacking.
-  const shadowLayers = shadowDays.map((day, i) => {
+  // One shadow layer per season. Each layer tints a pixel at most once (its own stencil
+  // value), so where both seasons shade the ground the two tints mix instead of stacking.
+  const shadowLayers = seasons.map((day, i) => {
     const group = new Group();
     group.visible = false;
     group.matrixAutoUpdate = false;
     const material = new MeshBasicMaterial({
-      color: shadowDayColors[day],
+      color: seasonColors[day],
       transparent: true,
       opacity: shadowOpacity,
       depthWrite: false,
@@ -117,7 +117,8 @@ export function mountSkyline(options: SkylineOptions) {
       stencilZPass: ReplaceStencilOp,
     });
     scene.add(group);
-    return { day, group, material, offset: new Vector3(), visible: true };
+    // strength: how far the sun is up (0 to 1); visible: whether the user shows this season.
+    return { day, group, material, offset: new Vector3(), strength: 0, visible: true };
   });
   const ground = new Mesh(new PlaneGeometry(24000, 24000), new MeshStandardMaterial({ color: colors.ground }));
   ground.rotation.x = -Math.PI / 2;
@@ -335,8 +336,13 @@ export function mountSkyline(options: SkylineOptions) {
       sprite.position.y = rises ? height * rise : height;
     }
     for (const { line, height } of roofRings) line.position.y = height * rise + 0.3;
-    // Collapse the prisms onto the ground plane. The stencil blends each pixel once per day, even where shadows overlap.
-    for (const { group, offset } of shadowLayers) {
+    // Collapse the prisms onto the ground plane. The stencil blends each pixel once per season, even where shadows overlap.
+    // While the buildings rise, their roofs sit just above the ground and the shadow pass
+    // would tint them; the shadows fade in over the second half of the rise instead.
+    const fade = Math.min(1, Math.max(0, (rise - 0.5) / 0.5)) ** 2;
+    for (const { group, material, offset, strength, visible } of shadowLayers) {
+      material.opacity = shadowOpacity * strength * fade;
+      group.visible = visible && material.opacity > 0;
       group.matrix.set(1, offset.x * rise, 0, 0, 0, 0, 0, shadowHeight, 0, offset.z * rise, 1, 0, 0, 0, 0, 1);
       group.matrixWorldNeedsUpdate = true;
     }
@@ -354,19 +360,17 @@ export function mountSkyline(options: SkylineOptions) {
     }
   }
 
-  // Minutes after midnight, Bangkok time, the same clock time on each shadow day.
-  // Returns where the sun is on each day. The lighting follows the first day with the sun up.
+  // Minutes after midnight, Bangkok time, the same clock time in each season.
+  // Returns where the sun is in each season. The lighting follows the first season with the sun up.
   function setShadowTime(time: { minutes: number }) {
     const { minutes } = time;
-    const positions = new Map<ShadowDay, SunPosition>();
+    const positions = new Map<Season, SunPosition>();
     let lit: SunPosition | undefined;
     for (const layer of shadowLayers) {
       const sunAt = sunPosition({ day: layer.day, minutes, latitude: lat, longitude: lon });
       positions.set(layer.day, sunAt);
       const up = sunAt.up;
-      const strength = Math.min(1, Math.max(0, up) / 0.15);
-      layer.material.opacity = shadowOpacity * strength;
-      layer.group.visible = layer.visible && up > 0;
+      layer.strength = Math.min(1, Math.max(0, up) / 0.15);
       layer.offset
         .copy(gridNorth)
         .multiplyScalar(sunAt.north)
@@ -381,12 +385,11 @@ export function mountSkyline(options: SkylineOptions) {
     return positions;
   }
 
-  // Shows or hides one day's shadows.
-  function setShadowDay(options: { day: ShadowDay; visible: boolean }) {
-    const layer = shadowLayers.find(({ day }) => day === options.day);
+  // Shows or hides one season's shadows.
+  function setSeason(options: { season: Season; visible: boolean }) {
+    const layer = shadowLayers.find(({ day }) => day === options.season);
     if (!layer) return;
     layer.visible = options.visible;
-    layer.group.visible = options.visible && layer.material.opacity > 0;
     update();
   }
 
@@ -410,8 +413,9 @@ export function mountSkyline(options: SkylineOptions) {
           return true;
         }
         const { min, max } = bounds;
-        return shadowLayers.some(({ group, offset }) => {
-          if (!group.visible) return false;
+        // Shadows still fading in count, so their chunks are loaded when the fade ends.
+        return shadowLayers.some(({ offset, strength, visible }) => {
+          if (!visible || !strength) return false;
           const dx = offset.x * max.y,
             dz = offset.z * max.y;
           shadowBounds.min.set(min.x + Math.min(0, dx), shadowHeight, min.z + Math.min(0, dz));
@@ -561,5 +565,5 @@ export function mountSkyline(options: SkylineOptions) {
     renderer.domElement.remove();
     labelPane.remove();
   }
-  return { setScale, setShadowTime, setShadowDay, dispose, renderOverlays: requestRender };
+  return { setScale, setShadowTime, setSeason, dispose, renderOverlays: requestRender };
 }
