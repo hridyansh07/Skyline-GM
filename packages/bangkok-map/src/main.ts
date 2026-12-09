@@ -421,13 +421,7 @@ async function start() {
         canal = canal === null ? distance : Math.min(canal, distance);
       }
     }
-    el("area").textContent = valid
-      ? `${display.format(plot.getArea())} m²`
-      : plot
-        ? plot.getArea() < 1
-          ? "Invalid plot (under 1 m²)"
-          : "Invalid plot"
-        : "—";
+    el("area").textContent = valid ? `${display.format(plot.getArea())} m²` : plot ? (plot.getArea() < 1 ? "Invalid plot (under 1 m²)" : "Invalid plot") : "—";
     el("zone").textContent = scoped ? context.zoneCode : valid ? "Outside / crosses boundary" : "—";
     el("transit").textContent = transit === null ? "—" : `${display.format(transit)} m`;
     el("canal").textContent = canal === null ? "—" : `${display.format(canal)} m`;
@@ -488,7 +482,9 @@ async function start() {
       });
       el("adjacent-road-list").replaceChildren(...items);
       const names = new globalThis.Map(roads.map(({ id, name }) => [id, name]));
-      el("corner-roads").textContent = cornerPairs.length ? `Corner: ${cornerPairs.map(([a, b]) => `${roadText(names.get(a)!)} + ${roadText(names.get(b)!)}`).join("; ")}` : "";
+      el("corner-roads").textContent = cornerPairs.length
+        ? `Corner: ${cornerPairs.map(([a, b]) => `${roadText(names.get(a)!)} + ${roadText(names.get(b)!)}`).join("; ")}`
+        : "";
     } else if (definition?.method === MapMode.Grid) {
       el("definition-summary").textContent = "Dot-grid plot";
     }
@@ -819,6 +815,8 @@ async function start() {
     const reference = road && roadReference({ road, plot: new Polygon([ring]), width: lifeConfirmedRow() });
     const life = overlays.anchors.landmarks.find(({ status }) => status === LandmarkStatus.Verified);
     if (!reference || !life) throw new Error("The Life plot proxy or its Rama IV cross-section is missing from the snapshot.");
+    // On a narrow screen the button sits below the map, so bring the 3D view into sight.
+    if (window.matchMedia("(max-width: 700px)").matches) skylineElement.parentElement!.scrollIntoView({ behavior: "smooth", block: "start" });
     if (!mapElement.hidden || !skyline) await showSkyline();
     const corners = life.geometry.getCoordinates()[0]!.map((c) => point(c));
     const nearest = corners.reduce((a, b) => (planeLimit({ ...reference, at: b }) < planeLimit({ ...reference, at: a }) ? b : a));

@@ -47,7 +47,8 @@ export function roadLabel(name: string) {
   }
   return span;
 }
-export const roadText = (name: string) => (name.trim() && !unnamedRoad.test(name.trim()) ? name.trim() : `Unnamed road${name.trim() ? ` (${name.trim()})` : ""}`);
+export const roadText = (name: string) =>
+  name.trim() && !unnamedRoad.test(name.trim()) ? name.trim() : `Unnamed road${name.trim() ? ` (${name.trim()})` : ""}`;
 const publicText: Record<PublicStatus, string> = {
   [PublicStatus.Public]: "Public",
   [PublicStatus.NotPublic]: "Not public",
@@ -111,7 +112,8 @@ function renderEvaluation(output: HTMLElement, { evaluation, provenance }: Await
     const limits = [...new Set(result.limits.heightLimitAt.map((point) => `${value(point.limit)} m`))];
     overview.append(text("p", `Height at checked distance: ${limits.join(" / ")}`));
   }
-  const bindingText = (item: Evaluation["binding"]) => (item ? `${item.ruleId} · ${Number.isFinite(item.utilisation) ? `${value(item.utilisation * 100)}%` : "n/a"}` : "—");
+  const bindingText = (item: Evaluation["binding"]) =>
+    item ? `${item.ruleId} · ${Number.isFinite(item.utilisation) ? `${value(item.utilisation * 100)}%` : "n/a"}` : "—";
   overview.append(text("h3", "Binding checks"), text("p", `Overall: ${bindingText(binding)}`), text("p", `Capacity: ${bindingText(capacityBinding)}`));
   const roads = disclosure("Road measurements used", overview);
   for (const road of provenance.roads) {
@@ -275,11 +277,7 @@ function designForm(form: HTMLFormElement, { roads, greenAreaBasis }: Handoff["p
   function describe({ path, message }: { path: string; message: string }) {
     const indexed = /^plot\.roads\[(\d+)\]\.?(.*)$/.exec(path);
     const byId = /^overrides\.roads\[([^\]]+)\]\.?(.*)$/.exec(path);
-    const road = indexed
-      ? evaluated[Number(indexed[1])]
-      : byId
-        ? roads.find((r) => byId[1]!.split(",").some((id) => r.ids.includes(id)))
-        : undefined;
+    const road = indexed ? evaluated[Number(indexed[1])] : byId ? roads.find((r) => byId[1]!.split(",").some((id) => r.ids.includes(id))) : undefined;
     const field = (indexed?.[2] ?? byId?.[2] ?? path.split(".").pop() ?? path) || "road";
     const label = fieldLabels[field] ?? field.replace(/([a-z])([A-Z])/g, "$1 $2").toLowerCase();
     const where = indexed || byId ? `${road ? roadName(road) : "Road"} · ${label}` : label.charAt(0).toUpperCase() + label.slice(1);
@@ -379,10 +377,7 @@ export function mountPlotRules({ map, panel }: { map: HTMLElement; panel: HTMLEl
       if (pending !== request) return;
       status.textContent = "The SDK could not evaluate this design.";
       const list = document.createElement("ul");
-      const messages =
-        error instanceof ValidationError
-          ? error.issues.map(describe)
-          : [error instanceof Error ? error.message : String(error)];
+      const messages = error instanceof ValidationError ? error.issues.map(describe) : [error instanceof Error ? error.message : String(error)];
       list.append(...messages.map((message) => text("li", message)));
       output.replaceChildren(list);
     }

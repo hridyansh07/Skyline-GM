@@ -59,7 +59,8 @@ export class PlotBarrierError extends ValidationError {
   readonly centreline?: LineString;
 
   constructor({ geometry, mode, obstacle, centreline }: { geometry: Attempt; mode: MapMode.Chain | MapMode.Grid; obstacle: string; centreline?: LineString }) {
-    const subject = mode === MapMode.Chain ? "This footprint selection" : geometry instanceof LineString ? "That edge" : geometry instanceof Point ? "That dot" : "This plot";
+    const subject =
+      mode === MapMode.Chain ? "This footprint selection" : geometry instanceof LineString ? "That edge" : geometry instanceof Point ? "That dot" : "This plot";
     super({
       issues: [
         {

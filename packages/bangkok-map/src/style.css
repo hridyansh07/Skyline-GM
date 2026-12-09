@@ -527,7 +527,11 @@ main {
   padding: 4px;
   font-size: 13px;
 }
+.credits a {
+  color: inherit;
+}
 .credits {
+  pointer-events: auto;
   width: fit-content;
   margin-left: auto;
   padding: 3px 8px;
@@ -1104,7 +1108,12 @@ details label {
     height: auto;
   }
   .map-pane {
-    min-height: 56dvh;
+    min-height: 60vh;
+  }
+  /* Wrap the long plane caption so it stays clear of the zoom control in the footer. */
+  .plane-label {
+    max-width: 58vw;
+    white-space: normal;
   }
   aside {
     border-left: 0;
