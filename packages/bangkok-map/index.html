@@ -17,8 +17,8 @@
     <main>
       <section class="map-pane" aria-label="Site views">
         <div class="views" role="group" aria-label="Site view">
-          <button id="view-map" aria-pressed="true">2D map</button>
-          <button id="view-skyline" aria-pressed="false">3D skyline</button>
+          <button id="view-map" aria-pressed="false">2D map</button>
+          <button id="view-skyline" aria-pressed="true">3D skyline</button>
         </div>
         <details id="map-layers" hidden>
           <summary>Layers</summary>
@@ -29,28 +29,48 @@
             <p id="radius-note">Straight-line distance from mapped station points. Reference only; FAR eligibility is not evaluated.</p>
           </div>
         </details>
-        <div id="map" tabindex="0" aria-label="Plot editor map"></div>
-        <div id="skyline" hidden aria-label="3D skyline preview"></div>
-        <div id="skyline-status" role="status" hidden></div>
+        <div id="map" tabindex="0" aria-label="Plot editor map" hidden></div>
+        <div id="skyline" aria-label="3D skyline preview"></div>
+        <div id="skyline-status" role="status">Loading the surveyed map…</div>
         <div class="map-footer">
           <div class="map-overlays">
             <div id="map-key">
               <div class="legend" aria-label="Map legend">
                 <span class="zone">พ.3-27</span><span class="buildings">Buildings</span><span class="water">Waterways</span
-                ><span id="mrt-key" class="station">MRT</span><span id="radius-key" class="radius-key" hidden>500 m MRT reference</span>
+                ><span id="mrt-key" class="station">MRT</span><span id="landmark-key" class="landmark-key">Locked landmark</span
+                ><span id="radius-key" class="radius-key" hidden>500 m MRT reference</span>
               </div>
               <div id="map-scale-bar"></div>
             </div>
             <div id="skyline-tools" hidden>
               <div id="shadow-control" hidden>
                 <div class="shadow-heading">
-                  <label for="shadow-time">Building shadows</label>
+                  <label for="shadow-time">Sun and shadows</label>
                   <span id="shadow-clock" aria-hidden="true"></span>
                 </div>
-                <input id="shadow-time" type="range" min="360" max="1140" step="5" value="720" aria-describedby="shadow-note" />
-                <p id="shadow-note">20 Mar · Bangkok time (UTC+7)<br />Estimated from modeled buildings</p>
+                <div class="shadow-body">
+                  <svg id="sun-chart" viewBox="-56 -56 112 112" role="img" aria-label="Sun path over Bangkok on both days"></svg>
+                  <div class="shadow-inputs">
+                    <div class="shadow-time-row">
+                      <button id="shadow-play" type="button" aria-pressed="false" aria-label="Play the day">
+                        <svg viewBox="0 0 16 16" aria-hidden="true">
+                          <path class="play" d="M4.5 2.8v10.4L13 8z" />
+                          <path class="pause" d="M4 3h3v10H4zm5 0h3v10H9z" />
+                        </svg>
+                      </button>
+                      <input id="shadow-time" type="range" min="360" max="1140" step="5" value="720" aria-describedby="shadow-note" />
+                    </div>
+                    <div class="shadow-days" role="group" aria-label="Shadow days">
+                      <label class="shadow-day june"><input id="shadow-june" type="checkbox" checked /><span>21 Jun</span><small id="sun-june"></small></label>
+                      <label class="shadow-day december"
+                        ><input id="shadow-december" type="checkbox" checked /><span>21 Dec</span><small id="sun-december"></small
+                      ></label>
+                    </div>
+                  </div>
+                </div>
+                <p id="shadow-note">Solstices bracket the sun's yearly range. Bangkok time (UTC+7). Estimated from modeled buildings.</p>
               </div>
-              <div class="skyline-note">Estimated buildings · Drag to orbit · Scroll to zoom · Orange: พ.3-27</div>
+              <div class="skyline-note">Estimated buildings · Drag to orbit · Scroll to zoom · <span class="zone-chip">พ.3-27</span></div>
             </div>
             <div class="scale-control">
               <label for="view-scale">
@@ -127,6 +147,14 @@
               <option value="office">Commercial / Office</option>
               <option value="hotel">Hotel</option>
             </select>
+            <figure id="massing-preview" class="massing-preview">
+              <div class="massing-types" role="group" aria-label="Building type">
+                <button type="button" data-type="condo" aria-pressed="true">Condominium</button>
+                <button type="button" data-type="office" aria-pressed="false">Office</button>
+                <button type="button" data-type="hotel" aria-pressed="false">Hotel</button>
+              </div>
+              <figcaption class="small">Illustrative massing, each on the same 40 × 30 m footprint at 120 m. Not this plot's limits.</figcaption>
+            </figure>
             <details id="far-bonuses">
               <summary>Potential FAR bonuses</summary>
               <label><input type="checkbox" value="public_open_space" /> Public open space</label>
@@ -144,7 +172,7 @@
           <button id="back-to-study" type="button">‹ Back to site study</button>
           <p class="eyebrow">Landmark measurements</p>
           <h1 id="landmark-title" tabindex="-1"></h1>
-          <p class="intro">Measurements of the building shown on the map.</p>
+          <p id="landmark-lock" class="lock-chip"><span class="lock-icon" aria-hidden="true"></span><span id="landmark-lock-text"></span></p>
           <dl class="metrics">
             <div>
               <dt>Skyline height</dt>
@@ -156,9 +184,30 @@
             </div>
           </dl>
           <p id="landmark-sources" class="small"></p>
-          <section id="landmark-eia" aria-label="Documented project figures" hidden>
-            <p class="eyebrow">Documented project figures</p>
-            <dl class="metrics">
+          <section id="landmark-verified" class="verified-card" aria-labelledby="verified-title" hidden>
+            <div class="verified-head">
+              <span class="verified-seal" aria-hidden="true"></span>
+              <div>
+                <p class="eyebrow">Verified landmark</p>
+                <h2 id="verified-title">Public figures and our engine agree</h2>
+              </div>
+            </div>
+            <p id="verified-summary" class="verified-summary" role="status">Replaying the approved design through the rule engine…</p>
+            <table class="reconcile">
+              <caption class="visually-hidden">
+                Approved EIA figures against the rule engine's values for the same design
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Rule figure</th>
+                  <th scope="col">EIA</th>
+                  <th scope="col">Engine</th>
+                </tr>
+              </thead>
+              <tbody id="reconcile-rows"></tbody>
+            </table>
+            <p id="verified-model" class="verified-model"></p>
+            <dl class="metrics documented">
               <div>
                 <dt>Helideck level</dt>
                 <dd>+136.35 m</dd>
@@ -178,7 +227,7 @@
             </dl>
             <p class="small">
               <a href="https://eia.onep.go.th/services/web//doc/download-eia?id=10223" target="_blank" rel="noopener noreferrer">ONEP Smart EIA report 15250</a>
-              (2.1 GB PDF), pp. 2-40, 2-47 to 2-49. These figures describe the approved design.
+              (2.1 GB PDF). Page numbers are PDF pages. <span id="verified-bundle"></span>
             </p>
           </section>
         </section>

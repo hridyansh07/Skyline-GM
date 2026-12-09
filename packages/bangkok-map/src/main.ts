@@ -16,9 +16,15 @@ import Modify from "ol/interaction/Modify.js";
 import Snap from "ol/interaction/Snap.js";
 import VectorLayer from "ol/layer/Vector.js";
 import VectorSource from "ol/source/Vector.js";
+import { transform } from "ol/proj.js";
 import { Fill, Stroke, Style } from "ol/style.js";
-import { point, projection, readContext, type EN } from "./context";
-import { BuildingType, CanalUse, FarBonus, FeatureKind, HeightSource, MapMode, Overlay, RowSource, enumValues } from "./enums";
+import { CRS, point, projection, readContext, type EN } from "./context";
+import { BuildingType, CanalUse, FarBonus, FeatureKind, HeightSource, LandmarkStatus, MapMode, Overlay, RowSource, ShadowDay, enumValues } from "./enums";
+import { landmarkIcons } from "./icons";
+import type { LandmarkAnchor } from "./layers";
+import { reconcileLife, reconciles, type ReconciledRow } from "./verified";
+import { colors } from "./palette";
+import { compass, drawSunChart, shadowDayLabels, shadowDays } from "./sun";
 import { mapOverlays } from "./layers";
 import { inZone, isValid, roadReference, waterDistance, type PlotDefinition, type PlotInput } from "./plot";
 import { gridMinResolution, gridPrecisionM, gridStep, PlotGrid } from "./plot-grid";
@@ -36,6 +42,16 @@ const skylineTools = el("skyline-tools");
 const shadowControl = el("shadow-control");
 const shadowTime = el<HTMLInputElement>("shadow-time");
 const shadowClock = el("shadow-clock");
+const shadowPlay = el<HTMLButtonElement>("shadow-play");
+const sunChart = document.getElementById("sun-chart") as unknown as SVGSVGElement;
+const dayToggles: { [D in ShadowDay]: HTMLInputElement } = {
+  [ShadowDay.JuneSolstice]: el<HTMLInputElement>("shadow-june"),
+  [ShadowDay.DecemberSolstice]: el<HTMLInputElement>("shadow-december"),
+};
+const dayReadouts: { [D in ShadowDay]: HTMLElement } = {
+  [ShadowDay.JuneSolstice]: el("sun-june"),
+  [ShadowDay.DecemberSolstice]: el("sun-december"),
+};
 const hint = el("hint");
 const clear = el<HTMLButtonElement>("clear");
 const undo = el<HTMLButtonElement>("undo-plot");
@@ -73,15 +89,15 @@ const paint = (fill: string, stroke?: string, width = 1) =>
     stroke: stroke ? new Stroke({ color: stroke, width }) : undefined,
   });
 const palette = {
-  zone: paint("#f3c99d60", "#bd673d", 2),
-  road_surface: paint("#fffdf5", "#dcd9ca", 0.8),
-  building: paint("#babdb0", "#a9ac9d", 0.7),
-  water: paint("#9dbfc5", "#83aab1", 1),
-  selected: paint("#0f706d35", "#07615c", 3),
-  invalid: paint("#cc593b38", "#ae3027", 3),
-  rejected: new Style({ fill: new Fill({ color: "#cc593b38" }), stroke: new Stroke({ color: "#ae3027", width: 2.5, lineDash: [6, 4] }) }),
-  road: paint("transparent", "#a6ada26b", 1),
-  facing: paint("transparent", "#d85e30", 5),
+  zone: new Style({ fill: new Fill({ color: colors.zoneWash }), stroke: new Stroke({ color: colors.zone, width: 2, lineDash: [10, 5] }) }),
+  road_surface: paint(colors.roadSurface, colors.roadEdge, 0.8),
+  building: paint(colors.building, colors.buildingEdge, 0.7),
+  water: paint(colors.water, colors.waterEdge, 1),
+  selected: paint(colors.plotFill, colors.plot, 3),
+  invalid: paint(colors.invalidFill, colors.invalid, 3),
+  rejected: new Style({ fill: new Fill({ color: colors.invalidFill }), stroke: new Stroke({ color: colors.invalid, width: 2.5, lineDash: [6, 4] }) }),
+  road: paint("transparent", colors.roadPick, 1),
+  facing: paint("transparent", colors.frontage, 5),
 };
 
 async function start() {
@@ -127,10 +143,89 @@ async function start() {
     el("landmark-sources").textContent =
       `Height: ${heightSources[landmark.heightSource]}. ` +
       `Footprint: ${footprintSource}${landmark.multipleFootprints ? " (largest mapped building, not the whole site)" : ""}.`;
-    el("landmark-eia").hidden = !landmark.footprintId.startsWith("osm-way/1249861556-");
+    const verified = landmark.status === LandmarkStatus.Verified;
+    el("landmark-lock").dataset.status = landmark.status;
+    el("landmark-lock").querySelector(".lock-icon")!.innerHTML = landmarkIcons[landmark.status];
+    el("landmark-lock-text").textContent = verified ? "Verified · locked reference" : "Locked reference";
+    el("landmark-lock").title =
+      `Read-only. Height and outline come from the committed map snapshot (sha256 ${bundle.contextSha256.slice(0, 12)}…) and cannot be edited here.`;
+    el("landmark-verified").hidden = !verified;
+    if (verified) showVerified(landmark);
     study.hidden = true;
     landmarkDetails.hidden = false;
     landmarkTitle.focus();
+  }
+  // The verified card replays the approved design once, then animates its figures in each time it opens.
+  let reconciled: ReturnType<typeof reconcileLife> | undefined;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const digits = (row: ReconciledRow) => Math.min(3, Math.max(0, Math.ceil(-Math.log10(2 * row.tolerance))));
+  const figure = (value: number, row: ReconciledRow) =>
+    new Intl.NumberFormat("en", { minimumFractionDigits: digits(row), maximumFractionDigits: digits(row) }).format(value);
+  function countUp(cell: HTMLElement, row: ReconciledRow, delay: number) {
+    cell.textContent = figure(reducedMotion.matches ? row.computed : 0, row);
+    if (reducedMotion.matches) return;
+    let start: number | undefined;
+    const frame = (time: number) => {
+      start ??= time + delay;
+      const t = Math.min(1, Math.max(0, (time - start) / 700));
+      cell.textContent = figure(row.computed * (1 - (1 - t) ** 3), row);
+      if (t < 1 && cell.isConnected) requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  }
+  function showVerified(landmark: LandmarkAnchor) {
+    const card = el("landmark-verified");
+    const summary = el("verified-summary");
+    card.dataset.state = "pending";
+    el("verified-model").textContent = "";
+    el("reconcile-rows").replaceChildren();
+    card.querySelector(".verified-seal")!.innerHTML = landmarkIcons[LandmarkStatus.Verified];
+    summary.textContent = "Replaying the approved design through the rule engine…";
+    reconciled ??= reconcileLife();
+    reconciled.then(
+      ({ rows, bundle: info, approvedHeight }) => {
+        if (card.hidden || landmarkTitle.textContent !== landmark.text) return;
+        const matched = rows.filter(reconciles).length;
+        card.dataset.state = matched === rows.length ? "verified" : "mismatch";
+        summary.textContent =
+          matched === rows.length
+            ? `All ${rows.length} figures from the approved EIA match what our rule engine computes for the same design.`
+            : `${matched} of ${rows.length} EIA figures match the rule engine. Check the rows marked ✕.`;
+        el("reconcile-rows").replaceChildren(
+          ...rows.map((row, i) => {
+            const tr = document.createElement("tr");
+            tr.style.animationDelay = `${120 + i * 90}ms`;
+            const name = document.createElement("th");
+            name.scope = "row";
+            name.innerHTML = `<span></span><small></small>`;
+            name.firstElementChild!.textContent = row.label;
+            name.lastElementChild!.textContent = `${row.unit} · ${row.rule}${row.page === null ? "" : ` · p.${row.page}`}`;
+            const published = document.createElement("td");
+            published.textContent = figure(row.published, row);
+            const computed = document.createElement("td");
+            computed.className = reconciles(row) ? "match" : "differs";
+            const value = document.createElement("span");
+            const mark = document.createElement("b");
+            mark.textContent = reconciles(row) ? "✓" : "✕";
+            mark.title = reconciles(row)
+              ? `Within the EIA's precision (±${row.tolerance})`
+              : `Differs by ${measurement.format(row.computed - row.published)} ${row.unit}`;
+            computed.append(value, mark);
+            countUp(value, row, 120 + i * 90);
+            tr.append(name, published, computed);
+            return tr;
+          }),
+        );
+        el("verified-model").textContent =
+          `Model check: the skyline draws this tower at ${measurement.format(landmark.height)} m; the approved helideck is at +${measurement.format(approvedHeight)} m ` +
+          `(${display.format((Math.abs(approvedHeight - landmark.height) / approvedHeight) * 100)}% apart).`;
+        el("verified-bundle").textContent = `Rules ${info.id}@${info.version}, sha256 ${info.sha256.slice(0, 12)}….`;
+      },
+      (error: unknown) => {
+        card.dataset.state = "error";
+        summary.textContent = `The rule engine could not replay this design: ${error instanceof Error ? error.message : String(error)}`;
+      },
+    );
   }
   landmarkPicker.onchange = () => {
     if (landmarkPicker.value) inspectLandmark(landmarkPicker.value);
@@ -191,7 +286,10 @@ async function start() {
   });
   const zoneGeometry = zone.getFeatures()[0]?.getGeometry() as Polygon | MultiPolygon | undefined;
   if (!zoneGeometry) throw new Error("The enacted zone has no geometry.");
-  view.fit(zoneGeometry, { padding: [85, 65, 65, 65] });
+  const zoneRings = (zoneGeometry instanceof Polygon ? [zoneGeometry.getCoordinates()] : zoneGeometry.getCoordinates()) as EN[][][];
+  // The map starts hidden behind the skyline, so fit to the pane's size rather than the map's.
+  const pane = mapElement.parentElement!;
+  view.fit(zoneGeometry, { size: [pane.clientWidth, pane.clientHeight], padding: [85, 65, 65, 65] });
   const trace = new VectorSource({ features: [...buildings.getFeatures(), ...surfaces.getFeatures()], wrapX: false });
   const draw = new Draw({ source: plotStore, type: "Polygon", stopClick: true, trace: platformModifierKeyOnly, traceSource: trace });
   const modify = new Modify({ source: plotStore });
@@ -210,7 +308,8 @@ async function start() {
     const mapHidden = Boolean(mapElement.hidden);
     const plot = plotStore.getFeatures()[0]?.getGeometry();
     const drafting = mode === MapMode.Grid && grid.size > 0;
-    modes[MapMode.Chain].disabled = modes[MapMode.Grid].disabled = modes[MapMode.Draw].disabled = mapHidden;
+    // The three ways to define a plot stay available in 3D; choosing one opens the 2D map.
+    modes[MapMode.Chain].disabled = modes[MapMode.Grid].disabled = modes[MapMode.Draw].disabled = false;
     modes[MapMode.Edit].disabled = mapHidden || !plot || !!definition;
     modes[MapMode.Road].disabled = mapHidden || !plot || !!definition || !isValid(plot);
     clear.disabled = mapHidden || (!plot && !drafting);
@@ -379,7 +478,11 @@ async function start() {
 
   setMode();
   skylineButton.disabled = false;
-  for (const name of enumValues(MapMode)) modes[name].onclick = () => setMode(name);
+  for (const name of enumValues(MapMode))
+    modes[name].onclick = () => {
+      if (mapElement.hidden) showMap();
+      setMode(name);
+    };
   draw.on("drawend", () => {
     chain.clear();
     definition = undefined;
@@ -485,7 +588,25 @@ async function start() {
     setMode(mode);
   };
   override.oninput = update;
-  el("building").onchange = update;
+  // The building-type models: three buttons and a lazily loaded 3D preview, kept in step with the select.
+  const buildingSelect = el<HTMLSelectElement>("building");
+  const typeButtons = [...document.querySelectorAll<HTMLButtonElement>("#massing-preview button")];
+  let preview: { select(type: BuildingType): void } | undefined;
+  function chooseType(type: BuildingType) {
+    if (buildingSelect.value !== type) {
+      buildingSelect.value = type;
+      update();
+    }
+    for (const button of typeButtons) button.setAttribute("aria-pressed", String(button.dataset.type === type));
+    preview?.select(type);
+  }
+  const selectedType = () => parseChoice({ path: "#building", value: buildingSelect.value, values: enumValues(BuildingType) });
+  buildingSelect.onchange = () => chooseType(selectedType());
+  for (const button of typeButtons)
+    button.onclick = () => chooseType(parseChoice({ path: "#massing-preview", value: button.dataset.type ?? "", values: enumValues(BuildingType) }));
+  void import("./massing-preview").then(({ mountMassingPreview }) => {
+    preview = mountMassingPreview({ target: el("massing-preview"), selected: selectedType(), onSelect: chooseType });
+  });
   bonusInputs.forEach((i) => (i.onchange = update));
   mapElement.addEventListener("keydown", (e) => {
     if (e.key === "Escape") setMode();
@@ -526,18 +647,66 @@ async function start() {
     if (!mapElement.hidden) syncScale(view.getResolution()!);
     if (mode === MapMode.Grid) syncTools();
   });
-  function updateShadowTime() {
+  const [longitude, latitude] = point(transform(context.anchors[0].en, CRS, "EPSG:4326"));
+  // `minutes` may be fractional while the day plays; the slider keeps its 5-minute steps.
+  function updateShadowTime(minutes = shadowTime.valueAsNumber) {
     if (!skyline) return;
-    const minutes = shadowTime.valueAsNumber;
-    const clock = `${twoDigits(Math.floor(minutes / 60))}:${twoDigits(minutes % 60)}`;
-    const daylight = skyline.setShadowTime({ minutes });
-    shadowClock.textContent = clock + (daylight ? "" : " · No sun");
-    shadowTime.setAttribute("aria-valuetext", `${clock} Bangkok time${daylight ? "" : ", sun below horizon"}`);
+    const whole = Math.floor(minutes);
+    const clock = `${twoDigits(Math.floor(whole / 60))}:${twoDigits(whole % 60)}`;
+    const positions = skyline.setShadowTime({ minutes });
+    const spoken: string[] = [];
+    for (const day of shadowDays) {
+      const at = positions.get(day)!;
+      const text = at.altitude > 0 ? `${Math.round(at.altitude)}° ${compass(at.azimuth)}` : "Sun down";
+      dayReadouts[day].textContent = text;
+      spoken.push(
+        `${shadowDayLabels[day]}: ${at.altitude > 0 ? `sun ${Math.round(at.altitude)} degrees high in the ${compass(at.azimuth)}` : "sun below horizon"}`,
+      );
+    }
+    shadowClock.textContent = clock;
+    shadowTime.setAttribute("aria-valuetext", `${clock} Bangkok time. ${spoken.join(". ")}`);
+    drawSunChart({ svg: sunChart, latitude, longitude, minutes, visible: (day) => dayToggles[day].checked });
   }
-  shadowTime.oninput = updateShadowTime;
+  shadowTime.oninput = () => {
+    stopPlaying();
+    updateShadowTime();
+  };
+  for (const day of shadowDays)
+    dayToggles[day].onchange = () => {
+      skyline?.setShadowDay({ day, visible: dayToggles[day].checked });
+      updateShadowTime(playing ? playMinutes : undefined);
+    };
+  // Plays 06:00 to 19:00 in about 13 seconds, then loops.
+  let playing: number | undefined;
+  let playMinutes = 0;
+  let lastFrame: number | undefined;
+  function stopPlaying() {
+    if (playing !== undefined) cancelAnimationFrame(playing);
+    playing = lastFrame = undefined;
+    shadowPlay.setAttribute("aria-pressed", "false");
+    shadowPlay.setAttribute("aria-label", "Play the day");
+  }
+  function playFrame(time: number) {
+    const min = Number(shadowTime.min),
+      max = Number(shadowTime.max);
+    playMinutes += lastFrame === undefined ? 0 : Math.min(100, time - lastFrame) * 0.06;
+    if (playMinutes > max) playMinutes = min;
+    lastFrame = time;
+    shadowTime.value = String(playMinutes);
+    updateShadowTime(playMinutes);
+    playing = requestAnimationFrame(playFrame);
+  }
+  shadowPlay.onclick = () => {
+    if (playing !== undefined) return stopPlaying();
+    playMinutes = shadowTime.valueAsNumber >= Number(shadowTime.max) ? Number(shadowTime.min) : shadowTime.valueAsNumber;
+    shadowPlay.setAttribute("aria-pressed", "true");
+    shadowPlay.setAttribute("aria-label", "Pause");
+    playing = requestAnimationFrame(playFrame);
+  };
   let generation = 0;
-  mapButton.onclick = () => {
+  function showMap() {
     if (!mapElement.hidden) return;
+    stopPlaying();
     generation++;
     skyline?.dispose();
     skyline = undefined;
@@ -553,10 +722,14 @@ async function start() {
     scale.disabled = false;
     setMode(mode);
     update();
+  }
+  mapButton.onclick = showMap;
+  skylineButton.onclick = () => {
+    if (skylineButton.getAttribute("aria-pressed") !== "true") void showSkyline();
   };
-  skylineButton.onclick = async () => {
-    if (skylineButton.getAttribute("aria-pressed") === "true") return;
+  async function showSkyline() {
     const request = ++generation;
+    setMode();
     map.setTarget(undefined);
     mapElement.hidden = el("map-key").hidden = true;
     skylineElement.hidden = skylineTools.hidden = skylineStatus.hidden = false;
@@ -565,7 +738,7 @@ async function start() {
     skylineButton.setAttribute("aria-pressed", "true");
     scaleLabel.textContent = "Scale at orbit focus";
     scale.disabled = true;
-    say("Switch to the 2D map to define or edit a plot.");
+    say("Orbit the skyline, or choose a tool to draw a plot on the 2D map.");
     update();
     try {
       const [module, result] = await Promise.all([import("./skyline"), fetch(new URL("3d/manifest.json", assetURL))]);
@@ -580,20 +753,23 @@ async function start() {
         assets: assetURL,
         center: point(view.getCenter() ?? context.anchors[0].en),
         plot: payload?.plot_utm,
-        zone: (zoneGeometry instanceof Polygon ? [zoneGeometry.getCoordinates()] : zoneGeometry.getCoordinates()) as EN[][][],
+        zone: zoneRings,
         anchors: overlays.anchors,
         layerVisible: (key) => overlays[key].getVisible(),
         inspectLandmark,
         getScale,
         syncScale,
       });
+      for (const day of shadowDays) skyline.setShadowDay({ day, visible: dayToggles[day].checked });
       shadowControl.hidden = false;
       updateShadowTime();
       scale.disabled = false;
     } catch (error) {
       if (request === generation) skylineStatus.textContent = error instanceof Error ? error.message : String(error);
     }
-  };
+  }
+  // The skyline is the opening view.
+  await showSkyline();
 }
 
 start().catch((error) => {

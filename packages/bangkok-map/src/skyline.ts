@@ -21,7 +21,10 @@ import {
   PlaneGeometry,
   ReplaceStencilOp,
   Scene,
-  SphereGeometry,
+  Sprite,
+  SpriteMaterial,
+  SRGBColorSpace,
+  TextureLoader,
   Vector3,
   WebGLRenderer,
 } from "three";
@@ -31,37 +34,38 @@ import { MeshoptDecoder } from "meshoptimizer/decoder";
 import earcut, { flatten } from "earcut";
 import { transform } from "ol/proj.js";
 import { CRS, local, point, type EN, type Manifest } from "./context";
-import { ChunkMaterial, Overlay } from "./enums";
+import { ChunkMaterial, Overlay, type ShadowDay } from "./enums";
+import { landmarkIcons, mrtIcon, svgURL } from "./icons";
 import { mrtRadius, type mapOverlays } from "./layers";
+import { colors } from "./palette";
+import { shadowDayColors, shadowDays, sunPosition, type SunPosition } from "./sun";
 
 type Anchors = ReturnType<typeof mapOverlays>["anchors"];
 type LabelKind = Overlay.Mrt | Overlay.Landmarks | Overlay.RoadNames;
 const labelOrder: LabelKind[] = [Overlay.Mrt, Overlay.Landmarks, Overlay.RoadNames];
 const shadowHeight = 0.12;
-const radians = Math.PI / 180;
-
-// NOAA fractional-year approximation for March 20 (day 79, non-leap year).
-const yearAngle = (2 * Math.PI * 78) / 365;
-const equationOfTime =
-  229.18 *
-  (0.000075 + 0.001868 * Math.cos(yearAngle) - 0.032077 * Math.sin(yearAngle) - 0.014615 * Math.cos(2 * yearAngle) - 0.040849 * Math.sin(2 * yearAngle));
-const declination =
-  0.006918 -
-  0.399912 * Math.cos(yearAngle) +
-  0.070257 * Math.sin(yearAngle) -
-  0.006758 * Math.cos(2 * yearAngle) +
-  0.000907 * Math.sin(2 * yearAngle) -
-  0.002697 * Math.cos(3 * yearAngle) +
-  0.00148 * Math.sin(3 * yearAngle);
+const shadowOpacity = 0.42;
 
 function free(root: Object3D) {
   root.traverse((object) => {
-    if (object instanceof Mesh || object instanceof LineLoop) {
+    if (object instanceof Mesh || object instanceof LineLoop || object instanceof Sprite) {
       object.geometry.dispose();
       for (const material of Array.isArray(object.material) ? object.material : [object.material]) material.dispose();
     }
   });
   root.removeFromParent();
+}
+
+// SwiftShader (Chrome's software WebGL, used when the GPU is blocked or absent)
+// discards stencil-tested draws into a multisampled buffer, so the shadows vanish.
+// There the skyline renders without MSAA; hardware keeps antialiasing.
+function softwareRenderer() {
+  const probe = document.createElement("canvas").getContext("webgl");
+  if (!probe) return false;
+  const info = probe.getExtension("WEBGL_debug_renderer_info");
+  const name = String(probe.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : probe.RENDERER));
+  probe.getExtension("WEBGL_lose_context")?.loseContext();
+  return /swiftshader/i.test(name);
 }
 
 export interface SkylineOptions {
@@ -83,46 +87,65 @@ export interface SkylineOptions {
 export function mountSkyline(options: SkylineOptions) {
   const { target, status, shadowControl, manifest, assets, center, plot, zone, anchors, layerVisible, inspectLandmark, getScale, syncScale } = options;
   const scene = new Scene();
-  scene.background = new Color("#d8e4e4");
-  scene.add(new HemisphereLight("#ffffff", "#b0a99b", 2.1));
+  scene.background = new Color(colors.sky);
+  scene.add(new HemisphereLight("#ffffff", "#b8b2a4", 2.1));
   const sun = new DirectionalLight("#fff0d5", 2.3);
   scene.add(sun);
   const [lon, lat] = point(transform(manifest.origin, CRS, "EPSG:4326"));
   const [northE, northN] = point(transform([lon, lat + 0.01], "EPSG:4326", CRS));
   const gridNorth = new Vector3(northE - manifest.origin[0], 0, manifest.origin[1] - northN).normalize();
   const gridEast = new Vector3(-gridNorth.z, 0, gridNorth.x);
-  const latitude = lat * radians;
-  const offset = new Vector3();
-  const shadows = new Group();
-  shadows.visible = false;
-  shadows.matrixAutoUpdate = false;
-  const shadowMaterial = new MeshBasicMaterial({
-    color: "#202e37",
-    transparent: true,
-    depthWrite: false,
-    side: DoubleSide,
-    forceSinglePass: true,
-    polygonOffset: true,
-    polygonOffsetFactor: -1,
-    polygonOffsetUnits: -1,
-    stencilWrite: true,
-    stencilFunc: NotEqualStencilFunc,
-    stencilRef: 1,
-    stencilZPass: ReplaceStencilOp,
+  // One shadow layer per day. Each layer tints a pixel at most once (its own stencil
+  // value), so where both days shade the ground the two tints mix instead of stacking.
+  const shadowLayers = shadowDays.map((day, i) => {
+    const group = new Group();
+    group.visible = false;
+    group.matrixAutoUpdate = false;
+    const material = new MeshBasicMaterial({
+      color: shadowDayColors[day],
+      transparent: true,
+      opacity: shadowOpacity,
+      depthWrite: false,
+      side: DoubleSide,
+      forceSinglePass: true,
+      polygonOffset: true,
+      polygonOffsetFactor: -1,
+      polygonOffsetUnits: -1,
+      stencilWrite: true,
+      stencilFunc: NotEqualStencilFunc,
+      stencilRef: i + 1,
+      stencilZPass: ReplaceStencilOp,
+    });
+    scene.add(group);
+    return { day, group, material, offset: new Vector3(), visible: true };
   });
-  scene.add(shadows);
-  const ground = new Mesh(new PlaneGeometry(24000, 24000), new MeshStandardMaterial({ color: "#9fab9d" }));
+  const ground = new Mesh(new PlaneGeometry(24000, 24000), new MeshStandardMaterial({ color: colors.ground }));
   ground.rotation.x = -Math.PI / 2;
   ground.position.y = -0.1;
   scene.add(ground);
+  const textures = new TextureLoader();
+  // A screen-sized icon: sizeAttenuation off keeps it the same size at every distance.
+  const sprites: { sprite: Sprite; px: number; height: number; rises: boolean }[] = [];
+  function badge(svg: string, px: number, at: Vector3, rises: boolean) {
+    const map = textures.load(svgURL(svg, 96), requestRender);
+    map.colorSpace = SRGBColorSpace;
+    const sprite = new Sprite(new SpriteMaterial({ map, sizeAttenuation: false, depthTest: false, depthWrite: false }));
+    sprite.center.set(0.5, 0);
+    sprite.position.copy(at);
+    sprite.renderOrder = 3;
+    sprites.push({ sprite, px, height: at.y, rises });
+    return sprite;
+  }
   const stations = new Group(),
-    buffers = new Group();
-  scene.add(stations, buffers);
-  for (const { en, height } of anchors.mrt) {
-    const mark = new Mesh(new SphereGeometry(8, 12, 8), new MeshStandardMaterial({ color: "#195e90" }));
-    mark.position.set(...local(en, manifest.origin, height / 2));
-    stations.add(mark);
-    const fill = new Mesh(new CircleGeometry(mrtRadius, 96), new MeshBasicMaterial({ color: "#488fbd", transparent: true, opacity: 0.18, depthWrite: false }));
+    buffers = new Group(),
+    landmarks = new Group();
+  scene.add(stations, buffers, landmarks);
+  for (const { en } of anchors.mrt) {
+    stations.add(badge(mrtIcon, 26, new Vector3(...local(en, manifest.origin, 0.5)), false));
+    const fill = new Mesh(
+      new CircleGeometry(mrtRadius, 96),
+      new MeshBasicMaterial({ color: colors.transit, transparent: true, opacity: 0.07, depthWrite: false }),
+    );
     fill.rotation.x = -Math.PI / 2;
     fill.position.set(...local(en, manifest.origin, 0.03));
     buffers.add(fill);
@@ -130,19 +153,29 @@ export function mountSkyline(options: SkylineOptions) {
       const angle = (2 * Math.PI * i) / 96;
       return new Vector3(mrtRadius * Math.cos(angle), 0, mrtRadius * Math.sin(angle));
     });
-    const edge = new LineLoop(new BufferGeometry().setFromPoints(points), new LineBasicMaterial({ color: "#285c83" }));
+    const edge = new LineLoop(new BufferGeometry().setFromPoints(points), new LineBasicMaterial({ color: colors.transit }));
     edge.position.set(...local(en, manifest.origin, 0.13));
     buffers.add(edge);
   }
-  function outline(ring: EN[], color: string, height: number, depthTest: boolean) {
+  function loop(ring: EN[], color: string, height: number, depthTest: boolean) {
     const line = new LineLoop(
       new BufferGeometry().setFromPoints(ring.slice(0, -1).map((en) => new Vector3(...local(en, manifest.origin, height)))),
       new LineBasicMaterial({ color, depthTest, depthWrite: depthTest, transparent: !depthTest }),
     );
     if (!depthTest) line.renderOrder = 2;
-    scene.add(line);
+    return line;
   }
-  const zoneFill = new MeshBasicMaterial({ color: "#efb681", opacity: 0.46, transparent: true, depthWrite: false, side: DoubleSide });
+  const outline = (ring: EN[], color: string, height: number, depthTest: boolean) => scene.add(loop(ring, color, height, depthTest));
+  // Locked landmarks: a brass ring at the ground and at the roof, and a lock or seal badge on top.
+  const roofRings: { line: LineLoop; height: number }[] = [];
+  for (const { en, geometry, height, status: landmarkStatus } of anchors.landmarks) {
+    const ring = geometry.getCoordinates()[0] as EN[];
+    landmarks.add(loop(ring, colors.landmark, 0.3, true));
+    const roof = loop(ring, colors.verified, 0, true);
+    roofRings.push({ line: roof, height });
+    landmarks.add(roof, badge(landmarkIcons[landmarkStatus], 24, new Vector3(...local(en, manifest.origin, height)), true));
+  }
+  const zoneFill = new MeshBasicMaterial({ color: colors.zone3d, opacity: 0.2, transparent: true, depthWrite: false, side: DoubleSide });
   for (const polygon of zone) {
     // Ground overlays sit below the road surfaces (y = 0.05 m).
     const rings = polygon.map((ring) => ring.slice(0, -1).map((en) => local(en, manifest.origin, 0.01)));
@@ -154,18 +187,19 @@ export function mountSkyline(options: SkylineOptions) {
     const fill = new Mesh(geometry, zoneFill);
     fill.renderOrder = -1; // Keep MRT shading above the zoning wash where they overlap.
     scene.add(fill);
-    for (const ring of polygon) outline(ring, "#e26b2d", 0.2, true);
+    for (const ring of polygon) outline(ring, colors.zone, 0.2, true);
   }
-  if (plot) outline(plot, "#106257", 0.4, false);
+  if (plot) outline(plot, colors.plot, 0.4, false);
 
-  const renderer = new WebGLRenderer({ antialias: true, powerPreference: "low-power", stencil: true });
+  const renderer = new WebGLRenderer({ antialias: !softwareRenderer(), powerPreference: "low-power", stencil: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
   renderer.domElement.setAttribute("aria-label", "Orbit the site with drag; zoom with the scroll wheel");
   target.append(renderer.domElement);
   const labelPane = document.createElement("div");
   labelPane.className = "skyline-labels";
   target.append(labelPane);
-  const labels: { kind: LabelKind; element: HTMLElement; point: Vector3; height: number; width: number; heightPx: number }[] = [];
+  // Station and landmark names sit above their badges; road names sit on the road.
+  const labels: { kind: LabelKind; element: HTMLElement; point: Vector3; height: number; lift: number; width: number; heightPx: number }[] = [];
   for (const kind of labelOrder)
     for (const anchor of anchors[kind]) {
       const element = document.createElement(kind === Overlay.Landmarks ? "button" : "span");
@@ -178,7 +212,15 @@ export function mountSkyline(options: SkylineOptions) {
       }
       labelPane.append(element);
       const point = new Vector3(...local(anchor.en, manifest.origin));
-      labels.push({ kind, element, point, height: anchor.height, width: element.offsetWidth, heightPx: element.offsetHeight });
+      labels.push({
+        kind,
+        element,
+        point,
+        height: kind === Overlay.Mrt ? 0 : anchor.height,
+        lift: kind === Overlay.RoadNames ? 5 : 32,
+        width: element.offsetWidth,
+        heightPx: element.offsetHeight,
+      });
     }
   const projected = new Vector3();
   // Keep the full district inside the far plane on wide orbits, without losing depth precision at the road/ground layers.
@@ -204,7 +246,7 @@ export function mountSkyline(options: SkylineOptions) {
   }));
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   const stillLoading = new Map<string, AbortController>();
-  const loaded = new Map<string, { model: Group; silhouette: Group }>();
+  const loaded = new Map<string, { model: Group; silhouettes: Group[] }>();
   const failed = new Set<string>();
   const frustum = new Frustum();
   const streamProjection = new Matrix4();
@@ -241,8 +283,8 @@ export function mountSkyline(options: SkylineOptions) {
         y = ((1 - projected.y) * height) / 2;
       const left = x - label.width / 2,
         right = x + label.width / 2;
-      const top = y - label.heightPx - 5,
-        bottom = y - 5;
+      const top = y - label.heightPx - label.lift,
+        bottom = y - label.lift;
       const text = element.textContent!;
       element.hidden =
         (kind !== Overlay.RoadNames && !layerVisible(kind)) ||
@@ -285,9 +327,19 @@ export function mountSkyline(options: SkylineOptions) {
     }
     stations.visible = layerVisible(Overlay.Mrt);
     buffers.visible = layerVisible(Overlay.Radius);
-    // Collapse the prisms onto the ground plane. The stencil blends each pixel once, even where shadows overlap.
-    shadows.matrix.set(1, offset.x * rise, 0, 0, 0, 0, 0, shadowHeight, 0, offset.z * rise, 1, 0, 0, 0, 0, 1);
-    shadows.matrixWorldNeedsUpdate = true;
+    landmarks.visible = layerVisible(Overlay.Landmarks);
+    for (const { sprite, px, height, rises } of sprites) {
+      // Without size attenuation a sprite's scale is a fraction of the viewport height, divided by the projection's y scale.
+      const scale = (2 * px) / (camera.projectionMatrix.elements[5]! * Math.max(1, viewportHeight));
+      sprite.scale.set(scale, scale, 1);
+      sprite.position.y = rises ? height * rise : height;
+    }
+    for (const { line, height } of roofRings) line.position.y = height * rise + 0.3;
+    // Collapse the prisms onto the ground plane. The stencil blends each pixel once per day, even where shadows overlap.
+    for (const { group, offset } of shadowLayers) {
+      group.matrix.set(1, offset.x * rise, 0, 0, 0, 0, 0, shadowHeight, 0, offset.z * rise, 1, 0, 0, 0, 0, 1);
+      group.matrixWorldNeedsUpdate = true;
+    }
     renderer.render(scene, camera);
     drawLabels();
     target.dataset.frames = String(++frames);
@@ -302,21 +354,40 @@ export function mountSkyline(options: SkylineOptions) {
     }
   }
 
-  // Minutes after midnight, Bangkok time. Returns whether the sun is up.
+  // Minutes after midnight, Bangkok time, the same clock time on each shadow day.
+  // Returns where the sun is on each day. The lighting follows the first day with the sun up.
   function setShadowTime(time: { minutes: number }) {
     const { minutes } = time;
-    const hourAngle = ((minutes + equationOfTime + 4 * (lon - 105)) / 4 - 180) * radians; // UTC+7 meridian.
-    const east = -Math.cos(declination) * Math.sin(hourAngle);
-    const north = Math.cos(latitude) * Math.sin(declination) - Math.sin(latitude) * Math.cos(declination) * Math.cos(hourAngle);
-    const up = Math.sin(latitude) * Math.sin(declination) + Math.cos(latitude) * Math.cos(declination) * Math.cos(hourAngle);
-    sun.position.copy(gridNorth).multiplyScalar(north).addScaledVector(gridEast, east).setY(up);
-    const strength = Math.min(1, Math.max(0, up) / 0.15);
-    sun.intensity = 2.3 * strength;
-    shadowMaterial.opacity = 0.44 * strength;
-    shadows.visible = up > 0;
-    offset.copy(sun.position).multiplyScalar(up > 0 ? -1 / up : 0);
+    const positions = new Map<ShadowDay, SunPosition>();
+    let lit: SunPosition | undefined;
+    for (const layer of shadowLayers) {
+      const sunAt = sunPosition({ day: layer.day, minutes, latitude: lat, longitude: lon });
+      positions.set(layer.day, sunAt);
+      const up = sunAt.up;
+      const strength = Math.min(1, Math.max(0, up) / 0.15);
+      layer.material.opacity = shadowOpacity * strength;
+      layer.group.visible = layer.visible && up > 0;
+      layer.offset
+        .copy(gridNorth)
+        .multiplyScalar(sunAt.north)
+        .addScaledVector(gridEast, sunAt.east)
+        .multiplyScalar(up > 0 ? -1 / up : 0);
+      if (!lit && up > 0) lit = sunAt;
+    }
+    const light = lit ?? positions.get(shadowLayers[0]!.day)!;
+    sun.position.copy(gridNorth).multiplyScalar(light.north).addScaledVector(gridEast, light.east).setY(light.up);
+    sun.intensity = 2.3 * Math.min(1, Math.max(0, light.up) / 0.15);
     update();
-    return shadows.visible;
+    return positions;
+  }
+
+  // Shows or hides one day's shadows.
+  function setShadowDay(options: { day: ShadowDay; visible: boolean }) {
+    const layer = shadowLayers.find(({ day }) => day === options.day);
+    if (!layer) return;
+    layer.visible = options.visible;
+    layer.group.visible = options.visible && layer.material.opacity > 0;
+    update();
   }
 
   function update() {
@@ -338,13 +409,15 @@ export function mountSkyline(options: SkylineOptions) {
           visible.add(id);
           return true;
         }
-        if (!shadows.visible) return false;
         const { min, max } = bounds;
-        const dx = offset.x * max.y,
-          dz = offset.z * max.y;
-        shadowBounds.min.set(min.x + Math.min(0, dx), shadowHeight, min.z + Math.min(0, dz));
-        shadowBounds.max.set(max.x + Math.max(0, dx), shadowHeight, max.z + Math.max(0, dz));
-        return frustum.intersectsBox(shadowBounds);
+        return shadowLayers.some(({ group, offset }) => {
+          if (!group.visible) return false;
+          const dx = offset.x * max.y,
+            dz = offset.z * max.y;
+          shadowBounds.min.set(min.x + Math.min(0, dx), shadowHeight, min.z + Math.min(0, dz));
+          shadowBounds.max.set(max.x + Math.max(0, dx), shadowHeight, max.z + Math.max(0, dz));
+          return frustum.intersectsBox(shadowBounds);
+        });
       })
       .sort(
         (a, b) =>
@@ -352,9 +425,9 @@ export function mountSkyline(options: SkylineOptions) {
       );
     needed = new Set(active.map((c) => c.id));
     for (const id of failed) if (!needed.has(id)) failed.delete(id);
-    for (const [id, { model, silhouette }] of loaded) {
+    for (const [id, { model, silhouettes }] of loaded) {
       model.visible = visible.has(id);
-      silhouette.visible = needed.has(id);
+      for (const silhouette of silhouettes) silhouette.visible = needed.has(id);
     }
     for (const { id, file } of active) {
       const cached = loaded.get(id);
@@ -382,7 +455,7 @@ export function mountSkyline(options: SkylineOptions) {
             free(gltf.scene);
             return;
           }
-          const silhouette = new Group();
+          const silhouettes = shadowLayers.map(() => new Group());
           const buildings: Mesh[] = [];
           gltf.scene.traverse((object) => {
             if (!(object instanceof Mesh) || Array.isArray(object.material)) return;
@@ -390,17 +463,19 @@ export function mountSkyline(options: SkylineOptions) {
               object.material.dispose();
               object.material = new MeshBasicMaterial({
                 name: ChunkMaterial.Roads,
-                color: "#e8e9e5",
+                color: colors.roads3d,
                 polygonOffset: true,
                 polygonOffsetFactor: -1,
                 polygonOffsetUnits: -1,
               });
             } else if (object.material.name === ChunkMaterial.Roofs || object.material.name === ChunkMaterial.Walls) {
               buildings.push(object);
-              const shadow = new Mesh(object.geometry, shadowMaterial);
-              shadow.frustumCulled = false; // The projected chunk bounds already account for the shear.
-              shadow.renderOrder = 1;
-              silhouette.add(shadow);
+              shadowLayers.forEach(({ material }, i) => {
+                const shadow = new Mesh(object.geometry, material);
+                shadow.frustumCulled = false; // The projected chunk bounds already account for the shear.
+                shadow.renderOrder = 1;
+                silhouettes[i]!.add(shadow);
+              });
             }
           });
           if (rise < 1 && buildings.length) {
@@ -408,10 +483,12 @@ export function mountSkyline(options: SkylineOptions) {
             rising.set(gltf.scene, buildings);
           }
           gltf.scene.visible = visible.has(id);
-          silhouette.visible = needed.has(id);
           skyline.add(gltf.scene);
-          shadows.add(silhouette);
-          loaded.set(id, { model: gltf.scene, silhouette });
+          silhouettes.forEach((silhouette, i) => {
+            silhouette.visible = needed.has(id);
+            shadowLayers[i]!.group.add(silhouette);
+          });
+          loaded.set(id, { model: gltf.scene, silhouettes });
           trimCache();
         })
         .catch(() => {
@@ -425,11 +502,11 @@ export function mountSkyline(options: SkylineOptions) {
   function trimCache() {
     // Zooming in should not immediately evict the tiles from the wider view the user just left.
     cacheLimit = Math.max(cacheLimit, needed.size + 12);
-    for (const [id, { model, silhouette }] of loaded) {
+    for (const [id, { model, silhouettes }] of loaded) {
       if (loaded.size <= cacheLimit) break;
       if (needed.has(id)) continue;
       rising.delete(model);
-      silhouette.removeFromParent(); // The model owns the shared geometry.
+      for (const silhouette of silhouettes) silhouette.removeFromParent(); // The model owns the shared geometry.
       free(model);
       loaded.delete(id);
       evicted++;
@@ -474,13 +551,15 @@ export function mountSkyline(options: SkylineOptions) {
     controls.dispose();
     for (const request of stillLoading.values()) request.abort();
     stillLoading.clear();
-    shadows.removeFromParent();
-    shadowMaterial.dispose();
+    for (const { group, material } of shadowLayers) {
+      group.removeFromParent();
+      material.dispose();
+    }
     free(scene);
     renderer.dispose();
     renderer.forceContextLoss();
     renderer.domElement.remove();
     labelPane.remove();
   }
-  return { setScale, setShadowTime, dispose, renderOverlays: requestRender };
+  return { setScale, setShadowTime, setShadowDay, dispose, renderOverlays: requestRender };
 }

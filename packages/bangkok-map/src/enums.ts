@@ -101,3 +101,28 @@ export enum ChunkMaterial {
   Walls = "walls",
   Roads = "roads",
 }
+
+// The two days the skyline casts shadows for, as day of the year (non-leap).
+// The solstices bracket the sun's seasonal range over Bangkok.
+export enum ShadowDay {
+  JuneSolstice = 172, // 21 June: the sun passes north of the zenith at noon
+  DecemberSolstice = 355, // 21 December: the lowest sun, the longest shadows
+}
+
+// How far a landmark's figures are confirmed. Every landmark is locked to the
+// committed snapshot; a verified one also reconciles with public figures.
+export enum LandmarkStatus {
+  Locked = "locked",
+  Verified = "verified",
+}
+
+// Golden quantities the verified-landmark card replays through the SDK, in
+// the order it lists them. Each value is the golden fixture's quantity key.
+export enum ReconciledQuantity {
+  HeightLimit = "heightLimitAt:60.59",
+  BaseFloorArea = "baseFloorArea",
+  MaxFloorArea = "maxFloorAreaFullBonus",
+  RetentionForFullBonus = "retentionForFullBonusM3",
+  MinOpenSpaceLand = "minOpenSpaceLand",
+  MinGreenArea = "minGreenArea",
+}

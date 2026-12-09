@@ -5,9 +5,11 @@ import type Polygon from "ol/geom/Polygon.js";
 import Feature from "ol/Feature.js";
 import VectorLayer from "ol/layer/Vector.js";
 import VectorSource from "ol/source/Vector.js";
-import { Circle, Fill, Stroke, Style, Text } from "ol/style.js";
+import { Fill, Icon, Stroke, Style, Text } from "ol/style.js";
 import { point, type EN } from "./context";
-import { Landmark, MajorRoad, Overlay, Station, type HeightSource } from "./enums";
+import { Landmark, LandmarkStatus, MajorRoad, Overlay, Station, type HeightSource } from "./enums";
+import { landmarkIcons, mrtIcon, svgURL } from "./icons";
+import { colors } from "./palette";
 
 // BMA road names, including their misspellings in the data, by English label.
 const majorRoads = new Map<string, MajorRoad>([
@@ -27,6 +29,14 @@ const landmarkLabels: [Landmark, string][] = [
   [Landmark.LifeRama4Asoke, "Life Rama 4–Asoke"],
   [Landmark.KhlongToeiMarket, "Khlong Toei Market"],
 ];
+// Every landmark is locked to the committed snapshot. Life Rama 4–Asoke is also
+// verified: its EIA figures are the golden fixture the rule engine reproduces.
+const landmarkStatus: { [L in Landmark]: LandmarkStatus } = {
+  [Landmark.QueenSirikitConventionCenter]: LandmarkStatus.Locked,
+  [Landmark.FyiCenter]: LandmarkStatus.Locked,
+  [Landmark.LifeRama4Asoke]: LandmarkStatus.Verified,
+  [Landmark.KhlongToeiMarket]: LandmarkStatus.Locked,
+};
 const stationNames = new Map<string, string>([
   [Station.QueenSirikitNcc, "Queen Sirikit NCC"],
   [Station.KhlongToei, "Khlong Toei"],
@@ -41,13 +51,22 @@ export interface LandmarkAnchor {
   multipleFootprints: boolean;
   height: number;
   heightSource: HeightSource;
+  status: LandmarkStatus;
 }
 
 const majorRoad = (name: string | undefined) => (name ? majorRoads.get(name) : undefined);
 
 function label(text: string, color: string, options?: ConstructorParameters<typeof Text>[0]) {
-  return new Text({ text, fill: new Fill({ color }), stroke: new Stroke({ color: "#fffdf3", width: 3 }), font: "600 12px system-ui, sans-serif", ...options });
+  return new Text({
+    text,
+    fill: new Fill({ color }),
+    stroke: new Stroke({ color: colors.halo, width: 3 }),
+    font: "600 12px system-ui, sans-serif",
+    ...options,
+  });
 }
+
+const icon = (svg: string, size: number) => new Icon({ src: svgURL(svg, size * 2), width: size, height: size });
 
 export function mapOverlays(options: { roads: VectorSource; buildings: VectorSource; stations: VectorSource }) {
   const { roads, buildings, stations } = options;
@@ -81,18 +100,34 @@ export function mapOverlays(options: { roads: VectorSource; buildings: VectorSou
       multipleFootprints: footprints.length > 1,
       height: footprint.get("height_m") as number,
       heightSource: footprint.get("height_source") as HeightSource,
+      status: landmarkStatus[sourceName],
     });
   }
+  // A brass outline and fill on the footprint, then a lock or seal badge with the name.
+  const lockedFootprint = new Style({
+    fill: new Fill({ color: colors.landmarkFill }),
+    stroke: new Stroke({ color: colors.landmark, width: 2 }),
+  });
   const landmarks = new VectorLayer({
     declutter: true,
     source: new VectorSource({
       wrapX: false,
-      features: landmarkAnchors.map(({ text, en }) => {
-        const marker = new Feature(new Point(en));
-        marker.set("landmark", text);
-        marker.setStyle(new Style({ text: label(text, "#6a4130") }));
-        return marker;
-      }),
+      features: ([] as Feature[]).concat(
+        ...landmarkAnchors.map(({ text, en, geometry, status }) => {
+          const outline = new Feature(geometry.clone());
+          outline.set("landmark", text);
+          outline.setStyle(lockedFootprint);
+          const marker = new Feature(new Point(en));
+          marker.set("landmark", text);
+          marker.setStyle(
+            new Style({
+              image: icon(landmarkIcons[status], 20),
+              text: label(text, colors.landmark, { offsetY: -19, font: "650 12px system-ui, sans-serif" }),
+            }),
+          );
+          return [outline, marker];
+        }),
+      ),
     }),
   });
 
@@ -106,8 +141,8 @@ export function mapOverlays(options: { roads: VectorSource; buildings: VectorSou
         stationStyles.set(
           id,
           new Style({
-            image: new Circle({ radius: 5, fill: new Fill({ color: "#185b81" }), stroke: new Stroke({ color: "white", width: 2 }) }),
-            text: label(stationNames.get(id) ?? f.get("name"), "#173947", { offsetY: -14 }),
+            image: icon(mrtIcon, 22),
+            text: label(stationNames.get(id) ?? f.get("name"), colors.transit, { offsetY: -21, font: "650 12px system-ui, sans-serif" }),
           }),
         );
       return stationStyles.get(id);
@@ -122,7 +157,10 @@ export function mapOverlays(options: { roads: VectorSource; buildings: VectorSou
   const radius = new VectorLayer({
     visible: false,
     source: new VectorSource({ wrapX: false, features: stationAnchors.map(({ en }) => new Feature(new GeometryCircle(en, mrtRadius))) }),
-    style: new Style({ fill: new Fill({ color: "#417cab19" }), stroke: new Stroke({ color: "#316a99", width: 1.6, lineDash: [6, 4] }) }),
+    style: new Style({
+      fill: new Fill({ color: colors.transitWash }),
+      stroke: new Stroke({ color: colors.transit, width: 1.6, lineDash: [2, 5], lineCap: "round" }),
+    }),
   });
   const roadAnchors: { text: string; en: EN; length: number; height: number }[] = [];
   for (const f of roads.getFeatures()) {
