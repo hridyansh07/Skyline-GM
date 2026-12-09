@@ -102,11 +102,11 @@ export enum ChunkMaterial {
   Roads = "roads",
 }
 
-// The two days the skyline casts shadows for, as day of the year (non-leap).
-// The solstices bracket the sun's seasonal range over Bangkok.
-export enum ShadowDay {
-  JuneSolstice = 172, // 21 June: the sun passes north of the zenith at noon
-  DecemberSolstice = 355, // 21 December: the lowest sun, the longest shadows
+// The two seasons the skyline casts shadows for, each as the day of the year
+// (non-leap) of its solstice, which brackets the sun's range over Bangkok.
+export enum Season {
+  Summer = 172, // 21 June solstice: the sun passes north of the zenith at noon
+  Winter = 355, // 21 December solstice: the lowest sun, the longest shadows
 }
 
 // How far a landmark's figures are confirmed. Every landmark is locked to the

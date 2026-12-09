@@ -33,6 +33,6 @@ export const colors = {
   ground: "#c7ccbd",
   roads3d: "#eeeee8",
   zone3d: "#d9a27f",
-  shadowJune: "#a8380a",
-  shadowDecember: "#1b3c86",
+  shadowSummer: "#a8380a",
+  shadowWinter: "#1b3c86",
 };

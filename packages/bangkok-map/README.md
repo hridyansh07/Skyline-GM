@@ -29,10 +29,12 @@ Data credits: Bangkok Metropolitan Administration (CPUD zoning and base layers; 
 ## Views
 
 - The app opens on the **3D skyline**. Choosing a plot tool opens the 2D map; plot tools and the `plot-input` event are unchanged.
-- **Sun and shadows** casts building shadows for 21 June and 21 December at the same Bangkok clock time, in rust and navy, with a sky chart of both sun paths. The solstices bracket the sun's yearly range: in June the noon sun stands about 80° high in the north, in December about 53° in the south. Each day can be hidden, and the play button runs 06:00 to 19:00. On software WebGL (SwiftShader) the skyline renders without MSAA, because stencil-tested shadows do not draw into a multisampled buffer there.
+- **Sun and shadows** casts building shadows for summer and winter at the same Bangkok clock time, in rust and navy, with a sky chart of both sun paths. Each season is its solstice (21 June, 21 December), which brackets the sun's yearly range: in summer the noon sun stands about 80° high in the north, in winter about 53° in the south. Each season can be hidden. The play button runs one day from 06:00 to 19:00 and stops; shadows fade in after the opening rise. On software WebGL (SwiftShader) the skyline renders without MSAA, because stencil-tested shadows do not draw into a multisampled buffer there.
 - Landmarks are **locked**: a brass outline and padlock in 2D and 3D, and a read-only chip in the sidebar. Life Rama 4–Asoke is **verified**: its card replays the golden fixture's approved design through the pinned rule bundle and lists each EIA figure beside the engine's value, with rule and PDF page. The card reads the figures from `packages/engine/golden/life-rama4-asoke.json`; it does not copy them.
 - MRT stations use a generic metro icon. One palette (`src/palette.ts`, mirrored in `style.css`) gives each hue one meaning: teal plot, terracotta zone, indigo transit, brass landmarks, amber frontage.
 - `src/massing.ts` builds an illustrative massing per building type (condominium, office, hotel) in the skyline's local metres with its base at y = 0, ready to place with `local()`. The sidebar previews all three on one envelope; they show typology, not a design or legal limit.
+
+- **Height plane.** With a drawn plot and a picked facing road, the skyline grows the MR 55 cl.44 plane over the plot: 2 m of height per metre from the road's opposite boundary, with a rung every 20 m. The verified card's button flies to Life Rama 4–Asoke and shows the plane from Rama IV at the fixture's 30 m confirmed ROW, with the tower's room under it at its corner nearest the road. It uses one road and the approximate near edge, ignores cl.45/46 and other roads, and is not an evaluated envelope.
 
 ## Plot definition tools
 

@@ -13,8 +13,8 @@
   --landmark: #8f6a1d;
   --verified: #b07d12;
   --frontage: #dc7a22;
-  --june: #a8380a;
-  --december: #1b3c86;
+  --summer: #a8380a;
+  --winter: #1b3c86;
   color: var(--ink);
   background: var(--paper);
   font:
@@ -106,6 +106,15 @@ main {
   display: block;
   width: 100%;
   height: 100%;
+}
+/* skyline.ts adds .revealed once one frame has drawn every chunk and icon in view. */
+#skyline canvas,
+.skyline-labels {
+  opacity: 0;
+  transition: opacity 0.3s ease-out;
+}
+#skyline .revealed {
+  opacity: 1;
 }
 .skyline-labels {
   position: absolute;
@@ -417,11 +426,11 @@ main {
 .shadow-day input {
   margin: 0;
 }
-.shadow-day.june input {
-  accent-color: var(--june);
+.shadow-day.summer input {
+  accent-color: var(--summer);
 }
-.shadow-day.december input {
-  accent-color: var(--december);
+.shadow-day.winter input {
+  accent-color: var(--winter);
 }
 .shadow-day span::before {
   content: "";
@@ -433,11 +442,11 @@ main {
   opacity: 0.6;
   vertical-align: 0;
 }
-.shadow-day.june span::before {
-  background: var(--june);
+.shadow-day.summer span::before {
+  background: var(--summer);
 }
-.shadow-day.december span::before {
-  background: var(--december);
+.shadow-day.winter span::before {
+  background: var(--winter);
 }
 .shadow-day small {
   margin-left: auto;
@@ -644,6 +653,13 @@ input:disabled {
   border-radius: 6px;
   overflow: hidden;
   background: var(--card);
+}
+/* Hold the preview's space until its canvas loads, so the sidebar does not jump. */
+.massing-preview:not(:has(canvas))::before {
+  content: "";
+  display: block;
+  aspect-ratio: 2 / 1;
+  background: #dfe8e7;
 }
 .massing-preview canvas {
   display: block;
@@ -918,6 +934,48 @@ details label {
 .verified-card .metrics.documented div {
   border-color: #eadfc2;
 }
+.plane-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  margin: 4px 0 10px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--plot), #1e7f6c);
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 2px 6px #0b6b6340;
+}
+.plane-button:hover {
+  filter: brightness(1.08);
+}
+.plane-button svg {
+  width: 16px;
+  height: 16px;
+}
+.plane-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: #102a28e6;
+  color: white;
+  font-size: 11px;
+  font-weight: 650;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px #0004;
+}
+.plane-label.high {
+  background: #b5560fe6;
+}
+.plane-label.probe {
+  background: var(--verified);
+}
 .verified-card a {
   color: var(--accent);
 }
@@ -926,6 +984,10 @@ details label {
   .verified-card[data-state="verified"] .verified-seal,
   .reconcile tbody tr {
     animation: none;
+  }
+  #skyline canvas,
+  .skyline-labels {
+    transition: none;
   }
 }
 @media (max-width: 700px) {
