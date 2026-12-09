@@ -17,7 +17,7 @@ import Snap from "ol/interaction/Snap.js";
 import VectorLayer from "ol/layer/Vector.js";
 import VectorSource from "ol/source/Vector.js";
 import { transform } from "ol/proj.js";
-import { Fill, Stroke, Style } from "ol/style.js";
+import { Circle, Fill, Stroke, Style } from "ol/style.js";
 import { CRS, point, projection, readContext, type EN } from "./context";
 import { BuildingType, CanalUse, FarBonus, FeatureKind, HeightSource, LandmarkStatus, MapMode, Overlay, RowSource, ShadowDay, enumValues } from "./enums";
 import { landmarkIcons } from "./icons";
@@ -27,6 +27,7 @@ import { colors } from "./palette";
 import { compass, drawSunChart, shadowDayLabels, shadowDays } from "./sun";
 import { mapOverlays } from "./layers";
 import { inZone, isValid, roadReference, waterDistance, type PlotDefinition, type PlotInput } from "./plot";
+import { PlotBarriers, PlotBarrierError } from "./plot-barriers";
 import { gridMinResolution, gridPrecisionM, gridStep, PlotGrid } from "./plot-grid";
 import { FootprintChain } from "./plot-selection";
 import { PlotSdkAdapter } from "./plot-sdk";
@@ -95,7 +96,11 @@ const palette = {
   water: paint(colors.water, colors.waterEdge, 1),
   selected: paint(colors.plotFill, colors.plot, 3),
   invalid: paint(colors.invalidFill, colors.invalid, 3),
-  rejected: new Style({ fill: new Fill({ color: colors.invalidFill }), stroke: new Stroke({ color: colors.invalid, width: 2.5, lineDash: [6, 4] }) }),
+  rejected: new Style({
+    fill: new Fill({ color: colors.invalidFill }),
+    stroke: new Stroke({ color: colors.invalid, width: 2.5, lineDash: [6, 4] }),
+    image: new Circle({ radius: 5, fill: new Fill({ color: colors.invalid }), stroke: new Stroke({ color: "white", width: 1.5 }) }),
+  }),
   road: paint("transparent", colors.roadPick, 1),
   facing: paint("transparent", colors.frontage, 5),
 };
@@ -240,9 +245,14 @@ async function start() {
   el("back-to-study").onclick = closeLandmark;
   const plotStore = new VectorSource<Feature<Polygon>>({ wrapX: false });
   const frontage = new VectorSource<Feature<LineString>>({ wrapX: false });
-  const rejected = new Feature<Polygon>();
-  const grid = new PlotGrid();
-  const chain = new FootprintChain({ roads, surfaces });
+  const rejected = new Feature<Polygon | LineString | Point>();
+  const blockedCentreline = new Feature<LineString>();
+  blockedCentreline.setStyle(paint("transparent", colors.invalid, 3));
+  const barriers = new PlotBarriers({
+    source: new VectorSource({ features: [...roads.getFeatures(), ...surfaces.getFeatures(), ...water.getFeatures(), ...stations.getFeatures()] }),
+  });
+  const grid = new PlotGrid({ barriers });
+  const chain = new FootprintChain({ roads, barriers });
   let definition: PlotDefinition | undefined;
   let selectedRoad: Feature | undefined;
   let mode: MapMode | undefined;
@@ -275,7 +285,7 @@ async function start() {
       overlays.radius,
       roadLayer,
       grid.dots,
-      new VectorLayer({ source: new VectorSource({ features: [rejected], wrapX: false }), style: palette.rejected }),
+      new VectorLayer({ source: new VectorSource({ features: [rejected, blockedCentreline], wrapX: false }), style: palette.rejected }),
       plotLayer,
       new VectorLayer({ source: frontage, style: palette.facing }),
       grid.sketch,
@@ -318,8 +328,13 @@ async function start() {
     gridSpacing.hidden = mapHidden || mode !== MapMode.Grid;
     if (!gridSpacing.hidden) {
       const step = gridStep({ resolution: view.getResolution()! });
-      gridSpacing.textContent = `${step} m between dots${grid.size ? ` · ${grid.size} vertices` : ""} · Zoom in for finer spacing (down to 1 mm).`;
+      gridSpacing.textContent = `${step} m between dots${grid.size ? ` · ${grid.size} ${grid.size === 1 ? "vertex" : "vertices"}` : ""} · Zoom in for finer spacing (down to 1 mm).`;
     }
+  }
+
+  function clearRejection() {
+    rejected.setGeometry(undefined);
+    blockedCentreline.setGeometry(undefined);
   }
 
   function setMode(next?: typeof mode) {
@@ -330,7 +345,7 @@ async function start() {
       view.setMaxZoom(Math.ceil(Math.log2(mapMaxResolution / gridMinResolution)));
     }
     mode = next;
-    rejected.setGeometry(undefined);
+    clearRejection();
     draw.setActive(mode === MapMode.Draw);
     modify.setActive(mode === MapMode.Edit);
     snap.setActive(mode === MapMode.Draw || mode === MapMode.Edit);
@@ -346,9 +361,9 @@ async function start() {
           : mode === MapMode.Road
             ? "Click the road centreline your plot faces."
             : mode === MapMode.Chain
-              ? "Click adjoining building footprints. The map has no legal parcel boundaries."
+              ? "Click building footprints to join them across open space. The map has no legal parcel boundaries."
               : mode === MapMode.Grid
-                ? "Click dots in order, then click the first dot to close. The grid ignores mapped features."
+                ? "Click dots in order, then click the first dot to close. Keep the plot clear of mapped roads and waterways."
                 : "Choose a map tool to define a plot.",
     );
     syncTools();
@@ -512,11 +527,10 @@ async function start() {
   map.on("dblclick", () => mode !== MapMode.Chain && mode !== MapMode.Grid);
   map.on("click", (e) => {
     if (mode === MapMode.Chain || mode === MapMode.Grid) {
-      let attempted: Polygon | undefined;
+      clearRejection();
       try {
         const coordinate = point(e.coordinate);
         if (mode === MapMode.Chain) {
-          rejected.setGeometry(undefined);
           const area = (f: Feature) => (f.getGeometry() as Polygon).getArea();
           const footprint = buildings
             .getFeaturesAtCoordinate(coordinate)
@@ -525,14 +539,13 @@ async function start() {
             say("No footprint here. Click inside a grey building outline.", true);
             return;
           }
-          attempted = footprint.getGeometry() as Polygon;
           const previous = chain.current;
           const selection = chain.add({ feature: footprint });
           if (selection !== previous) replacePlot({ polygon: selection.polygon, source: selection.definition });
           say(
             selection === previous
-              ? "That footprint is already selected. Click a touching footprint or undo the last addition."
-              : "Click a touching footprint to extend the outline, or undo the last addition.",
+              ? "That footprint is already selected. Choose another footprint or undo the last addition."
+              : "Click another footprint to extend the outline, or undo the last addition.",
           );
         } else {
           const polygon = grid.add({ coordinate, resolution: view.getResolution()! });
@@ -547,7 +560,11 @@ async function start() {
         }
       } catch (error) {
         if (!(error instanceof ValidationError)) throw error;
-        if (attempted) rejected.setGeometry(attempted);
+        if (error instanceof PlotBarrierError) {
+          rejected.setGeometry(error.geometry);
+          blockedCentreline.setGeometry(error.centreline);
+          if (mode === MapMode.Grid) grid.clearPreview();
+        }
         say(error.issues[0]!.message, true);
       }
     }

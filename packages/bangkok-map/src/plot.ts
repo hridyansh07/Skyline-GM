@@ -36,7 +36,7 @@ export interface PlotInput {
   } | null;
 }
 
-function crosses(a: EN, b: EN, c: EN, d: EN) {
+export function crosses(a: EN, b: EN, c: EN, d: EN) {
   const cross = (p: EN, q: EN, r: EN) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
   const overlaps = (i: 0 | 1) => Math.max(Math.min(a[i], b[i]), Math.min(c[i], d[i])) <= Math.min(Math.max(a[i], b[i]), Math.max(c[i], d[i]));
   return overlaps(0) && overlaps(1) && cross(a, b, c) * cross(a, b, d) <= 0 && cross(c, d, a) * cross(c, d, b) <= 0;

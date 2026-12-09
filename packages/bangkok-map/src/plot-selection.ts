@@ -6,7 +6,8 @@ import clip, { type Polygon as Rings } from "polygon-clipping";
 import type { EN } from "./context";
 import { MapMode } from "./enums";
 import { isValid } from "./plot";
-import { centerline, continuousFrontage, cornerContact, delta, distanceToSegment, dot, left, plotEdges, roadContacts, type Segment } from "./road-geometry";
+import type { PlotBarriers } from "./plot-barriers";
+import { centerline, continuousFrontage, cornerContact, plotEdges, roadContacts, segmentDistance, segments } from "./road-geometry";
 import { ValidationCode, ValidationError } from "./validate";
 
 export interface FootprintDefinition {
@@ -17,41 +18,39 @@ export interface FootprintDefinition {
 }
 
 interface Selection {
+  footprint: Polygon;
   polygon: Polygon;
   definition: FootprintDefinition;
 }
 
-// Test the open intervals on a centreline between polygon boundary crossings.
-// A line along the boundary, or touching only a vertex, does not cross the site.
-function crossesInterior({ line, polygon, edges }: { line: Segment; polygon: Polygon; edges: Segment[] }) {
-  const normal = left(line.direction);
-  const cuts = [0, line.length];
-  for (const edge of edges) {
-    const rise = dot(edge.direction, normal);
-    if (Math.abs(rise) < 1e-10) continue;
-    const offset = delta(edge.a, line.a);
-    const t = -dot(offset, normal) / rise;
-    const along = dot(offset, line.direction) + t * dot(edge.direction, line.direction);
-    if (t >= -1e-8 && t <= edge.length + 1e-8 && along > 0 && along < line.length) cuts.push(along);
-  }
-  cuts.sort((a, b) => a - b);
-  return cuts.slice(1).some((end, i) => {
-    const start = cuts[i]!;
-    if (end - start < 1e-7) return false;
-    const mid = (end + start) / 2;
-    const coordinate: EN = [line.a[0] + mid * line.direction[0], line.a[1] + mid * line.direction[1]];
-    return polygon.intersectsCoordinate(coordinate) && edges.every((edge) => distanceToSegment(coordinate, edge) > 1e-7);
-  });
+function bridge({ a, b }: { a: EN[]; b: EN[] }): Rings {
+  const points = a.concat(b).sort(([ax, ay], [bx, by]) => ax - bx || ay - by);
+  const half = (ordered: EN[]) => {
+    const hull: EN[] = [];
+    for (const p of ordered) {
+      while (hull.length >= 2) {
+        const [x, y] = hull[hull.length - 2]!;
+        const [u, v] = hull[hull.length - 1]!;
+        if ((u - x) * (p[1] - y) - (v - y) * (p[0] - x) > 0) break;
+        hull.pop();
+      }
+      hull.push(p);
+    }
+    hull.pop();
+    return hull;
+  };
+  const lower = half(points);
+  return [[...lower, ...half(points.reverse()), lower[0]!]];
 }
 
 export class FootprintChain {
   private readonly roads: VectorSource<Feature>;
-  private readonly surfaces: VectorSource<Feature>;
+  private readonly barriers: PlotBarriers;
   private readonly history: Selection[] = [];
 
-  constructor({ roads, surfaces }: { roads: VectorSource<Feature>; surfaces: VectorSource<Feature> }) {
+  constructor({ roads, barriers }: { roads: VectorSource<Feature>; barriers: PlotBarriers }) {
     this.roads = roads;
-    this.surfaces = surfaces;
+    this.barriers = barriers;
   }
 
   get current() {
@@ -77,25 +76,37 @@ export class FootprintChain {
     if (ids.includes(id)) return previous!;
     const candidate = feature.getGeometry() as Polygon;
     const rings = candidate.getCoordinates() as Rings;
-    const union = previous ? clip.union(previous.polygon.getCoordinates() as Rings, rings) : [rings];
-    if (union.length !== 1) reject("Can’t join here. Footprints must share an edge; gaps and roads can’t be crossed.");
-    if (union[0]!.length !== 1) reject("This selection would enclose a hole. Choose footprints that form one outline.");
-    const polygon = new Polygon(union[0]!);
+    let union = previous ? clip.union(previous.polygon.getCoordinates() as Rings, rings) : [rings];
+    if (previous && union.length > 1) {
+      // Fill the local gap without taking the convex hull of the entire chain.
+      const candidateEdges = segments(rings[0]!);
+      let nearest: EN[] | undefined;
+      let distance = Infinity;
+      for (const { footprint } of this.history) {
+        const outer = footprint.getCoordinates()[0] as EN[];
+        for (const a of segments(outer))
+          for (const b of candidateEdges) {
+            const gap = segmentDistance(a, b);
+            if (gap < distance) {
+              distance = gap;
+              nearest = outer;
+            }
+          }
+      }
+      union = clip.union(previous.polygon.getCoordinates() as Rings, bridge({ a: nearest!, b: rings[0]! }));
+    }
+    if (union.length !== 1) reject("These footprints don’t form one outline.");
+    // The plot is the land inside one outside boundary, including enclosed gaps.
+    const polygon = new Polygon([union[0]![0]!]);
     if (!isValid(polygon)) reject("These footprints don’t form a valid outline.");
+    this.barriers.validate({ geometry: polygon, mode: MapMode.Chain });
 
     const extent = polygon.getExtent();
-    for (const surface of this.surfaces.getFeaturesInExtent(extent)) {
-      const geometry = surface.getGeometry() as Polygon;
-      if (clip.intersection(union, geometry.getCoordinates() as Rings).some((part) => new Polygon(part).getArea() > 1e-6)) {
-        reject("Can’t select this outline because it overlaps a mapped road surface.");
-      }
-    }
     const edges = plotEdges(polygon);
     const perimeter = edges.reduce((total, edge) => total + edge.length, 0);
     const groups = new Map<string, { name: string; segmentIds: string[]; contacts: ReturnType<typeof roadContacts> }>();
     for (const feature of this.roads.getFeaturesInExtent(buffer(extent, 32))) {
       const line = centerline({ feature });
-      if (line.segments.some((s) => crossesInterior({ line: s, polygon, edges }))) reject("Can’t select this outline because it crosses a mapped road.");
       const contacts = roadContacts({ edges, line });
       if (!contacts.length) continue;
       const group = groups.get(line.key) ?? { name: line.name, segmentIds: [], contacts: [] };
@@ -120,7 +131,7 @@ export class FootprintChain {
         if (contacts.some((a) => other.contacts.some((b) => cornerContact({ a, b, perimeter })))) cornerPairs.push([id, otherId]);
       }
     }
-    const selection: Selection = { polygon, definition: { method: MapMode.Chain, footprintIds: [...ids, id], roads, cornerPairs } };
+    const selection: Selection = { footprint: candidate, polygon, definition: { method: MapMode.Chain, footprintIds: [...ids, id], roads, cornerPairs } };
     this.history.push(selection);
     return selection;
   }

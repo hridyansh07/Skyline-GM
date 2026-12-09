@@ -9,7 +9,9 @@ import ImageCanvasSource from "ol/source/ImageCanvas.js";
 import VectorSource from "ol/source/Vector.js";
 import { Circle, Fill, Stroke, Style } from "ol/style.js";
 import { projection, type EN } from "./context";
+import { MapMode } from "./enums";
 import { isValid } from "./plot";
+import type { PlotBarriers } from "./plot-barriers";
 import { ValidationCode, ValidationError } from "./validate";
 
 export const gridPrecisionM = 0.001;
@@ -34,6 +36,7 @@ const cursorStyle = dot(4, "#cf663e");
 const lineStyle = new Style({ stroke: new Stroke({ color: "#07615c", width: 2, lineDash: [6, 4] }) });
 
 export class PlotGrid {
+  private readonly barriers: PlotBarriers;
   private readonly vertices: EN[] = [];
   private readonly points = new Feature(new MultiPoint([]));
   private readonly first = new Feature<Point>();
@@ -69,7 +72,8 @@ export class PlotGrid {
     source: new VectorSource({ features: [this.line, this.points, this.cursor, this.first], wrapX: false }),
   });
 
-  constructor() {
+  constructor({ barriers }: { barriers: PlotBarriers }) {
+    this.barriers = barriers;
     this.line.setStyle(lineStyle);
     this.points.setStyle(vertexStyle);
     this.cursor.setStyle(cursorStyle);
@@ -106,8 +110,10 @@ export class PlotGrid {
 
   add({ coordinate, resolution }: { coordinate: EN; resolution: number }) {
     const p = this.nearest({ coordinate, resolution });
+    const last = this.vertices[this.vertices.length - 1];
     const index = this.vertices.findIndex(([e, n]) => e === p[0] && n === p[1]);
     if (index < 0) {
+      this.barriers.validate({ geometry: last ? new LineString([last, p]) : new Point(p), mode: MapMode.Grid });
       this.vertices.push(p);
       this.render();
       return;
@@ -122,8 +128,11 @@ export class PlotGrid {
     // precise and not impose the legacy free-draw tool's area threshold in m².
     const localRing = ring.map(([e, n]) => [Math.round((e - p[0]) * 1000), Math.round((n - p[1]) * 1000)]);
     if (!isValid(new Polygon([localRing]))) reject("The outline crosses itself or has no area. Undo a vertex and try again.");
+    const polygon = new Polygon([ring]);
+    this.barriers.validate({ geometry: new LineString([last!, p]), mode: MapMode.Grid });
+    this.barriers.validate({ geometry: polygon, mode: MapMode.Grid });
     this.reset();
-    return new Polygon([ring]);
+    return polygon;
   }
 
   undo() {
