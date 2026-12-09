@@ -165,8 +165,23 @@
               <label><input type="checkbox" value="public_parking" /> Public parking</label>
             </details>
           </div>
+          <section id="plot-rules" aria-labelledby="plot-rules-title" hidden>
+            <h2 id="plot-rules-title">Check a building design</h2>
+            <label hidden>
+              Replay a golden reference
+              <select id="rule-reference">
+                <option value="">Choose a landmark</option>
+              </select>
+            </label>
+            <details id="rule-design" hidden>
+              <summary>Building design and road inputs</summary>
+              <form aria-label="Building design"></form>
+            </details>
+            <p class="small" role="status"></p>
+            <div id="rule-output"></div>
+          </section>
           <div class="footer">
-            <p>Map inputs only. No legal envelope or compliance determination is available.</p>
+            <p>Map estimates and design checks are for site study. Confirm dimensions and rules before relying on them.</p>
             <button id="clear" disabled>Clear plot</button>
           </div>
         </section>

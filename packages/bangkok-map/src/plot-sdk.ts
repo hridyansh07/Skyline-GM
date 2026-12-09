@@ -7,6 +7,7 @@ import {
   ZoneArea,
   validateInputs,
   type Building,
+  type Evaluation,
   type Options,
   type Plot,
   type Road,
@@ -18,8 +19,8 @@ import type MultiPolygon from "ol/geom/MultiPolygon.js";
 import type Point from "ol/geom/Point.js";
 import Polygon from "ol/geom/Polygon.js";
 import { point, type EN, type Context } from "./context";
-import { BuildingType, FeatureKind, RowSource } from "./enums";
-import { inZone, isValid } from "./plot";
+import { BuildingType, FeatureKind, MapMode, RowSource } from "./enums";
+import { inZone, isValid, type PlotDefinition } from "./plot";
 import {
   centerline,
   continuousFrontage,
@@ -44,6 +45,7 @@ export enum SourceDataset {
   RoadSurvey = "bma-centrelines + bma-road-surfaces",
   StationPoints = "bma-stations",
   DrawnPlot = "drawn-plot-utm-47n",
+  ReferenceMeasurements = "reference-measurements",
   Design = "building-design",
   MapDefault = "map-default",
   Manual = "user-entered",
@@ -85,11 +87,12 @@ export interface Design {
   roofPoints?: { coordinate: EN; height?: number; label?: string; rooftopStructure?: boolean; distances?: Record<string, number> }[];
 }
 
-interface DrawnInput {
-  polygon: Polygon;
+type PlotSource = { polygon: Polygon; definition?: PlotDefinition } | { measurements: Plot; fixtureId: string };
+
+type AdapterInput = PlotSource & {
   buildingType: BuildingType;
   overrides?: PlotOverrides;
-}
+};
 
 interface Candidate {
   line: Centerline;
@@ -98,7 +101,7 @@ interface Candidate {
   override: RoadOverride | undefined;
 }
 
-function validPolygon(polygon: Polygon) {
+function validPolygon(polygon: Polygon, precisionM?: number) {
   const [ring, ...holes] = polygon.getCoordinates();
   return (
     !!ring &&
@@ -107,7 +110,7 @@ function validPolygon(polygon: Polygon) {
     ring.every((p) => p.length === 2 && p.every(Number.isFinite)) &&
     ring[0]![0] === ring[ring.length - 1]![0] &&
     ring[0]![1] === ring[ring.length - 1]![1] &&
-    isValid(polygon)
+    (precisionM === undefined ? isValid(polygon) : isValid(new Polygon([ring.map((p) => p.map((v, i) => Math.round((v - ring[0]![i]!) / precisionM)))])))
   );
 }
 
@@ -158,8 +161,11 @@ export class PlotSdkAdapter {
     return this.sourced(connected?.width ?? null, SourceDataset.RoadSurvey, connected ? [connected.id] : []);
   }
 
-  private deriveGeometry({ polygon, buildingType, overrides = {}, footprint }: DrawnInput & { footprint?: Polygon }) {
-    if (!validPolygon(polygon))
+  private deriveGeometry(options: AdapterInput & { footprint?: Polygon }) {
+    const { buildingType, overrides = {}, footprint } = options;
+    if ("measurements" in options) return this.deriveMeasurements({ ...options, overrides });
+    const { polygon, definition } = options;
+    if (!validPolygon(polygon, definition?.method === MapMode.Grid ? definition.precisionM : undefined))
       throw new ValidationError({ issues: [{ path: "plot.geometry", code: ValidationCode.WrongType, message: "draw a valid closed UTM 47N polygon" }] });
     if (!inZone({ plot: polygon, zone: this.zone }) || (overrides.zone !== undefined && overrides.zone !== ZoneArea.P3_27)) {
       throw new ValidationError({ issues: [{ path: "plot.zone", code: ValidationCode.NotInEnum, message: "the entire plot must be inside enacted พ.3-27" }] });
@@ -178,6 +184,8 @@ export class PlotSdkAdapter {
     const perimeter = edges.reduce((total, edge) => total + edge.length, 0);
     const groups = new Map<string, Candidate[]>();
     const extent = buffer(polygon.getExtent(), 32);
+    const chainRoads = new Set<string>();
+    if (definition?.method === MapMode.Chain) for (const road of definition.roads) for (const id of road.segmentIds) chainRoads.add(id);
     for (const line of this.roads) {
       const override = overrides.roads?.[line.id];
       if (override?.include === false || (!override && !intersects(extent, line.geometry.getExtent()))) continue;
@@ -185,7 +193,7 @@ export class PlotSdkAdapter {
       const manualHalf = assumed !== undefined && Number.isFinite(assumed) && assumed > 0 ? assumed / 2 : null;
       const offset: EN | null = line.offsets ?? (manualHalf === null ? null : [manualHalf, manualHalf]);
       const contacts = roadContacts({ edges, line, offsets: offset });
-      if (!contacts.length && !override) continue;
+      if (!contacts.length && !override && !chainRoads.has(line.id)) continue;
       const group = groups.get(line.key) ?? [];
       group.push({ line, contacts, offset, override });
       groups.set(line.key, group);
@@ -281,7 +289,12 @@ export class PlotSdkAdapter {
 
     return {
       zone: this.sourced(ZoneArea.P3_27, SourceDataset.Zoning, [this.zoneId], overrides.zone),
-      landArea: this.sourced(polygon.getArea(), SourceDataset.DrawnPlot, ["plot"], overrides.landArea),
+      landArea: this.sourced(
+        polygon.getArea(),
+        SourceDataset.DrawnPlot,
+        definition?.method === MapMode.Chain ? definition.footprintIds : ["plot"],
+        overrides.landArea,
+      ),
       stationDistanceM: this.sourced<number | null>(
         nearest?.distance ?? null,
         SourceDataset.StationPoints,
@@ -310,14 +323,59 @@ export class PlotSdkAdapter {
     };
   }
 
+  // Outside the snapshot, the opt-in reference replays provide EIA measurements
+  // instead of fabricating polygons, roads or station points in the map zone.
+  private deriveMeasurements({
+    measurements,
+    fixtureId,
+    buildingType,
+    overrides,
+  }: Extract<PlotSource, { measurements: Plot }> & {
+    buildingType: BuildingType;
+    overrides: PlotOverrides;
+  }) {
+    const measured = <T>(value: T) => this.sourced(value, SourceDataset.ReferenceMeasurements, [fixtureId]);
+    const roads = measurements.roads.map((road) => ({
+      contacts: [] as Contact[],
+      boundaries: [] as Segment[],
+      draft: {
+        id: road.name,
+        ids: [],
+        name: measured(road.name),
+        row: measured<number | undefined>(road.row),
+        road_row_source: RowSource.Manual,
+        bma_width_m: [],
+        public: measured(road.public),
+        frontage: measured<number | undefined>(road.frontage),
+        buildingSetback: measured(road.buildingSetback),
+        connectsToRow: measured(road.connectsToRow),
+        onwardSuggestion: this.sourced<number | null>(null, SourceDataset.MapDefault, []),
+      },
+    }));
+    return {
+      zone: measured(measurements.zone),
+      landArea: measured(measurements.landArea),
+      stationDistanceM: measured(measurements.stationDistanceM),
+      use: this.sourced(useByBuilding[buildingType], SourceDataset.MapDefault, [buildingType], overrides.use),
+      greenAreaBasis: this.sourced(GreenAreaBasis.ActualFloorArea, SourceDataset.MapDefault, ["green-area-basis"], overrides.greenAreaBasis),
+      roads,
+      cornerCandidates: [],
+      flankingCandidates: [],
+      cornerRoads: measured<Corner | null | undefined>(measurements.cornerRoads),
+      flankingRoads: measured<Flanking | null | undefined>(measurements.flankingRoads),
+      wideRoad: measured<WideRoad | null | undefined>(measurements.wideRoad),
+      issues: [],
+    };
+  }
+
   // The preview is usable before a design is supplied. The input handoff below
   // refuses missing required measurements rather than using placeholder numbers.
-  derive(options: DrawnInput & { footprint?: Polygon }) {
+  derive(options: AdapterInput & { footprint?: Polygon }) {
     const { roads, ...plot } = this.deriveGeometry(options);
     return { ...plot, roads: roads.map(({ draft }) => draft) };
   }
 
-  build(options: DrawnInput & { design: Design }) {
+  build(options: AdapterInput & { design: Design }) {
     const { design } = options;
     if (!design?.building) throw new ValidationError({ issues: [{ path: "building", code: ValidationCode.Required, message: "supply a building design" }] });
     if (design.roofPoints && design.building.heightPoints) {
@@ -333,7 +391,13 @@ export class PlotSdkAdapter {
     const heightPoints =
       design.building.heightPoints ??
       design.roofPoints?.map(({ coordinate, height, label, rooftopStructure, distances: overrides }, i) => {
-        if (!coordinate || coordinate.length !== 2 || !coordinate.every(Number.isFinite) || !options.polygon.intersectsCoordinate(coordinate)) {
+        if (
+          !("polygon" in options) ||
+          !coordinate ||
+          coordinate.length !== 2 ||
+          !coordinate.every(Number.isFinite) ||
+          !options.polygon.intersectsCoordinate(coordinate)
+        ) {
           throw new ValidationError({
             issues: [{ path: `building.roofPoints[${i}]`, code: ValidationCode.WrongType, message: "supply a finite UTM 47N point within the plot" }],
           });
@@ -390,6 +454,23 @@ export class PlotSdkAdapter {
     return {
       input: { ...input, plot: plot as Plot, building: building as Building },
       provenance: { ...derived, roads: roads.map(({ draft }) => draft), footprintArea, heightPointDistances },
+    };
+  }
+
+  // The map event and reference replays use the same handoff and SDK call.
+  prepare(options: AdapterInput & { evaluate: (input: { plot: Plot; building: Building; options: Options }) => Evaluation | Promise<Evaluation> }) {
+    const { evaluate, ...base } = options;
+    const merge = (overrides?: PlotOverrides) => {
+      const roads: Record<string, RoadOverride> = Object.assign(Object.create(null), base.overrides?.roads);
+      for (const id of Object.keys(overrides?.roads ?? {})) roads[id] = { ...roads[id], ...overrides?.roads?.[id] };
+      return { ...base.overrides, ...overrides, roads };
+    };
+    return {
+      preview: this.derive(base),
+      evaluate: async ({ design, overrides, buildingType = base.buildingType }: { design: Design; overrides?: PlotOverrides; buildingType?: BuildingType }) => {
+        const built = this.build({ ...base, buildingType, overrides: merge(overrides), design });
+        return { ...built, evaluation: await evaluate(built.input) };
+      },
     };
   }
 }

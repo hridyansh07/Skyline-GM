@@ -707,6 +707,77 @@ details label {
   display: block;
   margin-top: 4px;
 }
+#plot-rules {
+  border-top: 1px solid var(--line);
+  margin-top: 14px;
+  font-size: 13px;
+}
+#plot-rules h2 {
+  font-size: 17px;
+  margin: 12px 0 6px;
+}
+#plot-rules form > button {
+  margin-top: 12px;
+  background: var(--accent);
+  color: white;
+}
+#plot-rules label {
+  display: block;
+  font-weight: 650;
+}
+#plot-rules select,
+#plot-rules input:not([type="checkbox"]),
+#plot-rules textarea {
+  display: block;
+  margin: 3px 0 7px;
+}
+#plot-rules textarea {
+  width: 100%;
+  border: 1px solid #bec9bc;
+  border-radius: 4px;
+  background: #fffef7;
+}
+.rule-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 9px;
+}
+.rule-overview {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0 11px 11px;
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+.rule-overview h3 {
+  font-size: 13px;
+  margin: 12px 0 4px;
+}
+.rule-overview p,
+#rule-comparison p {
+  margin: 4px 0;
+}
+.rule-overview small {
+  display: block;
+  color: var(--muted);
+}
+.rule-overview details > details {
+  margin: 4px 0 4px 10px;
+  font-size: 12px;
+}
+.rule-overview [data-status="fail"] > summary {
+  color: #9b392e;
+}
+.rule-overview [data-status="warning"] > summary {
+  color: #8a4a14;
+}
+.rule-overview [data-status="pass"] > summary {
+  color: var(--plot);
+}
+.rule-overview [data-status="not-evaluated"] > summary {
+  color: var(--muted);
+}
 .footer {
   margin-top: 14px;
   display: flex;

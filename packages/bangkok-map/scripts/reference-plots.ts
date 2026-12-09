@@ -6,6 +6,7 @@ import Polygon from "ol/geom/Polygon.js";
 import { point, readContext } from "../src/context";
 import { BuildingType } from "../src/enums";
 import { PlotSdkAdapter, type PlotOverrides } from "../src/plot-sdk";
+import { lifeReference, referenceCases } from "../src/reference-replay";
 import { parseContext } from "../src/validate";
 
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), "utf8");
@@ -180,28 +181,46 @@ console.log(
   `MAP + ${rama.row} m ROW: ${geometryLimits.map((n) => n.toFixed(2)).join(", ")} m at a mapped footprint point. This is not the approved roof measurement.`,
 );
 
-function replay(row?: number) {
+const evaluate = (input: Parameters<RuleEngine["evaluate"]>[0]) => engine.evaluate(input);
+const lifeHandoff = adapter.prepare({ ...lifeReference.source, buildingType, evaluate });
+async function replay(row?: number) {
   const overrides: PlotOverrides = {
-    landArea: life.plot.landArea,
-    stationDistanceM: life.plot.stationDistanceM,
-    greenAreaBasis: life.options.greenAreaBasis,
-    roads: { ...exclusions, [fixture.rama4Id]: { ...rama, row }, [fixture.soiId]: soi },
-    cornerRoads: life.plot.cornerRoads,
+    ...lifeReference.overrides,
+    roads: { ...lifeReference.overrides.roads, [fixture.rama4Id]: { ...rama, row } },
   };
-  const built = adapter.build({ polygon, buildingType, overrides, design: { building: { ...design, heightPoints } } });
-  return engine.evaluate(built.input).result.limits.heightLimitAt;
+  return (await lifeHandoff.evaluate({ ...lifeReference, overrides })).evaluation.result.limits.heightLimitAt;
 }
-const estimated = replay(),
-  confirmed = replay(rama.row);
+const estimated = await replay(),
+  confirmed = await replay(rama.row);
 assert(confirmed.length === 2 && confirmed.every((item) => item.road === rama.name && Math.abs(item.limit - Number(limit.expected)) <= limit.tol));
 assert(estimated.length === 2 && estimated.every((item) => item.road === rama.name && Math.abs(item.limit - Number(limit.expected)) > limit.tol));
 console.log(
   `EIA REPLAY (approved ${sourcePoint.distances[rama.name]} m roof-point distance and other EIA inputs): ${mapRama.row} m ROW → ${estimated[0]!.limit.toFixed(2)} m; ${rama.row} m override → ${confirmed[0]!.limit.toFixed(2)} m (both public cases, ±${limit.tol} m).`,
 );
 
-for (const id of [GoldenFixture.KnightsbridgePrimeOnnut, GoldenFixture.NichePrideTaopoon]) {
-  const { zone } = golden(id).plot;
-  assert.notEqual(zone.toString(), context.zoneCode.toString());
-  console.log(`SKIP  ${id}: ${zone}, outside snapshot evaluation coverage ${context.zoneCode}.`);
+console.log(`${matches} within tolerance, ${differences} explained map/EIA differences; tampered bundle rejected.`);
+console.log("\n| Fixture | Value | Expected | Actual | Result |\n| --- | --- | --- | --- | --- |");
+let passed = 0;
+for (const reference of referenceCases) {
+  const sdk = adapter.prepare({ ...reference.source, buildingType: reference.buildingType, evaluate });
+  const { evaluation, input, provenance } = await sdk.evaluate(reference);
+  const { plot: approvedPlot, building: approvedBuilding, options: approvedOptions } = golden(reference.id);
+  // Map discovery order is independent of the EIA road list. Compare the
+  // measurements by name without changing the order sent to the SDK.
+  const byName = (a: Road, b: Road) => a.name.localeCompare(b.name);
+  assert.deepEqual(JSON.parse(JSON.stringify({ ...input, plot: { ...input.plot, roads: input.plot.roads.slice().sort(byName) } })), {
+    plot: { ...approvedPlot, roads: approvedPlot.roads.slice().sort(byName) },
+    building: approvedBuilding,
+    options: approvedOptions,
+  });
+  if ("measurements" in reference.source) assert.notEqual(input.plot.zone.toString(), context.zoneCode.toString());
+  else assert.equal(provenance.roads.find(({ ids }) => ids.includes(fixture.rama4Id))?.row.derived?.value, mapRama.row);
+  const rows = reference.compare(evaluation.result);
+  for (const row of rows) {
+    const actual = typeof row.actual === "number" ? String(Number(row.actual.toFixed(4))) : (row.actual ?? "—");
+    console.log(`| ${reference.label} | ${row.quantity} | ${row.expected} | ${actual} | ${row.result} |`);
+    if (row.result === "PASS") passed++;
+  }
+  assert(!rows.some(({ result }) => result === "FAIL"), `${reference.id}: unexpected golden differences`);
 }
-console.log(`${matches} within tolerance, ${differences} explained differences, 1 Life replay, 2 outside coverage; tampered bundle rejected.`);
+console.log(`\n${passed} expectations matched across 3 adapter replays (1 map proxy, 2 measurement-only).`);

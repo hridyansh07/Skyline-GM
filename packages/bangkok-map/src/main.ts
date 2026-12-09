@@ -1,6 +1,6 @@
 import "ol/ol.css";
 import "./style.css";
-import { sha256Hex } from "@gm-bangkok/sdk";
+import { sha256Hex, type RuleEngine } from "@gm-bangkok/sdk";
 import Feature from "ol/Feature.js";
 import Map from "ol/Map.js";
 import View from "ol/View.js";
@@ -34,6 +34,7 @@ import { PlotBarriers, PlotBarrierError } from "./plot-barriers";
 import { gridMinResolution, gridPrecisionM, gridStep, PlotGrid } from "./plot-grid";
 import { FootprintChain } from "./plot-selection";
 import { PlotSdkAdapter } from "./plot-sdk";
+import { mountPlotRules } from "./plot-rules";
 import { loadRules } from "./rules";
 import { parseChoice, parseContext, parseManifest, ValidationError } from "./validate";
 import bundle from "virtual:rule-bundle";
@@ -122,6 +123,8 @@ async function start() {
   const context = parseContext({ json: JSON.parse(text) });
   const features = readContext(context);
   const adapter = new PlotSdkAdapter({ context, features, snapshotSha256: sha256 });
+  const evaluate = async (input: Parameters<RuleEngine["evaluate"]>[0]) => (await loadRules()).evaluate(input);
+  const rulePanel = mountPlotRules({ map: mapElement, panel: el("plot-rules") });
   const layerSource = (kind: FeatureKind) => new VectorSource({ features: features.filter((f) => f.get("kind") === kind), wrapX: false });
   const zone = layerSource(FeatureKind.Zone);
   const roads = layerSource(FeatureKind.Road);
@@ -425,20 +428,15 @@ async function start() {
       : parseChoice({ path: "#building", value: el<HTMLSelectElement>("building").value, values: enumValues(BuildingType) });
     const roadId = selectedRoad ? String(selectedRoad.getId()) : null;
     let sdk: PlotInput["sdk"] = null;
-    if (scoped && buildingType !== null) {
-      // Capture this draw/edit so a later design request cannot evaluate a different plot.
-      const polygon = plot.clone();
-      const roadOverrides = roadId ? { [roadId]: hasOverride ? { row: manual } : { include: true } } : {};
-      sdk = {
-        preview: adapter.derive({ polygon, buildingType, overrides: { roads: roadOverrides } }),
-        async evaluate({ design, overrides }) {
-          const roads = { ...roadOverrides, ...overrides?.roads };
-          if (roadId) roads[roadId] = { ...roadOverrides[roadId], ...overrides?.roads?.[roadId] };
-          const built = adapter.build({ polygon, buildingType, design, overrides: { ...overrides, roads } });
-          const evaluation = (await loadRules()).evaluate(built.input);
-          return { ...built, evaluation };
-        },
-      };
+    if (scoped) {
+      // Capture the plot so a later design request cannot evaluate a different outline.
+      sdk = adapter.prepare({
+        polygon: plot.clone(),
+        definition,
+        buildingType: buildingType ?? BuildingType.Condo,
+        overrides: roadId ? { roads: { [roadId]: hasOverride ? { row: manual } : { include: true } } } : undefined,
+        evaluate,
+      });
     }
     payload = valid
       ? {
@@ -482,7 +480,7 @@ async function start() {
       const names = new globalThis.Map(roads.map(({ id, name }) => [id, name]));
       el("corner-roads").textContent = cornerPairs.length ? `Corner: ${cornerPairs.map(([a, b]) => `${names.get(a)} + ${names.get(b)}`).join("; ")}` : "";
     } else if (definition?.method === MapMode.Grid) {
-      el("definition-summary").textContent = "Dot-grid plot · geometry only";
+      el("definition-summary").textContent = "Dot-grid plot";
     }
   }
 
@@ -822,6 +820,24 @@ async function start() {
       probe: { en: nearest, height: life.height, name: life.text },
     });
   };
+  if (import.meta.env.VITE_MAP_REFERENCE_FIXTURES === "1") {
+    const { referenceCases } = await import("./reference-replay");
+    rulePanel.unlockReferences({
+      cases: referenceCases,
+      prepare({ source, buildingType }) {
+        setMode();
+        chain.clear();
+        if ("measurements" in source) {
+          replacePlot({});
+          return adapter.prepare({ ...source, buildingType, evaluate });
+        }
+        showMap();
+        replacePlot({ polygon: source.polygon });
+        view.fit(source.polygon, { padding: [95, 95, 95, 95], maxZoom: normalMaxZoom });
+        return payload?.sdk;
+      },
+    });
+  }
   // The skyline is the opening view.
   await showSkyline();
 }

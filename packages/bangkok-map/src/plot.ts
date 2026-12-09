@@ -1,12 +1,11 @@
 import type Polygon from "ol/geom/Polygon.js";
 import type MultiPolygon from "ol/geom/MultiPolygon.js";
 import type Feature from "ol/Feature.js";
-import type { Evaluation } from "@gm-bangkok/sdk";
 import clip, { type Polygon as Rings } from "polygon-clipping";
 import { point, vertex, type EN } from "./context";
 import type { BuildingType, FarBonus, MapMode, PlanRevision, RowSource, ZoneCode } from "./enums";
 import type { FootprintDefinition } from "./plot-selection";
-import type { Design, PlotOverrides, PlotSdkAdapter } from "./plot-sdk";
+import type { PlotSdkAdapter } from "./plot-sdk";
 
 export interface RoadReference {
   near: EN;
@@ -30,10 +29,7 @@ export interface PlotInput {
   transit_dist_m: number | null;
   canal_dist_m: number | null;
   definition?: PlotDefinition;
-  sdk: {
-    preview: ReturnType<PlotSdkAdapter["derive"]>;
-    evaluate(options: { design: Design; overrides?: PlotOverrides }): Promise<ReturnType<PlotSdkAdapter["build"]> & { evaluation: Evaluation }>;
-  } | null;
+  sdk: ReturnType<PlotSdkAdapter["prepare"]> | null;
 }
 
 export function crosses(a: EN, b: EN, c: EN, d: EN) {
