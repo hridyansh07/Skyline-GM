@@ -125,10 +125,16 @@ export function mountSkyline(options: SkylineOptions) {
   ground.position.y = -0.1;
   scene.add(ground);
   const textures = new TextureLoader();
+  let iconsLoading = 0;
   // A screen-sized icon: sizeAttenuation off keeps it the same size at every distance.
   const sprites: { sprite: Sprite; px: number; height: number; rises: boolean }[] = [];
   function badge(svg: string, px: number, at: Vector3, rises: boolean) {
-    const map = textures.load(svgURL(svg, 96), requestRender);
+    iconsLoading++;
+    const loadedIcon = () => {
+      iconsLoading--;
+      requestRender();
+    };
+    const map = textures.load(svgURL(svg, 96), loadedIcon, undefined, loadedIcon);
     map.colorSpace = SRGBColorSpace;
     const sprite = new Sprite(new SpriteMaterial({ map, sizeAttenuation: false, depthTest: false, depthWrite: false }));
     sprite.center.set(0.5, 0);
@@ -256,7 +262,8 @@ export function mountSkyline(options: SkylineOptions) {
   let frames = 0,
     evicted = 0,
     closed = false,
-    ready = false;
+    ready = false,
+    revealed = false;
   let cacheLimit = 48;
   let visible = new Set<string>();
   let needed = new Set<string>();
@@ -318,7 +325,10 @@ export function mountSkyline(options: SkylineOptions) {
     }
     const pending = [...stillLoading.keys()].some((id) => needed.has(id));
     ready ||= !pending;
-    if (rise < 1 && rising.size && (introStart !== undefined || ready)) {
+    // Chunks, shaders and icons arrive over several frames. The canvas and labels stay transparent
+    // until one frame has drawn all of them, then fade in together as the buildings start to rise.
+    const complete = ready && !iconsLoading;
+    if (rise < 1 && rising.size && (introStart !== undefined || revealed)) {
       introStart ??= time + 180;
       const progress = reducedMotion.matches ? 1 : Math.min(1, Math.max(0, (time - introStart) / 1350));
       rise = 1 - 0.97 * (1 - progress) ** 2;
@@ -348,6 +358,12 @@ export function mountSkyline(options: SkylineOptions) {
     }
     renderer.render(scene, camera);
     drawLabels();
+    if (complete && !revealed) {
+      revealed = true;
+      renderer.domElement.classList.add("revealed");
+      labelPane.classList.add("revealed");
+      requestRender();
+    }
     target.dataset.frames = String(++frames);
     target.dataset.cached = String(loaded.size);
     target.dataset.evicted = String(evicted);
