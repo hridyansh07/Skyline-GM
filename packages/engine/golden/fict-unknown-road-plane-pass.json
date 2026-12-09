@@ -1,0 +1,51 @@
+{
+  "id": "fict-unknown-road-plane-pass",
+  "kind": "negative",
+  "description": "fict-corner-tower with Main Road (public status unknown) as its only road. As public the plane is 2 × (24 + 28) = 104 and 100 m passes; as not public there is no public road and no plane. One case passes and the other cannot be evaluated, so the result is a warning.",
+  "options": {
+    "greenAreaBasis": "actual-floor-area"
+  },
+  "plot": {
+    "zone": "พ.3-27",
+    "landArea": 6400,
+    "roads": [
+      {
+        "name": "Main Road",
+        "row": 24,
+        "public": "unknown",
+        "frontage": 80,
+        "connectsToRow": 30,
+        "buildingSetback": 28
+      }
+    ],
+    "stationDistanceM": 420
+  },
+  "building": {
+    "use": "condominium",
+    "floorArea": 50000,
+    "height": 100,
+    "floors": 32,
+    "footprint": 2587.5,
+    "openSpace": 3812.5,
+    "greenArea": 1200,
+    "retentionM3": 300,
+    "minBoundarySetback": 7,
+    "fireAccessWidth": 12,
+    "frontOpenSpace": {
+      "width": 12,
+      "length": 40,
+      "perimeter": 205
+    },
+    "heightPoints": [
+      {
+        "label": "roof, nearest Main Road",
+        "distances": {
+          "Main Road": 28
+        },
+        "height": 100
+      }
+    ]
+  },
+  "warnsOn": "mr55.cl44",
+  "expect": []
+}

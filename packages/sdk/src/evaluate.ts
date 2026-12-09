@@ -12,6 +12,7 @@ type Of<K extends Kind> = Extract<Constraint, { kind: K }>;
 const EPS = 1e-6;
 const r6 = (x: number) => Math.round(x * 1e6) / 1e6;
 const le = (a: number, b: number) => a <= b + EPS;
+const NO_PUBLIC_ROAD = "no public road";
 
 export function isHighRiseOrExtraLarge(b: Building): boolean {
   // MR 33 cl.1: high-rise from 23.00 m; extra-large from 10,000 m² of floor area.
@@ -332,7 +333,8 @@ export function evaluate(plot: Plot, b: Building, bundle: Bundle, options: Optio
   // building (smallest building setback), handed to the wider road by cl.46
   // (corner) or cl.45 (flanking roads) when their conditions hold. Roads of
   // unknown public status are evaluated both ways; agreeing cases give pass or
-  // fail, disagreeing ones a warning.
+  // fail, disagreeing ones a warning, and so does one case with no public road
+  // against a pass or fail in the other.
   const planes = find(rules, ConstraintKind.HeightPlane);
   const heightPlane: HeightPlaneCase[] = [];
   const heightLimitAt: Limits["heightLimitAt"] = [];
@@ -360,7 +362,7 @@ export function evaluate(plot: Plot, b: Building, bundle: Bundle, options: Optio
   const govern = (assume: boolean): Gov => {
     const pub = plot.roads.filter((r) => isPublic(r, assume));
     const ignored = plot.roads.filter((r) => !isPublic(r, assume)).map((r) => r.name);
-    if (!pub.length) return { error: "no public road" };
+    if (!pub.length) return { error: NO_PUBLIC_ROAD };
     const unranked = pub.filter((r) => r.buildingSetback === undefined);
     if (unranked.length) return { error: `no building setback for ${unranked.map((r) => r.name).join(", ")}; the nearest public road cannot be found` };
     // Nearest by building setback; on a tie the narrower road (stricter plane).
@@ -464,8 +466,12 @@ export function evaluate(plot: Plot, b: Building, bundle: Bundle, options: Optio
       });
       continue;
     }
+    // With unknown roads taken as not public there may be no public road and so
+    // no plane; the other case (unknown roads as public) still has one, and its
+    // pass or fail becomes a warning. Any other error leaves the plane unknown.
     const errors = perCase.filter((c) => c.error);
-    if (errors.length) {
+    const evaluated = perCase.filter((c) => !c.error);
+    if (!evaluated.length || errors.some((c) => c.error !== NO_PUBLIC_ROAD)) {
       add({
         ruleId: p.rule.id,
         status: CheckStatus.NotEvaluated,
@@ -475,21 +481,30 @@ export function evaluate(plot: Plot, b: Building, bundle: Bundle, options: Optio
       continue;
     }
     points.forEach((pt, i) => {
-      if (pt.height === undefined) return;
-      const cs = perCase.map((c) => ({ label: c.label, ...c.checks[i]! }));
+      const height = pt.height;
+      if (height === undefined) return;
+      const cs = evaluated.map((c) => ({ label: c.label, ...c.checks[i]! }));
       const statuses = new Set(cs.map((c) => c.status));
-      const status: CheckStatus = statuses.size === 1 ? cs[0]!.status : statuses.has(CheckStatus.NotEvaluated) ? CheckStatus.NotEvaluated : CheckStatus.Warning;
+      const agreed: CheckStatus = statuses.size === 1 ? cs[0]!.status : statuses.has(CheckStatus.NotEvaluated) ? CheckStatus.NotEvaluated : CheckStatus.Warning;
+      const status = errors.length && agreed !== CheckStatus.NotEvaluated ? CheckStatus.Warning : agreed;
       const limits = cs.map((c) => c.limit).filter((x): x is number => x !== undefined);
+      const ifPublic =
+        errors.length && cs[0]!.limit !== undefined ? `if unknown roads are public: limit ${cs[0]!.limit} m, margin ${r6(cs[0]!.limit - height)} m` : "";
       add({
         ruleId: p.rule.id,
         status,
-        requirement: cs
-          .map((c) => `${c.label ? `${c.label}: ` : ""}height ≤ ${c.limit ?? "?"} = ${c.text}${cs.length > 1 ? ` [${c.status}]` : ""}`)
+        requirement: perCase
+          .map((c) => {
+            const pre = c.label ? `${c.label}: ` : "";
+            if (c.error) return `${pre}${c.error}`;
+            const pc = c.checks[i]!;
+            return `${pre}height ≤ ${pc.limit ?? "?"} = ${pc.text}${perCase.length > 1 ? ` [${pc.status}]` : ""}`;
+          })
           .join(" | "),
         required: limits.length ? Math.min(...limits) : undefined,
-        actual: pt.height,
+        actual: height,
         sense: Sense.Max,
-        detail: pt.label,
+        detail: [pt.label, ifPublic].filter((x) => x).join("; ") || undefined,
       });
     });
   }
