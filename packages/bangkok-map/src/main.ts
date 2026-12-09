@@ -34,7 +34,7 @@ import { PlotBarriers, PlotBarrierError } from "./plot-barriers";
 import { gridMinResolution, gridPrecisionM, gridStep, PlotGrid } from "./plot-grid";
 import { FootprintChain } from "./plot-selection";
 import { PlotSdkAdapter } from "./plot-sdk";
-import { mountPlotRules } from "./plot-rules";
+import { mountPlotRules, roadLabel, roadText } from "./plot-rules";
 import { loadRules } from "./rules";
 import { parseChoice, parseContext, parseManifest, ValidationError } from "./validate";
 import bundle from "virtual:rule-bundle";
@@ -346,6 +346,10 @@ async function start() {
     blockedCentreline.setGeometry(undefined);
   }
 
+  function syncPlotFields() {
+    el("legacy-plot-fields").hidden = !!definition || mode === MapMode.Chain || mode === MapMode.Grid;
+  }
+
   function setMode(next?: typeof mode) {
     if (mode === MapMode.Grid && next !== mode) {
       grid.reset();
@@ -362,6 +366,7 @@ async function start() {
     grid.sketch.setVisible(mode === MapMode.Grid);
     roadLayer.changed();
     for (const name of enumValues(MapMode)) modes[name].setAttribute("aria-pressed", String(mode === name));
+    syncPlotFields();
     say(
       mode === MapMode.Draw
         ? "Click vertices; click the first point to close. Ctrl/⌘-click to trace an outline."
@@ -381,24 +386,27 @@ async function start() {
   function update() {
     const plotFeature = plotStore.getFeatures()[0];
     const plot = plotFeature?.getGeometry();
-    const valid = !!plot && (!!definition || isValid(plot));
+    const valid = !!plot && plot.getArea() >= 1 && (!!definition || isValid(plot));
     plotFeature?.set("invalid", !valid);
     const scoped = valid && inZone({ plot, zone: zoneGeometry! });
     const measured = selectedRoad?.get("width_m") as number | null | undefined;
     const manual = override.valueAsNumber;
-    const hasOverride = override.validity.valid && Number.isFinite(manual) && manual > 0;
+    const hasOverride = override.validity.valid && Number.isFinite(manual) && manual >= 1 && manual <= 100;
+    const badOverride = (override.value !== "" || override.validity.badInput) && !hasOverride;
     const row = hasOverride ? manual : override.value || override.validity.badInput ? null : (measured ?? null);
-    const roadLabel = selectedRoad && (selectedRoad.get("name")?.trim() || `Road segment ${selectedRoad.getId()}`);
-    el("road-name").textContent = roadLabel || "None selected";
+    const roadName = selectedRoad?.get("name")?.trim();
+    el("road-name").textContent = selectedRoad ? roadName || "Unnamed road " : "None selected";
+    if (selectedRoad && !roadName) el("road-name").append(Object.assign(document.createElement("small"), { textContent: String(selectedRoad.getId()) }));
     override.disabled = !selectedRoad;
     override.placeholder = measured == null ? (selectedRoad ? "Enter surveyed width" : "Choose a road first") : String(measured);
-    el("row-source").textContent = !override.validity.valid
-      ? "Enter a positive width in metres."
+    el("row-source").toggleAttribute("data-error", badOverride);
+    el("row-source").textContent = badOverride
+      ? "Enter a ROW between 1 and 100 m. The override was not applied."
       : row == null
         ? selectedRoad
           ? "No reliable measured width. Enter a surveyed ROW."
           : "ROW is the full width between road boundaries."
-        : `${display.format(row)} m · ${hasOverride ? "manual override" : "BMA map estimate"}`;
+        : `${display.format(row)} m · ${hasOverride ? "manual override" : "survey estimate"}`;
     let transit: number | null = null;
     let canal: number | null = null;
     if (valid) {
@@ -414,9 +422,11 @@ async function start() {
       }
     }
     el("area").textContent = valid
-      ? `${plot.getArea() < 0.1 ? plot.getArea().toPrecision(3) : display.format(plot.getArea())} m²`
+      ? `${display.format(plot.getArea())} m²`
       : plot
-        ? "Invalid plot"
+        ? plot.getArea() < 1
+          ? "Invalid plot (under 1 m²)"
+          : "Invalid plot"
         : "—";
     el("zone").textContent = scoped ? context.zoneCode : valid ? "Outside / crosses boundary" : "—";
     el("transit").textContent = transit === null ? "—" : `${display.format(transit)} m`;
@@ -463,7 +473,7 @@ async function start() {
 
   function describePlot() {
     el("definition-details").hidden = !definition;
-    el("legacy-plot-fields").hidden = !!definition;
+    syncPlotFields();
     el("adjacent-roads").hidden = definition?.method !== MapMode.Chain;
     frontage.clear();
     if (definition?.method === MapMode.Chain) {
@@ -472,13 +482,13 @@ async function start() {
       el("adjacent-road-count").textContent = roads.length ? `Adjacent roads · ${roads.length}` : "No mapped frontage found";
       const items = roads.map(({ name, frontageM, nearEdges }) => {
         const item = document.createElement("li");
-        item.textContent = `${name} · ${measurement.format(frontageM)} m frontage`;
+        item.append(roadLabel(name), ` · ${measurement.format(frontageM)} m frontage`);
         frontage.addFeatures(nearEdges.map((line) => new Feature(new LineString(line))));
         return item;
       });
       el("adjacent-road-list").replaceChildren(...items);
       const names = new globalThis.Map(roads.map(({ id, name }) => [id, name]));
-      el("corner-roads").textContent = cornerPairs.length ? `Corner: ${cornerPairs.map(([a, b]) => `${names.get(a)} + ${names.get(b)}`).join("; ")}` : "";
+      el("corner-roads").textContent = cornerPairs.length ? `Corner: ${cornerPairs.map(([a, b]) => `${roadText(names.get(a)!)} + ${roadText(names.get(b)!)}`).join("; ")}` : "";
     } else if (definition?.method === MapMode.Grid) {
       el("definition-summary").textContent = "Dot-grid plot";
     }
@@ -635,7 +645,7 @@ async function start() {
 
   let skyline: ReturnType<typeof import("./skyline").mountSkyline> | undefined;
   for (const [id, layer, key] of [
-    ["layer-landmarks", overlays[Overlay.Landmarks]],
+    ["layer-landmarks", overlays[Overlay.Landmarks], "landmark-key"],
     ["layer-mrt", overlays[Overlay.Mrt], "mrt-key"],
     ["layer-radius", overlays[Overlay.Radius], "radius-key"],
   ] as const) {
@@ -719,8 +729,8 @@ async function start() {
   }
   shadowPlay.onclick = () => {
     if (playing !== undefined) return stopPlaying();
-    // Every run is the whole day, from the start.
-    playMinutes = Number(shadowTime.min);
+    // Play resumes from the slider; at sunset it starts the day again.
+    playMinutes = shadowTime.valueAsNumber >= Number(shadowTime.max) ? Number(shadowTime.min) : shadowTime.valueAsNumber;
     shadowPlay.setAttribute("aria-pressed", "true");
     shadowPlay.setAttribute("aria-label", "Pause");
     playing = requestAnimationFrame(playFrame);
@@ -786,7 +796,7 @@ async function start() {
       // A drawn plot with a facing road shows the MR 55 cl.44 plane that road sets.
       const reference = payload?.road_reference;
       if (payload && reference && payload.road_row_m !== null && selectedRoad) {
-        const name = selectedRoad.get("name")?.trim() || `road ${selectedRoad.getId()}`;
+        const name = selectedRoad.get("name")?.trim() || `unnamed road ${selectedRoad.getId()}`;
         skyline.showPlane({
           ring: payload.plot_utm,
           near: reference.near,
@@ -833,6 +843,8 @@ async function start() {
         }
         showMap();
         replacePlot({ polygon: source.polygon });
+        // Adding the proxy outline enters Edit mode; a replayed reference is read-only.
+        setMode();
         view.fit(source.polygon, { padding: [95, 95, 95, 95], maxZoom: normalMaxZoom });
         return payload?.sdk;
       },

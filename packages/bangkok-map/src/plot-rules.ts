@@ -35,6 +35,25 @@ const categoryText: Record<CheckCategory, string> = {
   [CheckCategory.Method]: "Measurement methods",
 };
 
+const unnamedRoad = /^road-[\d-]+$/;
+// Unnamed centrelines carry their segment ID as the name; show it small, after a plain label.
+export function roadLabel(name: string) {
+  const span = document.createElement("span");
+  const trimmed = name.trim();
+  if (trimmed && !unnamedRoad.test(trimmed)) span.textContent = trimmed;
+  else {
+    span.textContent = "Unnamed road ";
+    if (trimmed) span.append(text("small", trimmed));
+  }
+  return span;
+}
+export const roadText = (name: string) => (name.trim() && !unnamedRoad.test(name.trim()) ? name.trim() : `Unnamed road${name.trim() ? ` (${name.trim()})` : ""}`);
+const publicText: Record<PublicStatus, string> = {
+  [PublicStatus.Public]: "Public",
+  [PublicStatus.NotPublic]: "Not public",
+  [PublicStatus.Unknown]: "Unknown",
+};
+
 function text<K extends keyof HTMLElementTagNameMap>(tag: K, content: string) {
   const element = document.createElement(tag);
   element.textContent = content;
@@ -82,7 +101,8 @@ function renderEvaluation(output: HTMLElement, { evaluation, provenance }: Await
   overview.append(text("p", `Base floor area ${value(result.limits.baseFloorArea)} m² · Green area minimum ${value(result.limits.minGreenArea)} m²`));
   overview.append(text("h3", "Governing road"));
   for (const plane of governing) {
-    const row = text("p", `${plane.road} · ${value(plane.row)} m ROW`);
+    const row = document.createElement("p");
+    row.append(roadLabel(plane.road), ` · ${value(plane.row)} m ROW`);
     row.append(text("small", `${plane.rule} · ${plane.reason}${plane.case ? ` · ${plane.case}` : ""}`));
     overview.append(row);
   }
@@ -91,15 +111,20 @@ function renderEvaluation(output: HTMLElement, { evaluation, provenance }: Await
     const limits = [...new Set(result.limits.heightLimitAt.map((point) => `${value(point.limit)} m`))];
     overview.append(text("p", `Height at checked distance: ${limits.join(" / ")}`));
   }
-  const bindingText = (item: Evaluation["binding"]) => (item ? `${item.ruleId} · ${value(item.utilisation * 100)}%` : "—");
+  const bindingText = (item: Evaluation["binding"]) => (item ? `${item.ruleId} · ${Number.isFinite(item.utilisation) ? `${value(item.utilisation * 100)}%` : "n/a"}` : "—");
   overview.append(text("h3", "Binding checks"), text("p", `Overall: ${bindingText(binding)}`), text("p", `Capacity: ${bindingText(capacityBinding)}`));
   const roads = disclosure("Road measurements used", overview);
   for (const road of provenance.roads) {
+    const measuredRow = document.createElement("p");
+    measuredRow.append(
+      roadLabel(road.name.value),
+      `: ${value(road.row.value)} m (${road.road_row_source === RowSource.SurveyGeometry ? "survey estimate" : "entered ROW"})`,
+    );
     roads.append(
-      text("p", `${road.name.value}: ${value(road.row.value)} m (${road.road_row_source === RowSource.SurveyGeometry ? "survey estimate" : "entered ROW"})`),
+      measuredRow,
       text(
         "p",
-        `BMA attribute ${road.bma_width_m.map((width) => value(width.value)).join(", ") || "—"} m · ${road.public.value} · ${value(road.frontage.value)} m frontage`,
+        `BMA attribute ${road.bma_width_m.map((width) => value(width.value)).join(", ") || "—"} m · ${publicText[road.public.value as PublicStatus] ?? road.public.value} · ${value(road.frontage.value)} m frontage`,
       ),
       text("p", `Building setback ${value(road.buildingSetback.value)} m · Onward ROW ${value(road.connectsToRow.value)} m`),
     );
@@ -178,7 +203,8 @@ function designForm(form: HTMLFormElement, { roads, greenAreaBasis }: Handoff["p
   adjacent.open = roads.length > 0;
   if (!roads.length) adjacent.append(text("p", "No mapped road contact. The SDK cannot set a governing road without one."));
   const roadFields = roads.map((road) => {
-    const group = disclosure(road.name.value, adjacent);
+    const group = disclosure("", adjacent);
+    group.firstElementChild!.append(roadLabel(road.name.value));
     const included = document.createElement("input");
     Object.assign(included, { type: "checkbox", checked: true });
     const label = text("label", " Include as an adjacent road");
@@ -188,7 +214,7 @@ function designForm(form: HTMLFormElement, { roads, greenAreaBasis }: Handoff["p
     inputs.className = "rule-fields";
     group.append(inputs);
     const row = number("ROW override (m)", `${road.id}-row`, inputs, road.row.value === undefined ? "Survey needed" : String(road.row.value));
-    row.required = road.row.value === undefined;
+    Object.assign(row, { min: "1", max: "100", required: road.row.value === undefined });
     included.onchange = () => {
       row.required = included.checked && road.row.value === undefined;
     };
@@ -210,7 +236,7 @@ function designForm(form: HTMLFormElement, { roads, greenAreaBasis }: Handoff["p
     group.append(
       text(
         "small",
-        `Survey width: ${value(road.row.value)} m · BMA width attribute: ${widths} m. Enter onward ROW only if continuous public access is confirmed.`,
+        `Survey estimate: ${value(road.row.value)} m · BMA width attribute: ${widths} m. Enter onward ROW only if continuous public access is confirmed.`,
       ),
     );
     group.open = road.row.value === undefined;
@@ -226,7 +252,7 @@ function designForm(form: HTMLFormElement, { roads, greenAreaBasis }: Handoff["p
       ["measured", "Enter confirmed dimensions"],
       ["none", "No applicable pair"],
     ]);
-    const names: [string, string][] = [["", "Choose a road"], ...roads.map((r): [string, string] => [r.name.value, r.name.value])];
+    const names: [string, string][] = [["", "Choose a road"], ...roads.map((r): [string, string] => [r.name.value, roadText(r.name.value)])];
     const narrower = select("Narrower road", group, names);
     const wider = select("Wider road", group, names);
     const span = number(spanLabel, "span", group);
@@ -245,7 +271,7 @@ function designForm(form: HTMLFormElement, { roads, greenAreaBasis }: Handoff["p
   const optional = (input: HTMLInputElement) => (input.value === "" ? undefined : input.valueAsNumber);
   // The SDK numbers plot.roads in preview order, without the roads the user excluded.
   let evaluated = roads;
-  const roadName = (road: (typeof roads)[number]) => road.name.value.trim() || `Unnamed road (${road.id})`;
+  const roadName = (road: (typeof roads)[number]) => roadText(road.name.value);
   function describe({ path, message }: { path: string; message: string }) {
     const indexed = /^plot\.roads\[(\d+)\]\.?(.*)$/.exec(path);
     const byId = /^overrides\.roads\[([^\]]+)\]\.?(.*)$/.exec(path);
