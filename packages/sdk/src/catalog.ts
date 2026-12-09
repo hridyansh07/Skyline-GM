@@ -70,6 +70,8 @@ export enum GoldenFixture {
   FictNegSoiUnknown70 = "fict-neg-soi-unknown-70",
   FictNegStation500_01 = "fict-neg-station-500.01",
   FictSoiPrivate70 = "fict-soi-private-70",
+  FictUnknownRoadPlane1mAbove = "fict-unknown-road-plane-1m-above",
+  FictUnknownRoadPlanePass = "fict-unknown-road-plane-pass",
   GreenBasisKnightsbridge700Base = "green-basis-knightsbridge-700-base",
   KnightsbridgeBmaLetter = "knightsbridge-bma-letter",
   KnightsbridgePrimeOnnut = "knightsbridge-prime-onnut",
