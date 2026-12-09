@@ -34,7 +34,7 @@
         <div id="skyline-status" role="status">Loading the surveyed map…</div>
         <div class="map-footer">
           <div class="map-overlays">
-            <div id="map-key">
+            <div id="map-key" hidden>
               <div class="legend" aria-label="Map legend">
                 <span class="zone">พ.3-27</span><span class="buildings">Buildings</span><span class="water">Waterways</span
                 ><span id="mrt-key" class="station">MRT</span><span id="landmark-key" class="landmark-key">Locked landmark</span
@@ -42,14 +42,14 @@
               </div>
               <div id="map-scale-bar"></div>
             </div>
-            <div id="skyline-tools" hidden>
+            <div id="skyline-tools">
               <div id="shadow-control" hidden>
                 <div class="shadow-heading">
                   <label for="shadow-time">Sun and shadows</label>
                   <span id="shadow-clock" aria-hidden="true"></span>
                 </div>
                 <div class="shadow-body">
-                  <svg id="sun-chart" viewBox="-56 -56 112 112" role="img" aria-label="Sun path over Bangkok on both days"></svg>
+                  <svg id="sun-chart" viewBox="-56 -56 112 112" role="img" aria-label="Sun path over Bangkok in summer and winter"></svg>
                   <div class="shadow-inputs">
                     <div class="shadow-time-row">
                       <button id="shadow-play" type="button" aria-pressed="false" aria-label="Play the day">
@@ -60,15 +60,17 @@
                       </button>
                       <input id="shadow-time" type="range" min="360" max="1140" step="5" value="720" aria-describedby="shadow-note" />
                     </div>
-                    <div class="shadow-days" role="group" aria-label="Shadow days">
-                      <label class="shadow-day june"><input id="shadow-june" type="checkbox" checked /><span>21 Jun</span><small id="sun-june"></small></label>
-                      <label class="shadow-day december"
-                        ><input id="shadow-december" type="checkbox" checked /><span>21 Dec</span><small id="sun-december"></small
+                    <div class="shadow-days" role="group" aria-label="Seasons">
+                      <label class="shadow-day summer"
+                        ><input id="shadow-summer" type="checkbox" checked /><span title="21 June solstice">Summer</span><small id="sun-summer"></small
+                      ></label>
+                      <label class="shadow-day winter"
+                        ><input id="shadow-winter" type="checkbox" checked /><span title="21 December solstice">Winter</span><small id="sun-winter"></small
                       ></label>
                     </div>
                   </div>
                 </div>
-                <p id="shadow-note">Solstices bracket the sun's yearly range. Bangkok time (UTC+7). Estimated from modeled buildings.</p>
+                <p id="shadow-note">Solstice sun paths, Bangkok time (UTC+7). Estimated from modeled buildings.</p>
               </div>
               <div class="skyline-note">Estimated buildings · Drag to orbit · Scroll to zoom · <span class="zone-chip">พ.3-27</span></div>
             </div>

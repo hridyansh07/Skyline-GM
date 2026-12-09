@@ -5,6 +5,7 @@ import Feature from "ol/Feature.js";
 import Map from "ol/Map.js";
 import View from "ol/View.js";
 import { defaults as controls, ScaleLine } from "ol/control.js";
+import { defaults as interactions } from "ol/interaction/defaults.js";
 import { platformModifierKeyOnly } from "ol/events/condition.js";
 import { extend } from "ol/extent.js";
 import LineString from "ol/geom/LineString.js";
@@ -19,14 +20,14 @@ import VectorSource from "ol/source/Vector.js";
 import { transform } from "ol/proj.js";
 import { Fill, Stroke, Style } from "ol/style.js";
 import { CRS, point, projection, readContext, type EN } from "./context";
-import { BuildingType, CanalUse, FarBonus, FeatureKind, HeightSource, LandmarkStatus, MapMode, Overlay, RowSource, ShadowDay, enumValues } from "./enums";
+import { BuildingType, CanalUse, FarBonus, FeatureKind, HeightSource, LandmarkStatus, MapMode, Overlay, RowSource, Season, enumValues } from "./enums";
 import { landmarkIcons } from "./icons";
 import type { LandmarkAnchor } from "./layers";
 import { lifeConfirmedRow, reconcileLife, reconciles, type ReconciledRow } from "./verified";
 import lifeMap from "../fixtures/life-rama4-asoke-map.json";
 import { planeLimit } from "./plane";
 import { colors } from "./palette";
-import { compass, drawSunChart, shadowDayLabels, shadowDays } from "./sun";
+import { compass, drawSunChart, seasonLabels, seasons } from "./sun";
 import { mapOverlays } from "./layers";
 import { inZone, isValid, roadReference, waterDistance, type PlotDefinition, type PlotInput } from "./plot";
 import { gridMinResolution, gridPrecisionM, gridStep, PlotGrid } from "./plot-grid";
@@ -46,13 +47,13 @@ const shadowTime = el<HTMLInputElement>("shadow-time");
 const shadowClock = el("shadow-clock");
 const shadowPlay = el<HTMLButtonElement>("shadow-play");
 const sunChart = document.getElementById("sun-chart") as unknown as SVGSVGElement;
-const dayToggles: { [D in ShadowDay]: HTMLInputElement } = {
-  [ShadowDay.JuneSolstice]: el<HTMLInputElement>("shadow-june"),
-  [ShadowDay.DecemberSolstice]: el<HTMLInputElement>("shadow-december"),
+const seasonToggles: { [D in Season]: HTMLInputElement } = {
+  [Season.Summer]: el<HTMLInputElement>("shadow-summer"),
+  [Season.Winter]: el<HTMLInputElement>("shadow-winter"),
 };
-const dayReadouts: { [D in ShadowDay]: HTMLElement } = {
-  [ShadowDay.JuneSolstice]: el("sun-june"),
-  [ShadowDay.DecemberSolstice]: el("sun-december"),
+const seasonReadouts: { [D in Season]: HTMLElement } = {
+  [Season.Summer]: el("sun-summer"),
+  [Season.Winter]: el("sun-winter"),
 };
 const hint = el("hint");
 const clear = el<HTMLButtonElement>("clear");
@@ -269,6 +270,9 @@ async function start() {
     target: mapElement,
     view,
     controls: controls({ rotate: false, attribution: false }).extend([new ScaleLine({ target: el("map-scale-bar") })]),
+    // The map pane has a tabindex for keyboard use, which makes OpenLayers' own defaults ignore
+    // wheel zoom and drag until the map has focus. The map fills the pane, so react without it.
+    interactions: interactions({ onFocusOnly: false }),
     layers: [
       new VectorLayer({ source: zone, style: palette.zone }),
       new VectorLayer({ source: water, style: palette.water }),
@@ -657,28 +661,28 @@ async function start() {
     const clock = `${twoDigits(Math.floor(whole / 60))}:${twoDigits(whole % 60)}`;
     const positions = skyline.setShadowTime({ minutes });
     const spoken: string[] = [];
-    for (const day of shadowDays) {
-      const at = positions.get(day)!;
+    for (const season of seasons) {
+      const at = positions.get(season)!;
       const text = at.altitude > 0 ? `${Math.round(at.altitude)}° ${compass(at.azimuth)}` : "Sun down";
-      dayReadouts[day].textContent = text;
+      seasonReadouts[season].textContent = text;
       spoken.push(
-        `${shadowDayLabels[day]}: ${at.altitude > 0 ? `sun ${Math.round(at.altitude)} degrees high in the ${compass(at.azimuth)}` : "sun below horizon"}`,
+        `${seasonLabels[season]}: ${at.altitude > 0 ? `sun ${Math.round(at.altitude)} degrees high in the ${compass(at.azimuth)}` : "sun below horizon"}`,
       );
     }
     shadowClock.textContent = clock;
     shadowTime.setAttribute("aria-valuetext", `${clock} Bangkok time. ${spoken.join(". ")}`);
-    drawSunChart({ svg: sunChart, latitude, longitude, minutes, visible: (day) => dayToggles[day].checked });
+    drawSunChart({ svg: sunChart, latitude, longitude, minutes, visible: (season) => seasonToggles[season].checked });
   }
   shadowTime.oninput = () => {
     stopPlaying();
     updateShadowTime();
   };
-  for (const day of shadowDays)
-    dayToggles[day].onchange = () => {
-      skyline?.setShadowDay({ day, visible: dayToggles[day].checked });
+  for (const season of seasons)
+    seasonToggles[season].onchange = () => {
+      skyline?.setSeason({ season, visible: seasonToggles[season].checked });
       updateShadowTime(playing ? playMinutes : undefined);
     };
-  // Plays 06:00 to 19:00 in about 13 seconds, then loops.
+  // Plays one day, 06:00 to 19:00, in about 13 seconds, then stops at sunset.
   let playing: number | undefined;
   let playMinutes = 0;
   let lastFrame: number | undefined;
@@ -691,16 +695,17 @@ async function start() {
   function playFrame(time: number) {
     const min = Number(shadowTime.min),
       max = Number(shadowTime.max);
-    playMinutes += lastFrame === undefined ? 0 : Math.min(100, time - lastFrame) * 0.06;
-    if (playMinutes > max) playMinutes = min;
+    playMinutes = Math.max(min, Math.min(max, playMinutes + (lastFrame === undefined ? 0 : Math.min(100, time - lastFrame) * 0.06)));
     lastFrame = time;
     shadowTime.value = String(playMinutes);
     updateShadowTime(playMinutes);
-    playing = requestAnimationFrame(playFrame);
+    if (playMinutes >= max) stopPlaying();
+    else playing = requestAnimationFrame(playFrame);
   }
   shadowPlay.onclick = () => {
     if (playing !== undefined) return stopPlaying();
-    playMinutes = shadowTime.valueAsNumber >= Number(shadowTime.max) ? Number(shadowTime.min) : shadowTime.valueAsNumber;
+    // Every run is the whole day, from the start.
+    playMinutes = Number(shadowTime.min);
     shadowPlay.setAttribute("aria-pressed", "true");
     shadowPlay.setAttribute("aria-label", "Pause");
     playing = requestAnimationFrame(playFrame);
@@ -762,7 +767,7 @@ async function start() {
         getScale,
         syncScale,
       });
-      for (const day of shadowDays) skyline.setShadowDay({ day, visible: dayToggles[day].checked });
+      for (const season of seasons) skyline.setSeason({ season, visible: seasonToggles[season].checked });
       // A drawn plot with a facing road shows the MR 55 cl.44 plane that road sets.
       const reference = payload?.road_reference;
       if (payload && reference && payload.road_row_m !== null && selectedRoad) {

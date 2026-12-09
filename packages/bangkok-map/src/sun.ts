@@ -1,16 +1,16 @@
-import { ShadowDay } from "./enums";
+import { Season } from "./enums";
 import { colors } from "./palette";
 
 const radians = Math.PI / 180;
 
-export const shadowDays: ShadowDay[] = [ShadowDay.JuneSolstice, ShadowDay.DecemberSolstice];
-export const shadowDayLabels: { [D in ShadowDay]: string } = {
-  [ShadowDay.JuneSolstice]: "21 Jun",
-  [ShadowDay.DecemberSolstice]: "21 Dec",
+export const seasons: Season[] = [Season.Summer, Season.Winter];
+export const seasonLabels: { [D in Season]: string } = {
+  [Season.Summer]: "Summer",
+  [Season.Winter]: "Winter",
 };
-export const shadowDayColors: { [D in ShadowDay]: string } = {
-  [ShadowDay.JuneSolstice]: colors.shadowJune,
-  [ShadowDay.DecemberSolstice]: colors.shadowDecember,
+export const seasonColors: { [D in Season]: string } = {
+  [Season.Summer]: colors.shadowSummer,
+  [Season.Winter]: colors.shadowWinter,
 };
 
 export interface SunPosition {
@@ -23,7 +23,7 @@ export interface SunPosition {
 
 // NOAA's fractional-year approximation, evaluated at the day's start. Bangkok
 // keeps UTC+7 all year, so the clock meridian is 105° E.
-export function sunPosition(options: { day: ShadowDay; minutes: number; latitude: number; longitude: number }): SunPosition {
+export function sunPosition(options: { day: Season; minutes: number; latitude: number; longitude: number }): SunPosition {
   const { day, minutes, latitude, longitude } = options;
   const year = (2 * Math.PI * (day - 1)) / 365;
   const equationOfTime =
@@ -67,8 +67,8 @@ function plot({ azimuth, altitude }: SunPosition): [number, number] {
   return [r * Math.sin(a), -r * Math.cos(a)];
 }
 
-// Draws the sun's path on each day and its position at `minutes` into a 112-unit square SVG.
-export function drawSunChart(options: { svg: SVGSVGElement; latitude: number; longitude: number; minutes: number; visible: (day: ShadowDay) => boolean }) {
+// Draws the sun's path in each season and its position at `minutes` into a 112-unit square SVG.
+export function drawSunChart(options: { svg: SVGSVGElement; latitude: number; longitude: number; minutes: number; visible: (day: Season) => boolean }) {
   const { svg, latitude, longitude, minutes, visible } = options;
   const parts: Element[] = [
     node("circle", { r: chartRadius, class: "horizon" }),
@@ -79,7 +79,7 @@ export function drawSunChart(options: { svg: SVGSVGElement; latitude: number; lo
     node("text", { x: 0, y: chartRadius + 5.5, class: "compass" }, "S"),
     node("text", { x: -chartRadius - 3.5, y: 2, class: "compass" }, "W"),
   ];
-  for (const day of shadowDays) {
+  for (const day of seasons) {
     const points: string[] = [];
     for (let m = 300; m <= 1200; m += 6) {
       const at = sunPosition({ day, minutes: m, latitude, longitude });
@@ -91,11 +91,11 @@ export function drawSunChart(options: { svg: SVGSVGElement; latitude: number; lo
         );
     }
     const shown = visible(day);
-    parts.push(node("polyline", { points: points.join(" "), stroke: shadowDayColors[day], class: `path${shown ? "" : " off"}` }));
+    parts.push(node("polyline", { points: points.join(" "), stroke: seasonColors[day], class: `path${shown ? "" : " off"}` }));
     const now = sunPosition({ day, minutes, latitude, longitude });
     if (shown && now.altitude > 0) {
       const [x, y] = plot(now);
-      parts.push(node("circle", { cx: x.toFixed(2), cy: y.toFixed(2), r: 4.2, fill: shadowDayColors[day], class: "sun" }));
+      parts.push(node("circle", { cx: x.toFixed(2), cy: y.toFixed(2), r: 4.2, fill: seasonColors[day], class: "sun" }));
     }
   }
   svg.replaceChildren(...parts);
