@@ -113,13 +113,13 @@ async function start() {
   const contextURL = new URL("2d/zone-context.geojson", assetURL);
   contextURL.searchParams.set("sha256", bundle.contextSha256);
   const response = await fetch(contextURL);
-  if (!response.ok) throw new Error("The committed map snapshot is missing.");
+  if (!response.ok) throw new Error(`Could not load 2d/zone-context.geojson (HTTP ${response.status}).`);
   const bytes = await response.arrayBuffer();
   const text = new TextDecoder().decode(bytes);
   const sha256 = globalThis.crypto?.subtle
     ? Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)), (b) => ("0" + b.toString(16)).slice(-2)).join("")
     : sha256Hex(text);
-  if (sha256 !== bundle.contextSha256) throw new Error("Map context SHA-256 does not match the committed snapshot.");
+  if (sha256 !== bundle.contextSha256) throw new Error("2d/zone-context.geojson does not match the committed snapshot's SHA-256.");
   const context = parseContext({ json: JSON.parse(text) });
   const features = readContext(context);
   const adapter = new PlotSdkAdapter({ context, features, snapshotSha256: sha256 });
@@ -843,5 +843,10 @@ async function start() {
 }
 
 start().catch((error) => {
-  hint.textContent = `Map unavailable: ${error instanceof Error ? error.message : String(error)}`;
+  const message = `Map unavailable: ${error instanceof Error ? error.message : String(error)}`;
+  hint.textContent = message;
+  hint.toggleAttribute("data-error", true);
+  skylineStatus.hidden = false;
+  skylineStatus.toggleAttribute("data-error", true);
+  skylineStatus.textContent = message;
 });

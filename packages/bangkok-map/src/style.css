@@ -253,6 +253,12 @@ main {
   color: #526960;
   font-size: 11px;
 }
+#skyline-status[data-error] {
+  color: #8c3024;
+  background: #f8e6db;
+  border-color: #ae3027;
+  font-size: 13px;
+}
 #skyline-status {
   position: absolute;
   z-index: 1;
