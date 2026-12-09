@@ -772,6 +772,13 @@ details label {
   margin: 4px 0 4px 10px;
   font-size: 12px;
 }
+.rule-fails {
+  padding: 6px 8px;
+  border-left: 3px solid #ae3027;
+  background: #f8e6db;
+  color: #8c3024;
+  font-weight: 600;
+}
 .rule-overview [data-status="fail"] > summary {
   color: #9b392e;
 }

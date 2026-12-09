@@ -14,6 +14,20 @@ const statusText: Record<CheckStatus, string> = {
   [CheckStatus.Warning]: "Warning",
   [CheckStatus.NotEvaluated]: "Not evaluated",
 };
+const fieldLabels: Record<string, string> = {
+  buildingSetback: "building setback",
+  row: "ROW",
+  public: "public status",
+  frontage: "frontage",
+  connectsToRow: "onward ROW",
+  footprint: "building footprint",
+  flankingRoads: "flanking roads",
+  cornerRoads: "corner roads",
+  floorArea: "floor area",
+  minBoundarySetback: "minimum boundary setback",
+  retentionM3: "retention",
+  openSpace: "open space",
+};
 const categoryText: Record<CheckCategory, string> = {
   [CheckCategory.Capacity]: "Capacity",
   [CheckCategory.MinimumDimension]: "Minimum dimensions",
@@ -58,6 +72,12 @@ function renderEvaluation(output: HTMLElement, { evaluation, provenance }: Await
   overview.className = "rule-overview";
   overview.append(text("h2", "SDK rule results"));
   const statuses = enumValues(CheckStatus).map((status) => `${checklist.filter((item) => item.status === status).length} ${statusText[status].toLowerCase()}`);
+  const fails = checklist.filter((item) => item.status === CheckStatus.Fail).length;
+  if (fails) {
+    const alert = text("p", `${fails} ${fails === 1 ? "check fails" : "checks fail"}. Failed groups are expanded below.`);
+    alert.className = "rule-fails";
+    overview.append(alert);
+  }
   overview.append(text("p", statuses.join(" · ")));
   overview.append(text("p", `Base floor area ${value(result.limits.baseFloorArea)} m² · Green area minimum ${value(result.limits.minGreenArea)} m²`));
   overview.append(text("h3", "Governing road"));
@@ -96,7 +116,9 @@ function renderEvaluation(output: HTMLElement, { evaluation, provenance }: Await
     const items = checklist.filter((item) => item.category === category);
     if (!items.length) continue;
     const group = disclosure(`${categoryText[category]} · ${items.length}`, overview);
-    group.open = category === CheckCategory.Capacity || category === CheckCategory.Permission;
+    const failed = items.filter((item) => item.status === CheckStatus.Fail).length;
+    group.open = failed > 0 || category === CheckCategory.Capacity || category === CheckCategory.Permission;
+    if (failed) group.firstElementChild!.textContent += ` · ${failed} fail`;
     for (const item of items) {
       const detail = disclosure(`${statusText[item.status]} · ${item.ruleId} · ${item.title}`, group);
       detail.dataset.status = item.status;
@@ -127,7 +149,7 @@ function designForm(form: HTMLFormElement, { roads, greenAreaBasis }: Handoff["p
   const height = number("Height (m)", "height", dimensions, "", true);
   const floors = number("Storeys", "floors", dimensions, "", true);
   floors.step = "1";
-  const coverage = number("Footprint area (m²)", "footprint", dimensions);
+  const coverage = number("Footprint area (m²)", "footprint", dimensions, "", true);
   const openSpace = number("Open space (m²)", "openSpace", dimensions, "", true);
   const retention = number("Retention (m³)", "retentionM3", dimensions, "", true);
   const greenArea = number("Green area (m²)", "greenArea", dimensions);
@@ -221,7 +243,24 @@ function designForm(form: HTMLFormElement, { roads, greenAreaBasis }: Handoff["p
   const submit = text("button", "Evaluate design");
   form.append(submit);
   const optional = (input: HTMLInputElement) => (input.value === "" ? undefined : input.valueAsNumber);
-  return () => {
+  // The SDK numbers plot.roads in preview order, without the roads the user excluded.
+  let evaluated = roads;
+  const roadName = (road: (typeof roads)[number]) => road.name.value.trim() || `Unnamed road (${road.id})`;
+  function describe({ path, message }: { path: string; message: string }) {
+    const indexed = /^plot\.roads\[(\d+)\]\.?(.*)$/.exec(path);
+    const byId = /^overrides\.roads\[([^\]]+)\]\.?(.*)$/.exec(path);
+    const road = indexed
+      ? evaluated[Number(indexed[1])]
+      : byId
+        ? roads.find((r) => byId[1]!.split(",").some((id) => r.ids.includes(id)))
+        : undefined;
+    const field = (indexed?.[2] ?? byId?.[2] ?? path.split(".").pop() ?? path) || "road";
+    const label = fieldLabels[field] ?? field.replace(/([a-z])([A-Z])/g, "$1 $2").toLowerCase();
+    const where = indexed || byId ? `${road ? roadName(road) : "Road"} · ${label}` : label.charAt(0).toUpperCase() + label.slice(1);
+    return `${where}: ${message}`;
+  }
+  const read = () => {
+    evaluated = roadFields.filter(({ included }) => included.checked).map(({ road }) => road);
     const roadOverrides: Record<string, NonNullable<PlotOverrides["roads"]>[string]> = Object.create(null);
     const overrides: PlotOverrides = { stationDistanceM: optional(station), roads: roadOverrides };
     if (basis() !== greenAreaBasis.value) overrides.greenAreaBasis = basis();
@@ -275,6 +314,7 @@ function designForm(form: HTMLFormElement, { roads, greenAreaBasis }: Handoff["p
     if (footprint && !footprint[0]?.every((v, i) => v === footprint[footprint.length - 1]?.[i])) footprint.push(footprint[0]!);
     return { buildingType: type(), design: { building, footprint }, overrides };
   };
+  return { read, describe };
 }
 
 export function mountPlotRules({ map, panel }: { map: HTMLElement; panel: HTMLElement }) {
@@ -290,6 +330,8 @@ export function mountPlotRules({ map, panel }: { map: HTMLElement; panel: HTMLEl
     status.textContent = "";
     output.replaceChildren();
   }
+  const rawIssue = ({ path, message }: { path: string; message: string }) => `${path}: ${message}`;
+  let describe = rawIssue;
   async function run(evaluate: () => Promise<Awaited<ReturnType<Handoff["evaluate"]>>>, reference?: ReferenceCase) {
     const pending = ++request;
     output.replaceChildren();
@@ -313,7 +355,7 @@ export function mountPlotRules({ map, panel }: { map: HTMLElement; panel: HTMLEl
       const list = document.createElement("ul");
       const messages =
         error instanceof ValidationError
-          ? error.issues.map(({ path, message }) => `${path}: ${message}`)
+          ? error.issues.map(describe)
           : [error instanceof Error ? error.message : String(error)];
       list.append(...messages.map((message) => text("li", message)));
       output.replaceChildren(list);
@@ -333,10 +375,11 @@ export function mountPlotRules({ map, panel }: { map: HTMLElement; panel: HTMLEl
     form.replaceChildren();
     if (detail?.definition && detail.sdk) {
       const sdk = detail.sdk;
-      const read = designForm(form, sdk.preview);
+      const fields = designForm(form, sdk.preview);
+      describe = fields.describe;
       form.onsubmit = (event) => {
         event.preventDefault();
-        void run(() => sdk.evaluate(read()));
+        void run(() => sdk.evaluate(fields.read()));
       };
     } else if (detail?.definition) status.textContent = "The entire plot must be inside enacted พ.3-27 to evaluate a design.";
   });
@@ -354,6 +397,7 @@ export function mountPlotRules({ map, panel }: { map: HTMLElement; panel: HTMLEl
           return;
         }
         const sdk = prepare(fixture);
+        describe = rawIssue;
         fixtures.value = fixture.id;
         if (!sdk) {
           status.textContent = "The reference plot could not be loaded.";
