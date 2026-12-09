@@ -192,6 +192,8 @@ function designForm(form: HTMLFormElement, { roads, greenAreaBasis }: Handoff["p
   const footprintField = text("label", "Building footprint (optional UTM 47N easting, northing pairs, one per line)");
   const coordinates = document.createElement("textarea");
   coordinates.rows = 3;
+  // Coordinates supply the plan area, so a typed area is needed only without them.
+  coordinates.oninput = () => (coverage.required = coordinates.value.trim() === "");
   footprintField.append(coordinates);
   geometry.append(footprintField);
   const boundary = number("Minimum boundary setback (m)", "minBoundarySetback", geometry);
