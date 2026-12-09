@@ -22,7 +22,9 @@ import { CRS, point, projection, readContext, type EN } from "./context";
 import { BuildingType, CanalUse, FarBonus, FeatureKind, HeightSource, LandmarkStatus, MapMode, Overlay, RowSource, ShadowDay, enumValues } from "./enums";
 import { landmarkIcons } from "./icons";
 import type { LandmarkAnchor } from "./layers";
-import { reconcileLife, reconciles, type ReconciledRow } from "./verified";
+import { lifeConfirmedRow, reconcileLife, reconciles, type ReconciledRow } from "./verified";
+import lifeMap from "../fixtures/life-rama4-asoke-map.json";
+import { planeLimit } from "./plane";
 import { colors } from "./palette";
 import { compass, drawSunChart, shadowDayLabels, shadowDays } from "./sun";
 import { mapOverlays } from "./layers";
@@ -570,7 +572,7 @@ async function start() {
     selectedRoad = road;
     override.value = "";
     roadLayer.changed();
-    hint.textContent = "Road selected. Confirm the width against your survey.";
+    hint.textContent = "Road selected. Confirm the width against your survey, then open 3D to see its 2:1 height plane.";
     update();
   });
   clear.onclick = () => {
@@ -761,6 +763,17 @@ async function start() {
         syncScale,
       });
       for (const day of shadowDays) skyline.setShadowDay({ day, visible: dayToggles[day].checked });
+      // A drawn plot with a facing road shows the MR 55 cl.44 plane that road sets.
+      const reference = payload?.road_reference;
+      if (payload && reference && payload.road_row_m !== null && selectedRoad) {
+        const name = selectedRoad.get("name")?.trim() || `road ${selectedRoad.getId()}`;
+        skyline.showPlane({
+          ring: payload.plot_utm,
+          near: reference.near,
+          opposite: reference.opposite,
+          caption: `2:1 from the far side of ${name} (${display.format(payload.road_row_m)} m ROW)`,
+        });
+      }
       shadowControl.hidden = false;
       updateShadowTime();
       scale.disabled = false;
@@ -768,6 +781,25 @@ async function start() {
       if (request === generation) skylineStatus.textContent = error instanceof Error ? error.message : String(error);
     }
   }
+  // The verified card's demo: Life's plot proxy under the plane from Rama IV at its confirmed ROW,
+  // with the tower's roof measured against the plane at its corner nearest the road.
+  el("show-plane").onclick = async () => {
+    const road = roads.getFeatureById(lifeMap.rama4Id);
+    const ring = lifeMap.plot.map((c) => point(c));
+    const reference = road && roadReference({ road, plot: new Polygon([ring]), width: lifeConfirmedRow() });
+    const life = overlays.anchors.landmarks.find(({ status }) => status === LandmarkStatus.Verified);
+    if (!reference || !life) throw new Error("The Life plot proxy or its Rama IV cross-section is missing from the snapshot.");
+    if (!mapElement.hidden || !skyline) await showSkyline();
+    const corners = life.geometry.getCoordinates()[0]!.map((c) => point(c));
+    const nearest = corners.reduce((a, b) => (planeLimit({ ...reference, at: b }) < planeLimit({ ...reference, at: a }) ? b : a));
+    skyline?.showPlane({
+      ring,
+      near: reference.near,
+      opposite: reference.opposite,
+      caption: `2:1 from the far side of Rama IV (${lifeConfirmedRow()} m confirmed ROW)`,
+      probe: { en: nearest, height: life.height, name: life.text },
+    });
+  };
   // The skyline is the opening view.
   await showSkyline();
 }

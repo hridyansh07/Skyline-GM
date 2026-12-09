@@ -38,6 +38,7 @@ import { ChunkMaterial, Overlay, type ShadowDay } from "./enums";
 import { landmarkIcons, mrtIcon, svgURL } from "./icons";
 import { mrtRadius, type mapOverlays } from "./layers";
 import { colors } from "./palette";
+import { heightPlane, planeLimit } from "./plane";
 import { shadowDayColors, shadowDays, sunPosition, type SunPosition } from "./sun";
 
 type Anchors = ReturnType<typeof mapOverlays>["anchors"];
@@ -266,6 +267,89 @@ export function mountSkyline(options: SkylineOptions) {
   let introStart: number | undefined;
   let rise = reducedMotion.matches ? 1 : 0.03;
 
+  // The height plane over a plot, if shown. It grows from the ground while the camera flies to it.
+  let plane: { group: Group; labels: { element: HTMLElement; point: Vector3 }[]; start?: number; grow: number } | undefined;
+  let flight: { start?: number; fromTarget: Vector3; toTarget: Vector3; fromCamera: Vector3; toCamera: Vector3 } | undefined;
+  const metres = new Intl.NumberFormat("en", { maximumFractionDigits: 0 });
+
+  function clearPlane() {
+    if (!plane) return;
+    free(plane.group);
+    for (const { element } of plane.labels) element.remove();
+    plane = undefined;
+    update();
+  }
+
+  // Shows the MR 55 cl.44 plane over `ring` and flies to it. `probe` compares one building's roof with the plane above it.
+  function showPlane(options: { ring: EN[]; near: EN; opposite: EN; caption: string; probe?: { en: EN; height: number; name: string } }) {
+    clearPlane();
+    const { ring, near, opposite, caption, probe } = options;
+    const { group, low, high } = heightPlane({ ring, near, opposite, origin: manifest.origin });
+    const tag = (text: string, en: EN, height: number, className: string) => {
+      const element = document.createElement("span");
+      element.className = `plane-label ${className}`;
+      element.textContent = text;
+      labelPane.append(element);
+      return { element, point: new Vector3(...local(en, manifest.origin, height)) };
+    };
+    const labels = [
+      tag(`${metres.format(high.height)} m at the back`, high.en, high.height, "high"),
+      tag(`${caption} · ${metres.format(low.height)} m at the front`, low.en, low.height, "low"),
+    ];
+    if (probe) {
+      const limit = planeLimit({ near, opposite, at: probe.en });
+      const tick = new LineLoop(
+        new BufferGeometry().setFromPoints([
+          new Vector3(...local(probe.en, manifest.origin, probe.height)),
+          new Vector3(...local(probe.en, manifest.origin, limit)),
+        ]),
+        new LineBasicMaterial({ color: colors.verified, depthTest: false, transparent: true }),
+      );
+      tick.renderOrder = 6;
+      group.add(tick);
+      const room = limit - probe.height;
+      labels.push(tag(`${probe.name}: ${metres.format(Math.abs(room))} m ${room >= 0 ? "under" : "over"} the plane`, probe.en, limit, "probe"));
+    }
+    const grow = reducedMotion.matches ? 1 : 0.001;
+    group.scale.y = grow;
+    scene.add(group);
+    plane = { group, labels, grow };
+
+    // Look across the plot from the road side, so the plane visibly rises away from the road.
+    const centre = new Vector3();
+    for (const en of ring.slice(0, -1)) centre.add(new Vector3(...local(en, manifest.origin)));
+    centre.divideScalar(ring.length - 1).setY(high.height * 0.42);
+    const row = Math.hypot(opposite[0] - near[0], opposite[1] - near[1]);
+    const toward = new Vector3((opposite[0] - near[0]) / row, 0, -(opposite[1] - near[1]) / row);
+    const side = new Vector3(-toward.z, 0, toward.x);
+    const span = Math.max(...ring.map((en) => new Vector3(...local(en, manifest.origin)).setY(centre.y).distanceTo(centre)));
+    // Far enough that the plane's high edge, above the target, stays in frame.
+    const distance = Math.min(maxDistance, Math.max(320, span * 3.4, high.height * 2.7));
+    const direction = toward.multiplyScalar(0.75).addScaledVector(side, 0.45).setY(0.5).normalize();
+    flight = {
+      fromTarget: controls.target.clone(),
+      toTarget: centre,
+      fromCamera: camera.position.clone(),
+      toCamera: centre.clone().addScaledVector(direction, distance),
+    };
+    requestRender();
+  }
+
+  function drawPlaneLabels() {
+    if (!plane) return;
+    const width = target.clientWidth;
+    for (const { element, point } of plane.labels) {
+      projected
+        .copy(point)
+        .setY(point.y * plane.grow)
+        .project(camera);
+      const x = ((projected.x + 1) * width) / 2,
+        y = ((1 - projected.y) * viewportHeight) / 2;
+      element.hidden = plane.grow < 0.6 || projected.z < -1 || projected.z > 1 || x < 0 || x > width || y < 60 || y > viewportHeight;
+      element.style.transform = `translate(${x - element.offsetWidth / 2}px,${y - element.offsetHeight - 8}px)`;
+    }
+  }
+
   function drawLabels() {
     const width = target.clientWidth,
       height = viewportHeight;
@@ -315,6 +399,23 @@ export function mountSkyline(options: SkylineOptions) {
       viewDirty = false;
       updateChunks();
     }
+    if (flight) {
+      flight.start ??= time;
+      const t = reducedMotion.matches ? 1 : Math.min(1, (time - flight.start) / 1500);
+      const eased = t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
+      controls.target.lerpVectors(flight.fromTarget, flight.toTarget, eased);
+      camera.position.lerpVectors(flight.fromCamera, flight.toCamera, eased);
+      controls.update();
+      if (t < 1) requestRender();
+      else flight = undefined;
+    }
+    if (plane && plane.grow < 1) {
+      plane.start ??= time + 450;
+      const t = Math.min(1, Math.max(0, (time - plane.start) / 1700));
+      plane.grow = Math.max(0.001, 1 - (1 - t) ** 3);
+      plane.group.scale.y = plane.grow;
+      requestRender();
+    }
     const pending = [...stillLoading.keys()].some((id) => needed.has(id));
     ready ||= !pending;
     if (rise < 1 && rising.size && (introStart !== undefined || ready)) {
@@ -342,6 +443,7 @@ export function mountSkyline(options: SkylineOptions) {
     }
     renderer.render(scene, camera);
     drawLabels();
+    drawPlaneLabels();
     target.dataset.frames = String(++frames);
     target.dataset.cached = String(loaded.size);
     target.dataset.evicted = String(evicted);
@@ -538,6 +640,9 @@ export function mountSkyline(options: SkylineOptions) {
     if (!setScale()) update();
   }
   controls.addEventListener("change", cameraChanged);
+  // A drag or scroll takes over from a flight in progress.
+  const stopFlight = () => (flight = undefined);
+  controls.addEventListener("start", stopFlight);
   const observer = new ResizeObserver(resize);
   observer.observe(target);
   resize();
@@ -548,6 +653,8 @@ export function mountSkyline(options: SkylineOptions) {
     rising.clear();
     observer.disconnect();
     controls.removeEventListener("change", cameraChanged);
+    controls.removeEventListener("start", stopFlight);
+    flight = undefined;
     controls.dispose();
     for (const request of stillLoading.values()) request.abort();
     stillLoading.clear();
@@ -561,5 +668,5 @@ export function mountSkyline(options: SkylineOptions) {
     renderer.domElement.remove();
     labelPane.remove();
   }
-  return { setScale, setShadowTime, setShadowDay, dispose, renderOverlays: requestRender };
+  return { setScale, setShadowTime, setShadowDay, showPlane, clearPlane, dispose, renderOverlays: requestRender };
 }

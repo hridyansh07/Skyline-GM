@@ -34,6 +34,8 @@ Data credits: Bangkok Metropolitan Administration (CPUD zoning and base layers; 
 - MRT stations use a generic metro icon. One palette (`src/palette.ts`, mirrored in `style.css`) gives each hue one meaning: teal plot, terracotta zone, indigo transit, brass landmarks, amber frontage.
 - `src/massing.ts` builds an illustrative massing per building type (condominium, office, hotel) in the skyline's local metres with its base at y = 0, ready to place with `local()`. The sidebar previews all three on one envelope; they show typology, not a design or legal limit.
 
+- **Height plane.** With a drawn plot and a picked facing road, the skyline grows the MR 55 cl.44 plane over the plot: 2 m of height per metre from the road's opposite boundary, with a rung every 20 m. The verified card's button flies to Life Rama 4–Asoke and shows the plane from Rama IV at the fixture's 30 m confirmed ROW, with the tower's room under it at its corner nearest the road. It uses one road and the approximate near edge, ignores cl.45/46 and other roads, and is not an evaluated envelope.
+
 ## Plot definition tools
 
 - **Chain footprints** uses mapped building outlines as proxies because the snapshot has no deed boundaries. Click inside an outline to start, then click adjoining outlines. Their geometric union must be one continuous polygon with no holes. An edge or an overlap can join footprints, but a point contact or a gap cannot. The tool refuses a union that overlaps a surveyed road surface or contains part of a mapped road centreline. Refusals leave the current plot unchanged. `Undo last` removes the last accepted footprint.

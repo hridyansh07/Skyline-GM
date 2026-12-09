@@ -2,7 +2,7 @@
 // golden fixture holds the approved EIA design and the consultant's figures,
 // each with its page; the browser SDK replays the design from the same
 // pinned rule bundle the plot tools use. Nothing here is computed from the map.
-import { GoldenFixture, type BundleInfo, type Limits } from "@gm-bangkok/sdk";
+import { FixtureRoad, GoldenFixture, type BundleInfo, type Limits } from "@gm-bangkok/sdk";
 import lifeFixture from "../../engine/golden/life-rama4-asoke.json";
 import { ReconciledQuantity, enumValues } from "./enums";
 import { loadRules } from "./rules";
@@ -79,6 +79,16 @@ export async function reconcileLife(): Promise<{ rows: ReconciledRow[]; bundle: 
     return { quantity, label, unit, rule, published, computed, tolerance, page };
   });
   return { rows, bundle: evaluation.bundle, approvedHeight: building.height };
+}
+
+// Rama IV's ROW from the district letter the EIA cites, as the golden fixture records it.
+export function lifeConfirmedRow() {
+  const rama = lifeFixture.plot.roads.find((road) => road.name === FixtureRoad.Rama4);
+  if (!rama || !(rama.row > 0))
+    throw new ValidationError({
+      issues: [{ path: "golden.plot.roads", code: ValidationCode.Required, message: `needs ${FixtureRoad.Rama4} with a positive ROW` }],
+    });
+  return rama.row;
 }
 
 export const reconciles = (row: ReconciledRow) => Math.abs(row.computed - row.published) <= row.tolerance;
